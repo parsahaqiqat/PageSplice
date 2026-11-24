@@ -1,0 +1,75 @@
+%PDF-1.7
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [4 0 R 6 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 665 >>
+stream
+q
+1 1 1 rg 0 0 612 792 re f
+0.086 0.09 0.106 rg
+BT /F1 9 Tf 50 740 Td (PAGE / SPLICE) Tj ET
+0.89 0.89 0.91 RG 50 722 m 562 722 l S
+BT /F1 32 Tf 50 647 Td (B1) Tj ET
+BT /F1 12 Tf 50 612 Td (Destination one) Tj ET
+1 0.357 0.137 rg 50 422 220 135 re f
+0.086 0.09 0.106 rg 330 422 170 135 re f
+0.086 0.09 0.106 rg
+BT /F1 12 Tf 50 362 Td (A little order. A lot of possibility.) Tj ET
+BT /F1 11 Tf 50 334 Td (Select pages in the sidebar. Copy them into another document.) Tj ET
+BT /F1 11 Tf 50 310 Td (Your originals stay unchanged when you save a new PDF.) Tj ET
+0.39 0.40 0.42 rg
+BT /F1 9 Tf 50 38 Td (Made for the way you work.) Tj ET
+BT /F1 9 Tf 547 38 Td (1) Tj ET
+Q
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 665 >>
+stream
+q
+1 1 1 rg 0 0 612 792 re f
+0.086 0.09 0.106 rg
+BT /F1 9 Tf 50 740 Td (PAGE / SPLICE) Tj ET
+0.89 0.89 0.91 RG 50 722 m 562 722 l S
+BT /F1 32 Tf 50 647 Td (B2) Tj ET
+BT /F1 12 Tf 50 612 Td (Destination two) Tj ET
+1 0.357 0.137 rg 50 422 220 135 re f
+0.086 0.09 0.106 rg 330 422 170 135 re f
+0.086 0.09 0.106 rg
+BT /F1 12 Tf 50 362 Td (A little order. A lot of possibility.) Tj ET
+BT /F1 11 Tf 50 334 Td (Select pages in the sidebar. Copy them into another document.) Tj ET
+BT /F1 11 Tf 50 310 Td (Your originals stay unchanged when you save a new PDF.) Tj ET
+0.39 0.40 0.42 rg
+BT /F1 9 Tf 50 38 Td (Made for the way you work.) Tj ET
+BT /F1 9 Tf 547 38 Td (2) Tj ET
+Q
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000317 00000 n 
+0000001033 00000 n 
+0000001159 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+1875
+%%EOF

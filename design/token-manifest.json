@@ -1,0 +1,15 @@
+{
+  "brand": "chartaab",
+  "files": {
+    "tokens.css": {
+      "sha256": "5aab85fb8688c21c3bca0beaa0a9f81289748dc09780151b610092240f9ec47d",
+      "etag": "W/\"5bf1e0d3a2e83ef59b8f3313\"",
+      "content_version": null
+    },
+    "tokens.json": {
+      "sha256": "b4376b1d2a4ffea1ec986fd41f299765a3221d8187dd42b78ee23bf74608df3c",
+      "etag": "\"1ce65038c1605644bf3fdcff\"",
+      "content_version": null
+    }
+  }
+}

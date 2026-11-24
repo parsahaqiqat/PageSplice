@@ -1,0 +1,29 @@
+[workspace]
+resolver = "2"
+members = ["crates/pagesplice-core", "crates/pagesplice-pdf", "crates/pagesplice-markdown", "crates/pagesplice-mcp", "crates/pagesplice-cli", "apps/desktop/src-tauri"]
+default-members = ["crates/pagesplice-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.88"
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2"
+uuid = { version = "1", features = ["v4", "serde"] }
+sha2 = "0.10"
+tempfile = "3"
+pdfium-render = { version = "=0.9.5", default-features = false, features = ["pdfium_8125", "image_025", "thread_safe"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "bmp", "tiff"] }
+base64 = "0.22"
+clap = { version = "4.5", features = ["derive"] }
+pagesplice-core = { path = "crates/pagesplice-core" }
+pagesplice-pdf = { path = "crates/pagesplice-pdf" }
+pagesplice-markdown = { path = "crates/pagesplice-markdown" }
+pagesplice-mcp = { path = "crates/pagesplice-mcp" }
+rmcp = { version = "=3.11.0", default-features = false, features = ["server", "macros", "transport-io"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "io-std", "sync"] }
+pdf_oxide = { version = "=0.3.78", default-features = false }

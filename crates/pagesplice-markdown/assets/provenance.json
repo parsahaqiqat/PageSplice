@@ -1,0 +1,14 @@
+{
+  "source": "Supplied Alexandria/static, unchanged static faces",
+  "license": "SIL Open Font License 1.1",
+  "files": {
+    "Alexandria-SemiBold.ttf": {
+      "source": "Alexandria/static/Alexandria-SemiBold.ttf",
+      "sha256": "e235d2d1fb9fdc371f1f444c785824b656e8bbe2493d0a86444b658e1edf4861"
+    },
+    "Alexandria-Regular.ttf": {
+      "source": "Alexandria/static/Alexandria-Regular.ttf",
+      "sha256": "1c66b216566da52817abd1ff7500c2817486645d089a54c0389751cd4d0c6b17"
+    }
+  }
+}

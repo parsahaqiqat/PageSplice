@@ -1,0 +1,18 @@
+[package]
+name = "pagesplice-pdf"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+pagesplice-core.workspace = true
+pagesplice-markdown.workspace = true
+pdfium-render.workspace = true
+image.workspace = true
+base64.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+uuid.workspace = true
