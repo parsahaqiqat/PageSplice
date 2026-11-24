@@ -1,0 +1,37 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# JavaScript dependencies and build output
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+*.tsbuildinfo
+
+# Rust and Tauri build output
+target/
+**/target/
+apps/desktop/src-tauri/gen/
+apps/desktop/src-tauri/resources/pdfium/
+native/pdfium/
+
+# Generated packages and QA artifacts
+artifacts/
+output/
+playwright-report/
+test-results/
+coverage/
+
+# Local editor/OS files and logs
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+.cache/

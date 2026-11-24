@@ -1,0 +1,4 @@
+interface:
+  display_name: "PageSplice"
+  short_description: "Arrange PDFs and convert PDF and Markdown locally"
+  default_prompt: "Use $pagesplice to convert or arrange my document and save a verified new file."

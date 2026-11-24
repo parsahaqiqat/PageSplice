@@ -1,0 +1,32 @@
+{
+  "architecture": "aarch64",
+  "cached_render_mean_ms": 0.00376875,
+  "export_checks": [
+    "page_count",
+    "geometry",
+    "embedded_text",
+    "240px_visual_comparison"
+  ],
+  "fixture": "synthetic English text and vector graphics; 1,000 pages, Letter/A4",
+  "markdown_converter": "pdf_oxide",
+  "markdown_ms": 507.80141599999996,
+  "move_or_undo_mean_ms": 0.46875,
+  "open_ms": 40.616583,
+  "page_count": 1000,
+  "platform": "macos",
+  "preview_320px_ms": 2.994708,
+  "profile": "release",
+  "render_1600px_ms": 14.247333,
+  "verified_save_ms": 588.2451669999999,
+  "cli_markdown_wall_ms": 1081.7387910000002,
+  "cli_markdown_engine_ms": 637,
+  "markdown_to_pdf": {
+    "input_sections": 1000,
+    "input_bytes": 149912,
+    "page_count": 143,
+    "output_bytes": 345723,
+    "engine_ms": 126,
+    "cli_wall_ms": 134.1740420000001,
+    "theme": "chartaab-print-v1"
+  }
+}
