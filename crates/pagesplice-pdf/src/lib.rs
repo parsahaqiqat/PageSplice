@@ -80,16 +80,14 @@ fn document_permissions(
     let handle = bindings.get_handle_from_document(document);
     // SAFETY: the borrowed document owns this live handle throughout both calls.
     // All native access remains on the service's single PDFium worker thread.
-    let (revision, flags) = unsafe {
-        (
-            bindings.FPDF_GetSecurityHandlerRevision(handle),
-            // The generated PDFium bindings use a platform-sized integer here:
-            // this is u64 on Unix and u32 on Windows. Convert explicitly so
-            // Windows Clippy does not reject a redundant `as` cast, and fail
-            // closed if a future binding returns an out-of-range value.
-            u32::try_from(bindings.FPDF_GetDocPermissions(handle)).unwrap_or(u32::MAX),
-        )
-    };
+    let revision = unsafe { bindings.FPDF_GetSecurityHandlerRevision(handle) };
+    // PDFium's generated bindings use c_ulong here: it is wider than u32 on
+    // Unix and already u32 on Windows. Keep the conversion target-specific so
+    // Clippy can validate each platform without a redundant cast/conversion.
+    #[cfg(windows)]
+    let flags = unsafe { bindings.FPDF_GetDocPermissions(handle) };
+    #[cfg(not(windows))]
+    let flags = unsafe { bindings.FPDF_GetDocPermissions(handle) as u32 };
     if revision == -1 || flags == u32::MAX {
         return (true, true, revision != -1, true, true);
     }
