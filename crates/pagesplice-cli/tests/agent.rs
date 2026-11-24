@@ -205,7 +205,11 @@ fn open_dry_run_never_launches_and_rejects_non_pdf_inputs() {
 #[cfg(unix)]
 #[test]
 fn open_passes_a_literal_pdf_path_to_an_explicit_desktop() {
-    use std::{os::unix::fs::PermissionsExt, thread, time::Duration};
+    use std::{
+        os::unix::fs::PermissionsExt,
+        thread,
+        time::{Duration, Instant},
+    };
     let temp = tempfile::tempdir().unwrap();
     let input = temp.path().join("report $(do not run).pdf");
     fs::write(&input, b"%PDF-1.7").unwrap();
@@ -240,12 +244,14 @@ fn open_passes_a_literal_pdf_path_to_an_explicit_desktop() {
     assert!(result.status.success());
     let value: Value = serde_json::from_slice(&result.stdout).unwrap();
     assert_eq!(value["dry_run"], false);
-    for _ in 0..100 {
-        if log.exists() {
-            break;
-        }
+    let deadline = Instant::now() + Duration::from_secs(10);
+    while !log.exists() && Instant::now() < deadline {
         thread::sleep(Duration::from_millis(10));
     }
+    assert!(
+        log.exists(),
+        "desktop launcher did not write its argument log"
+    );
     assert_eq!(
         fs::read_to_string(log).unwrap().trim(),
         input.canonicalize().unwrap().to_str().unwrap()
