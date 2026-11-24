@@ -1,0 +1,31 @@
+{
+  "name": "pagesplice",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "devDependencies": {
+    "@axe-core/playwright": "4.11.0",
+    "@playwright/test": "1.58.2",
+    "postcss": "8.5.33",
+    "prettier": "3.8.3"
+  },
+  "scripts": {
+    "dev": "pnpm --dir apps/desktop dev",
+    "desktop": "pnpm --dir apps/desktop tauri dev",
+    "build": "pnpm --dir apps/desktop build",
+    "typecheck": "pnpm --dir apps/desktop typecheck",
+    "test": "node --test scripts/*.test.mjs",
+    "design:sync": "node --env-file-if-exists=.env.local scripts/sync-specimen.mjs",
+    "pdfium:stage": "node scripts/stage-pdfium.mjs",
+    "native:test": "cargo test --workspace --exclude pagesplice-desktop",
+    "test:ui": "cargo build -p pagesplice-pdf --example test_bridge && playwright test",
+    "format": "prettier --write apps/desktop/src scripts tests/ui tests/integration playwright.config.ts && cargo fmt --all",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "test:mcp": "cargo build -p pagesplice-cli && node tests/integration/mcp.mjs",
+    "package:agents": "node scripts/package-agents.mjs",
+    "package:cli": "cargo build --release -p pagesplice-cli && pnpm package:agents && node scripts/package-cli.mjs",
+    "test:package": "pnpm package:cli && node tests/integration/package.mjs",
+    "package:desktop": "pnpm --dir apps/desktop tauri build --bundles app && node scripts/package-desktop.mjs",
+    "benchmark": "cargo build --release -p pagesplice-cli && cargo build --release -p pagesplice-pdf --example benchmark && node scripts/benchmark.mjs"
+  }
+}

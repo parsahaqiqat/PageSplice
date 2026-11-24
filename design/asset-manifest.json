@@ -1,0 +1,29 @@
+{
+  "brand": "chartaab",
+  "assets": [
+    {
+      "file": "app-icon.svg",
+      "source": "/api/v1/brands/chartaab/assets/favicons/app-icon/versions/1/file",
+      "sha256": "fc6f0d96ab29e735a56e85a49ce12b014f7e06f0ad210a0eb0a21add61c6f827",
+      "version": 1
+    },
+    {
+      "file": "app-icon.png",
+      "source": "/api/v1/brands/chartaab/assets/favicons/app-icon-1024/versions/1/file",
+      "sha256": "2210a76b65b4225444698a847a282e1da07b1a94ed3a99d21a92e557215dc142",
+      "version": 1
+    },
+    {
+      "file": "favicon.svg",
+      "source": "/api/v1/brands/chartaab/assets/favicons/favicon-svg/versions/1/file",
+      "sha256": "cb2e918a09f3fc812266661d0616e9446370de207c1369b0e3d8815d4d333605",
+      "version": 1
+    },
+    {
+      "file": "icons.svg",
+      "source": "/api/v1/brands/chartaab/assets/icon-files/sprite/versions/1/file",
+      "sha256": "00f3784678b3e8509997ba1b28c8da8f0c6056f5e83cf4c3d20d5c4289694435",
+      "version": 1
+    }
+  ]
+}
