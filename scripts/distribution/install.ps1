@@ -16,12 +16,20 @@ foreach ($name in @('pagesplice.exe', 'pagesplice.bat', 'pagesplice.ps1')) {
 }
 if ((Test-Path -LiteralPath $launcher) -and -not ([IO.File]::ReadAllText($launcher).StartsWith('@rem PageSplice managed command'))) { throw "Refusing to replace unrelated command: $launcher" }
 if ((Test-Path -LiteralPath $destination) -and -not (Test-Path -LiteralPath (Join-Path $destination '.pagesplice-installed'))) { throw "Unmanaged directory: $destination" }
+function Get-PageSpliceSha256([string]$Path) {
+    $sha256 = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        $stream = [IO.File]::OpenRead($Path)
+        try { return ([BitConverter]::ToString($sha256.ComputeHash($stream))).Replace('-', '').ToLowerInvariant() }
+        finally { $stream.Dispose() }
+    } finally { $sha256.Dispose() }
+}
 foreach ($line in [IO.File]::ReadAllLines((Join-Path $source 'SHA256SUMS'))) {
     if ($line -notmatch '^([a-f0-9]{64})  (.+)$') { throw 'Invalid package checksum record.' }
     $expected = $Matches[1]
     $file = [IO.Path]::GetFullPath((Join-Path $source $Matches[2]))
     if (-not $file.StartsWith($source + '\', [StringComparison]::OrdinalIgnoreCase)) { throw 'Invalid package checksum path.' }
-    if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected) { throw "Package checksum mismatch: $file" }
+    if ((Get-PageSpliceSha256 $file) -ne $expected) { throw "Package checksum mismatch: $file" }
 }
 New-Item -ItemType Directory -Path $base, $bin -Force | Out-Null
 $staging = Join-Path $base ('.install-' + [Guid]::NewGuid().ToString('N'))
