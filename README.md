@@ -73,30 +73,98 @@ desktop app. The welcome screen includes a bundled five-page sample document.
 
 ## Current functionality
 
-- English-only desktop interface, native PDF rendering, multiple tabs, lazy
-  virtualized thumbnails, progressive previews and bounded caches.
-- Four reading layouts: one page, one page continuous (default), two pages,
-  and two pages continuous. The viewer renders nearby pages only.
-- Light, dark and system appearance, with saved preferences.
-- Single/range/disjoint selection; cross-tab copy/paste, insertion, delete and reorder.
-- Preview-style document workspace with a filename toolbar, thumbnail toggle and
-  automatic page fitting.
-- Drag any thumbnail between pages, with a clear insertion line and edge scrolling,
-  or use Move to choose a new starting position.
-- 100 undo steps, dirty state, close confirmation, page navigation and zoom.
-- PDF file association and a macOS **Preferences → Default PDF reader → Make default**
-  action, using the system consent flow (macOS 12+).
-- Embedded-text search and a selectable-text panel beside the rendered page.
-- Save As with same-filesystem temporary output, overwrite confirmation, source
-  fingerprint checks, reopen/count/geometry/text and 240px visual verification.
-- Insert PNG, JPEG, WebP, GIF, BMP and TIFF images onto a PDF page. Drag to move,
-  use the corner to resize, undo changes and save images into a new PDF.
-- Agent-readable Markdown through bundled PDF Oxide, with detected tables,
-  typography cleanup, source/page references, timing and scan warnings.
-- Markdown to clean A4 PDF with Chartaab print tokens, embedded Alexandria,
-  automatic pagination, tables and selectable text. Use **Convert** in the GUI.
-- Standalone CLI with JSON, dry-run plans and explicit output/overwrite policy.
-- Seven local MCP tools and a portable [PageSplice skill](skills/pagesplice/SKILL.md).
+### Read and navigate PDFs
+
+- A native desktop reader for macOS, Windows and Linux, with an English-only
+  interface, document tabs, progressive page previews and virtualized thumbnails.
+  Nearby pages render on demand and image caches are bounded to keep large files
+  responsive.
+- Four reading layouts: **One page**, **One page continuous** (default),
+  **Two pages**, and **Two pages continuous**. Pick the opening view in Settings.
+- A distraction-free **Pages only** view shows the PDF pages without the workspace
+  chrome. Thumbnails are optional; reader controls appear when needed, and Escape
+  returns to the workspace. Set either view as the default for newly opened PDFs.
+- Zoom with the toolbar or a trackpad pinch gesture, jump to a page, and use
+  automatic page fitting. The Preview-style workspace keeps the document name,
+  pages and reading controls close at hand.
+- Search embedded PDF text. Every match is marked on the page and in result
+  snippets; a selectable-text panel is available beside the rendered page.
+- Open PDFs in PageSplice from the file manager. The app declares PDF support;
+  on macOS, Settings can request to become the default reader through the system
+  consent flow.
+
+### Edit pages and save documents
+
+- Select one page, a range, or separate pages. Copy and paste pages between open
+  PDFs, insert pages, delete selections, and reorder pages by dragging thumbnails
+  or choosing a destination. The insertion marker and edge scrolling help place
+  pages precisely.
+- Add printable text highlights in yellow, green, blue, pink or purple. Drag over
+  selectable text, undo or redo edits, and save the annotations into a new PDF.
+  Highlights remain visible when the saved PDF is reopened.
+- Add PNG, JPEG, WebP, GIF, BMP or TIFF images as new pages by dropping them into
+  the document, or place them on a page. Move and resize placed images; undo and
+  Save As preserve them in the exported PDF.
+- Track unsaved changes, undo and redo up to 100 steps, and confirm before closing
+  a modified document. Cross-document page copy keeps its source data available
+  if the original tab is closed.
+- Save As writes through a temporary file, checks for overwrite and source changes,
+  then reopens and validates page count, geometry and text before replacing the
+  destination. The original input remains untouched.
+
+### Convert PDF and Markdown
+
+- Convert a PDF to agent-readable Markdown, with source and page references,
+  typography cleanup, detected tables, timing and warnings for scanned pages.
+  The fast default engine is bundled PDF Oxide; a lightweight PDFium text engine
+  is also available. Neither conversion engine requires Python, Java, an LLM or
+  an API key. Scanned-only PDFs are reported when no text layer is present.
+- Convert Markdown to a clean, selectable-text A4 PDF using Chartaab print tokens
+  and the Alexandria typeface. Pagination keeps paragraphs, code, lists, quotes,
+  headings and tables together where they fit, and repeats table headers across
+  pages.
+- Convert in either direction from the desktop home screen or use the CLI. Pick
+  the output path, review conversion warnings and keep existing files protected
+  from accidental overwrite.
+
+### Ask questions about a PDF
+
+- In Workspace, open **Ask PDF** and connect OpenAI, Anthropic, Google Gemini or
+  a custom OpenAI-compatible endpoint. Set a base URL, model and API key in
+  Settings. Credentials can be remembered in the system credential store or used
+  for the current session; a local custom endpoint can run without a key.
+- Start multiple independent chats per open PDF, then switch, rename or delete
+  them. Answers stream as they arrive; stop an answer at any time and follow page
+  references back into the document.
+- Each question sends a fixed snapshot of the current PDF and recent chat turns.
+  Include the whole document or selected pages. Native provider APIs can receive
+  the PDF directly; compatible models can use read-only tools to inspect document
+  details, page text, phrase matches and page images. The model cannot browse
+  other local files through these tools.
+
+### CLI and AI agent tools
+
+- Install the standalone CLI for macOS, Windows or Linux without administrator
+  access, a desktop app, Node, Python or Rust. `pagesplice doctor` checks local
+  setup; `pagesplice --help` lists commands and examples.
+- Convert `.pdf` to `.md` and `.md` to `.pdf`; inspect document information;
+  extract, delete, move and insert pages; and open a PDF in the desktop app.
+  Use JSON output, dry-run plans, explicit overwrite protection and signature
+  acknowledgement where applicable.
+- Run a local stdio MCP server with seven tools for PDF information, page
+  extraction, deletion, moving, insertion and both conversion directions. Restrict
+  file access to chosen roots; the server has no HTTP port and does not upload PDFs.
+- Install the portable PageSplice skill and local tools for ChatGPT desktop, Codex,
+  Claude Code and Claude Desktop. Agent integrations call the local CLI/MCP runtime;
+  uploading a skill by itself does not give cloud chats access to local files.
+
+### Appearance and visual design
+
+- Set light, dark or system appearance in **Settings → Appearance**. Theme controls
+  are kept out of the document toolbar and preview pages.
+- The desktop interface uses the supplied Chartaab design tokens, Chartaab app icon
+  and bundled Alexandria variable typeface. Markdown-to-PDF exports use the same
+  print palette and font family.
 
 Source PDFs are held as immutable in-memory snapshots. Page copying retains source
 data when its tab closes. A changed source file blocks export rather than silently

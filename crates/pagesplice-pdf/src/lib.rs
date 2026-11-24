@@ -83,7 +83,11 @@ fn document_permissions(
     let (revision, flags) = unsafe {
         (
             bindings.FPDF_GetSecurityHandlerRevision(handle),
-            bindings.FPDF_GetDocPermissions(handle) as u32,
+            // The generated PDFium bindings use a platform-sized integer here:
+            // this is u64 on Unix and u32 on Windows. Convert explicitly so
+            // Windows Clippy does not reject a redundant `as` cast, and fail
+            // closed if a future binding returns an out-of-range value.
+            u32::try_from(bindings.FPDF_GetDocPermissions(handle)).unwrap_or(u32::MAX),
         )
     };
     if revision == -1 || flags == u32::MAX {
