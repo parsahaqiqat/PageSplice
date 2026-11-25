@@ -1,0 +1,122 @@
+name: Release builds
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: macos-arm64
+            runner: macos-15
+            rust_target: aarch64-apple-darwin
+            bundles: macos
+          - target: macos-x64
+            runner: macos-15-intel
+            rust_target: x86_64-apple-darwin
+            bundles: macos
+          - target: linux-x64
+            runner: ubuntu-22.04
+            rust_target: x86_64-unknown-linux-gnu
+            bundles: linux
+          - target: linux-arm64
+            runner: ubuntu-22.04-arm
+            rust_target: aarch64-unknown-linux-gnu
+            bundles: linux
+          - target: windows-x64
+            runner: windows-2025
+            rust_target: x86_64-pc-windows-msvc
+            bundles: windows
+          - target: windows-arm64
+            runner: windows-11-arm
+            rust_target: aarch64-pc-windows-msvc
+            bundles: windows
+    runs-on: ${{ matrix.runner }}
+    env:
+      CARGO_PROFILE_RELEASE_DEBUG: 0
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Linux desktop dependencies
+        if: startsWith(matrix.target, 'linux-')
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            build-essential curl wget file libxdo-dev libssl-dev \
+            libayatana-appindicator3-dev librsvg2-dev patchelf
+      - name: Check release tag matches project version
+        run: node scripts/check-release-version.mjs "$GITHUB_REF_NAME"
+        shell: bash
+      - run: pnpm install --frozen-lockfile
+      - name: Stage native PDFium for this architecture
+        run: node scripts/stage-pdfium.mjs "${{ matrix.rust_target }}"
+      - name: Package portable CLI
+        run: pnpm package:cli
+      - name: Build macOS app and disk image
+        if: startsWith(matrix.target, 'macos-')
+        run: pnpm package:desktop
+      - name: Build Windows installers
+        if: startsWith(matrix.target, 'windows-')
+        run: pnpm --dir apps/desktop tauri build --bundles msi,nsis
+      - name: Build Linux packages
+        if: startsWith(matrix.target, 'linux-')
+        run: pnpm --dir apps/desktop tauri build --bundles deb,appimage
+      - name: Collect named installers and checksums
+        run: node scripts/collect-release-assets.mjs "${{ matrix.target }}" "$GITHUB_REF_NAME"
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.target }}
+          path: artifacts/release/${{ matrix.target }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 2
+
+  draft-release:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          path: release-assets
+      - name: Create draft GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          mapfile -d '' assets < <(find release-assets -type f -print0 | sort -z)
+          if ((${#assets[@]} == 0)); then
+            echo "No release assets were downloaded" >&2
+            exit 1
+          fi
+          cat > release-notes.md <<'NOTES'
+          PageSplice native desktop installers and portable CLI packages for macOS, Linux, and Windows on ARM64 and x64.
+
+          Every asset has a SHA-256 sidecar. These builds are unsigned development releases. macOS packages use local ad-hoc signing and are not notarized; Windows installers are not code-signed. Review the release and complete publisher signing/notarization before publishing it to users.
+          NOTES
+          gh release create "$RELEASE_TAG" "${assets[@]}" \
+            --verify-tag \
+            --draft \
+            --title "PageSplice $RELEASE_TAG" \
+            --notes-file release-notes.md
+        shell: bash

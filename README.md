@@ -251,6 +251,15 @@ The key is build-only and never enters the app. Asset provenance and SHA-256
 digests are recorded in `design/asset-manifest.json`. Alexandria is supplied under
 its bundled SIL Open Font License. See [design integration](docs/design-system.md).
 
+## Build and release
+
+Push a `vMAJOR.MINOR.PATCH` tag matching the package, Cargo and Tauri versions to
+build native desktop installers and CLI packages for macOS, Linux and Windows on
+ARM64 and x64. GitHub creates a draft release with checksum sidecars after all
+six targets build successfully. See [release targets and publishing steps](docs/releasing.md).
+Draft desktop builds are unsigned development packages; production signing and
+notarization remain release requirements.
+
 ## Verify
 
 ```sh
