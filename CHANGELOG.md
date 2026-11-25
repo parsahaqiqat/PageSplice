@@ -10,7 +10,7 @@
 - Removed the Ask PDF welcome heading, description, and suggested prompts. Opening
   a chat now shows the conversation directly and focuses the message composer.
 
-- Clarified hosted Custom provider setup with base URL, endpoint-scoped API key,
+- Clarified hosted Custom provider setup with base URL, endpoint-scoped credentials,
   typed/discovered tool-capable models, intact third-party model IDs and friendly
   names. Verified authenticated custom-provider PDF tool calls and model switching.
 
@@ -32,8 +32,8 @@
   and package installation/MCP smoke checks to the Windows/Linux/macOS CI matrix.
 - Added shared Rust page plans, native PDFium adapter, standalone CLI and Tauri UI.
 - Added page copy/paste/delete/move, history, guarded exports and basic Markdown.
-- Integrated Chartaab Specimen tokens, original icons and Alexandria offline.
-- Added native/CLI/property/token-sync/UI tests and the staged implementation plan.
+- Integrated Chartaab design tokens, original icons and Alexandria offline.
+- Added native, CLI, property, and UI tests and the staged implementation plan.
 - Added English-only UI checks, light/dark accessibility fixes, prioritized
   progressive rendering, batched page imports and source/history reference eviction.
 - Added PDF Oxide structured Markdown, six root-scoped rmcp tools and a portable

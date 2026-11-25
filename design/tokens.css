@@ -1,8 +1,7 @@
 /*
- * Chartaab design tokens, version 1, from Specimen.
+ * Chartaab design tokens, version 1.
  * Modes: light (the default), dark. Switch with data-theme="dark" on any element; the dark mode also follows the system setting.
  * Use: @import "tokens.css"; then var(--name).
- * Generated: change the tokens in Specimen, not this file.
  */
 :root {
   --palette-orange-base: #ff5b23;

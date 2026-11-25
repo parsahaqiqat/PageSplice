@@ -1,6 +1,7 @@
 {
   "name": "pagesplice",
   "version": "0.1.0",
+  "homepage": "https://chartaab.ir",
   "private": true,
   "packageManager": "pnpm@11.25.0",
   "devDependencies": {

@@ -2,7 +2,7 @@
 
 Convert and arrange documents locally. Everything needed to run the CLI is in
 this folder, including PDFium, the Markdown converter and fonts. No developer
-tools, Python, account, API key or downloads are needed at runtime.
+tools, Python, account, or network access are needed at runtime.
 
 ## Start here (macOS / Linux)
 

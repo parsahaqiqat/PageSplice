@@ -171,8 +171,9 @@ GenerateContent, plus OpenAI-compatible Chat Completions (Custom provider). The
 native service validates and atomically saves base URLs, isolates credentials per
 provider/normalized endpoint, discovers models, and streams bounded responses.
 Only HTTPS or loopback HTTP is accepted; redirects are disabled. Local compatible
-servers may omit authentication. Account buttons open hardcoded provider API key
-pages; the app does not collect or reuse consumer subscription/browser credentials.
+servers may omit authentication. Account buttons open the provider's official
+access settings. The app does not collect or reuse consumer subscription
+credentials.
 The webview receives status, answer text, and stable page IDs. Markdown UI is a
 lazy-loaded chunk. HTTP/TLS initialization waits until the first network request.
 

@@ -7,7 +7,7 @@ license: MIT OR Apache-2.0
 # PageSplice
 
 Use PageSplice for deterministic PDF operations. It runs offline, without an
-account, API key, Python, browser renderer or model downloads. The skill contains
+account, Python, browser renderer, or model downloads. The skill contains
 instructions; the PageSplice executable and matching PDFium library supply the
 runtime. Page numbers start at **1**.
 

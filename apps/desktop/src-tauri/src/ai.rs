@@ -48,7 +48,7 @@ impl Provider {
     }
 }
 fn vault_error() -> String {
-    "Secure storage is unavailable. Unlock your system keychain, or turn off Remember key for this session.".into()
+    "Secure storage is unavailable. Unlock your system keychain, or turn off Remember token for this session.".into()
 }
 struct Credential {
     key: Zeroizing<String>,
@@ -89,7 +89,7 @@ impl Credentials {
         if connection.key_optional {
             Ok(Zeroizing::new(String::new()))
         } else {
-            Err("Add an API key for this endpoint in Settings first.".into())
+            Err("Add a provider token for this endpoint in Settings first.".into())
         }
     }
 }
@@ -175,7 +175,7 @@ impl AiService {
         let credentials = self.credentials.clone();
         tauri::async_runtime::spawn_blocking(move || credentials.lock().unwrap().key(&connection))
             .await
-            .map_err(|_| "Could not read the API key".to_string())?
+            .map_err(|_| "Could not read the provider token".to_string())?
     }
 }
 #[tauri::command]
@@ -251,7 +251,7 @@ pub async fn ai_set_key(
             || key.len() > 4096
             || !key.bytes().all(|b| (33..=126).contains(&b)))
     {
-        return Err("Enter a valid API key without spaces.".into());
+        return Err("Enter a valid provider token without spaces.".into());
     }
     // Stop active uploads before replacing or removing a provider's key.
     for (p, cancel) in service.active.lock().unwrap().values() {
@@ -329,7 +329,7 @@ fn authorized(
     } else {
         key.to_string()
     })
-    .map_err(|_| "Invalid API key".to_string())?;
+    .map_err(|_| "Invalid provider token".to_string())?;
     header.set_sensitive(true);
     let request = if post {
         client.post(url)
@@ -358,7 +358,7 @@ fn check_status(response: &Response) -> Result<(), String> {
     }
     // Never forward provider error bodies: these can echo keys, prompts, or document data.
     Err(match status.as_u16() {
-        401 | 403 => "The provider rejected this key or model. Check your API key and access in Settings.".into(),
+        401 | 403 => "The provider rejected this token or model. Check provider access in Settings.".into(),
         429 => "The provider's quota or rate limit was reached. Check billing or try again later.".into(),
         400 | 404 | 422 => "The provider could not use this request. Check the base URL and model ID; choose a model with PDF or tool support.".into(),
         413 => "This PDF is too large for the provider. Select fewer pages.".into(),
@@ -1130,7 +1130,7 @@ mod tests {
         )
         .await
         .unwrap_err();
-        assert!(error.contains("key"));
+        assert!(error.contains("token"));
         assert!(!error.contains("test-provider-token"));
         task.join().unwrap();
         let (url, task) = mock_http(

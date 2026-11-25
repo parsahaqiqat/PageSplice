@@ -61,7 +61,7 @@ export default function AiSettings() {
       setConnection(connection);
       setBaseUrl(connection.base_url);
       setStatus(await keyStatus(provider));
-      setNotice("Endpoint saved. Keys stay separate for each URL.");
+      setNotice("Endpoint saved. Tokens stay separate for each URL.");
     } catch (e) {
       setError(errorText(e));
     } finally {
@@ -87,10 +87,10 @@ export default function AiSettings() {
       setStatus(await keyStatus(provider));
       setNotice(
         remove
-          ? "Key removed."
+          ? "Token removed."
           : remember
-            ? "Key saved securely."
-            : "Key set for this session.",
+            ? "Token saved securely."
+            : "Token set for this session.",
       );
     } catch (e) {
       setError(errorText(e));
@@ -107,7 +107,7 @@ export default function AiSettings() {
         Optional. Your PDF is shared only when you send a question.
       </p>
       <SelectField
-        label="AI key provider"
+        label="AI provider"
         value={provider}
         options={providers}
         onChange={(value) => setProvider(value as Provider)}
@@ -162,10 +162,12 @@ export default function AiSettings() {
         </div>
       </form>
       {connection && baseUrl.trim() !== connection.base_url && (
-        <p className="fine-print">Save the endpoint before adding a key.</p>
+        <p className="fine-print">Save the endpoint before adding a token.</p>
       )}
       {connection?.key_optional && (
-        <p className="fine-print">Local endpoint. An API key is optional.</p>
+        <p className="fine-print">
+          Local endpoint. A provider token is optional.
+        </p>
       )}
       <form
         onSubmit={(event) => {
@@ -174,7 +176,7 @@ export default function AiSettings() {
         }}
       >
         <label htmlFor="ai-key">
-          API key{" "}
+          Provider token{" "}
           <span className="ai-key-status">
             {status?.configured
               ? status.remembered
@@ -193,8 +195,8 @@ export default function AiSettings() {
           onChange={(event) => setKey(event.target.value)}
           placeholder={
             status?.configured
-              ? "Enter a replacement key"
-              : "Paste your API key"
+              ? "Enter a replacement token"
+              : "Paste your provider token"
           }
           disabled={pending}
         />
@@ -205,11 +207,11 @@ export default function AiSettings() {
             onChange={(event) => setRemember(event.target.checked)}
             disabled={pending}
           />
-          Remember key in system keychain
+          Remember token in system keychain
         </label>
         {!remember && (
           <p className="fine-print">
-            Session only. Any previously saved key stays in your keychain.
+            Session only. Any previously saved token stays in your keychain.
           </p>
         )}
         <div className="ai-key-actions">
@@ -224,7 +226,7 @@ export default function AiSettings() {
             }
             onClick={() => void store(true)}
           >
-            Remove key
+            Remove token
           </button>
           <button
             className="button accent small"
@@ -236,7 +238,7 @@ export default function AiSettings() {
               baseUrl.trim() !== connection.base_url
             }
           >
-            {pending ? "Saving…" : "Save key"}
+            {pending ? "Saving…" : "Save token"}
           </button>
         </div>
       </form>
@@ -255,12 +257,11 @@ export default function AiSettings() {
             )
           }
         >
-          Open {providers.find((p) => p.value === provider)?.label} account /
-          API keys ↗
+          Open {providers.find((p) => p.value === provider)?.label} account ↗
         </button>
       )}
       <p className="fine-print">
-        Sign in at your provider to create an API key. ChatGPT or Claude
+        Sign in at your provider to manage access. ChatGPT or Claude
         subscription sign-in does not connect these APIs.
       </p>
       <p className="fine-print">

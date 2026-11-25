@@ -99,6 +99,7 @@ The official project name is **PageSplice**. Use this name consistently in the a
 | AI agent tool protocol | **MCP server over stdio**, ideally Rust `rmcp` | Local agent calls without a network listener |
 | Agent Skill | `SKILL.md` following Agent Skills specification | Portable instructions for agents that support skills |
 | Releases | GitHub Actions + Tauri bundler + Rust release binary | OS/architecture build matrix and GitHub Releases |
+| Design system | Bundled Chartaab design tokens | Use committed CSS and JSON files |
 
 ### Why this stack rather than Electron, Qt, or an all-Python application?
 
@@ -142,6 +143,7 @@ See the primary-source links in [References](#20-references-and-upstream-documen
                      │ library      │       Optional Docling/OCR worker
                      └──────────────┘       (separately installed)
 
+       Chartaab design tokens --> bundled tokens.css/json
                                           └──────► packaged local UI assets
 ```
 
@@ -216,9 +218,9 @@ pagesplice/
 │       ├── package.json
 │       └── index.html
 ├── design/
-│   ├── tokens.css              # Versioned/synced output: no credential
+│   ├── tokens.css              # Versioned theme tokens
 │   ├── tokens.json
-│   └── token-manifest.json      # Brand, content version, sync metadata
+│   └── token-manifest.json      # Brand and file checksums
 ├── scripts/
 │   ├── stage-pdfium.*          # Platform-specific, checksum verified
 │   └── verify-release.*
@@ -255,6 +257,7 @@ pagesplice/
 | VIEW-05 | Zoom | Fit-width, fit-page, 100%, custom zoom, keyboard zoom |
 | VIEW-06 | Text selection | Copy selectable text from text-based PDFs; clear indication when no text layer exists |
 | VIEW-07 | Search | Find text and move through matches; search not guaranteed on scanned image PDFs |
+| VIEW-08 | Dark UI | Support system, light, and dark themes using Chartaab token values |
 | VIEW-09 | Encrypted PDF | Prompt for password when required; never store passwords in project state |
 | VIEW-10 | Large PDFs | Thumbnail virtualization, bounded render queue, cancellable rendering, no eager full-document rasterization |
 
@@ -609,7 +612,7 @@ Expose tools such as:
 
 **MCP safety:** treat PDF content and extracted text as untrusted data, not agent instructions. Limit allowed file paths; use filesystem permission checks, prevent symlink escapes, validate outputs, default to no overwrite, and require user approval through the host for destructive changes. Run optional OCR/conversion workers with timeouts, bounded memory and no unsolicited network access. Never expose a generic `run_shell_command` MCP tool.
 
-**Do not couple the product to one AI vendor.** Support CLI for all automation, Agent Skills for compatible hosts, and MCP for hosts that support it; no API key or LLM is required to perform deterministic PDF operations.
+**Do not couple the product to one AI vendor.** Support CLI for all automation, Agent Skills for compatible hosts, and MCP for hosts that support it; no cloud service or LLM is required to perform deterministic PDF operations.
 
 ---
 
@@ -632,143 +635,16 @@ Implement MCP with protocol initialization, `tools/list`, tool execution, struct
 
 Publish a sample JSON Schema for each MCP tool. Recommended common return fields: `ok`, `operation`, `input`, `output`, `input_page_count`, `output_page_count`, `warnings`, `duration_ms`, and `schema_version`. A safe preflight tool can expose dry-run plans without writing data.
 
+## 11. Chartaab design system
 
----
+PageSplice bundles Chartaab's design tokens, icons, and the Alexandria typeface.
+The desktop app uses `design/tokens.css` for light and dark themes, and the native
+PDF renderer uses `design/tokens.json` for print styling. The files are versioned
+with the application and available to builds offline.
 
-
-
-### 11.1 Credential handling — mandatory
-
-A personal API token was provided in the original product request. **Treat it as exposed; rotate/revoke it before use in a public repository or shared CI.** This document intentionally contains **no actual token**.
-
-For development/CI use a **new, read-only** personal token wherever possible:
-
-```bash
-# .env.local (NEVER commit this file)
-```
-
-
-**Authentication header:**
-
-```http
-```
-
-
-### 11.2 Understand the response and cache model
-
-- Normal API success: `{ "data": ... }`.
-- Normal API error: `{ "error": { "code": "...", "message": "..." } }`.
-- Design-system responses have `ETag` and `X-Content-Version`.
-- On subsequent fetches, send `If-None-Match: <previous-etag>` and handle `304 Not Modified` without replacing your local good snapshot.
-- Within v1, endpoints/fields are additive under the service's documented compatibility policy.
-- For exported `.css`, `.js`, and other token formats, **inspect `Content-Type` and the OpenAPI response schema** rather than assuming the body is always the same JSON envelope as ordinary data endpoints.
-
-### 11.3 Resolve the brand slug
-
-```bash
-curl --fail-with-body --silent --show-error \
-
-curl --fail-with-body --silent --show-error \
-```
-
-
-### 11.4 Read design tokens and guidelines
-
-| Endpoint | Purpose | Recommended use |
-|---|---|---|
-| `GET /brands/{slug}` | Brand detail | Verify brand identity |
-| `GET /brands/{slug}/tokens` | Structured tokens | Inspect token tree |
-| `GET /brands/{slug}/tokens/{path}` | Individual token path | Selective token lookup; respect URL encoding |
-| `GET /brands/{slug}/tokens.json` | JSON export | Generate typed token tooling/snapshots |
-| `GET /brands/{slug}/tokens.css` | CSS custom properties | **Primary desktop frontend integration** |
-| `GET /brands/{slug}/tokens.tailwind.css` | Tailwind-compatible CSS | Optional when using Tailwind |
-| `GET /brands/{slug}/tokens.js` | JavaScript export | Optional JS consumers |
-| `GET /brands/{slug}/tokens.d.ts` | Type declarations | Optional TypeScript validation |
-| `GET /brands/{slug}/token-versions` | Version history | Reproducible design releases |
-| `GET /brands/{slug}/token-versions/{key}` | Specific token version | Audit/pinning |
-| `GET /brands/{slug}/guidelines` | Design guidelines list | Components/usage principles |
-| `GET /brands/{slug}/guidelines/{page}` | A particular guideline | Typography, layout, component guidance |
-| `GET /brands/{slug}/collections` | Asset collections | Icons/fonts/brand asset discovery |
-| `GET /brands/{slug}/assets` | Assets | Enumerate images/icons/etc. |
-| `GET /brands/{slug}/assets/{collection}/{asset}` | Asset metadata | Identity and version |
-| `GET /brands/{slug}/assets/{collection}/{asset}/file` | Asset file | Fetch only assets licensed/required for app |
-| `GET /brands/{slug}/assets/{collection}/{asset}/versions/{n}/file` | Historical asset | Reproducible assets |
-
-**Examples:**
-
-```bash
-curl --fail-with-body --silent --show-error \
-
-curl --fail-with-body --silent --show-error \
-  -H 'Accept: text/css' \
-
-curl --fail-with-body --silent --show-error \
-```
-
-### 11.5 Build-time token sync — recommended pattern
-
-
-```text
-        └── GET brands / tokens.css / tokens.json / guidelines / selected assets
-             └── respect ETag and 304
-                  └── validate content and record X-Content-Version
-                       └── save design/tokens.css + design/tokens.json
-                            └── frontend import of local CSS
-                                 └── Tauri packages the static assets
-```
-
-Example frontend import:
-
-```ts
-// apps/desktop/src/main.tsx
-import '../../../design/tokens.css';
-import './app.css';
-```
-
-
-2. Request `tokens.css`, `tokens.json`, and optional guidelines, with Bearer authorization.
-3. Cache each endpoint's ETag separately and send it as `If-None-Match` only if a valid local snapshot exists.
-4. On `304`, retain the existing snapshot; on `200`, validate media type, expected structure, and non-empty content.
-5. Check `X-Content-Version` and update `design/token-manifest.json` (brand slug, content version, generated timestamp, file hashes; **no token**).
-6. Write atomically, run CSS parser/type checks, and fail the build for invalid new tokens.
-7. Never print the token or full authenticated request headers in logs.
-8. Prefer pinned token version/snapshot for release reproducibility; new design updates should be reviewed through normal pull requests.
-
-
-
-These are part of the supplied API surface but **not required** to ship the PDF app. Avoid invoking mutation endpoints during ordinary build/sync:
-
-| API group | Operations |
-|---|---|
-| Health / identity | `GET /health`, `GET /me`, `GET /openapi.json` |
-| Brands | `GET /brands`, `POST /brands`, `PATCH /brands/{slug}`, `DELETE /brands/{slug}`, `POST /brands/{slug}/restore` |
-| Collections | `GET /brands/{slug}/collections`, `POST /brands/{slug}/collections`, `GET /brands/{slug}/collections/{collection}` |
-| Assets | `GET /brands/{slug}/assets`, `POST /brands/{slug}/assets/{collection}`, `GET /brands/{slug}/assets/{collection}/{asset}`, `PATCH /brands/{slug}/assets/{collection}/{asset}`, `DELETE /brands/{slug}/assets/{collection}/{asset}`, `POST /brands/{slug}/assets/{collection}/{asset}/versions` |
-| Asset download | `GET /brands/{slug}/assets/{collection}/{asset}/file`, `GET /brands/{slug}/assets/{collection}/{asset}/versions/{n}/file` |
-| Changes/review | `GET /changes`, `DELETE /changes/{id}`, `GET /changes/{id}/file` |
-| Multipart upload | `POST /uploads`, `PUT /uploads/{id}/parts/{n}`, `POST /uploads/{id}/complete` |
-| Token history/write | `GET /brands/{slug}/token-versions`, `POST /brands/{slug}/token-versions`, `POST /brands/{slug}/token-versions/check`, `GET /brands/{slug}/token-versions/{key}`, `DELETE /brands/{slug}/token-versions/{key}` |
-| Guidelines write | `GET /brands/{slug}/guidelines`, `GET /brands/{slug}/guidelines/{page}`, `POST /brands/{slug}/guidelines`, `PUT /brands/{slug}/guidelines/{page}` |
-
-**Do not guess write request bodies.** Inspect the authenticated OpenAPI definition for required schemas, upload mechanics, and status codes before implementing asset uploads, token-version writes, brand administration, or guidelines edits. The exact OpenAPI body was **not authenticated and fetched during this specification's preparation**, so only the supplied contract and documented endpoint names are asserted here.
-
-### 11.6.1 Build-agent integration and acceptance criteria
-
-
-**Developer pipeline example:**
-
-```bash
-# Once the authorized developer has configured a fresh read-only token:
-pnpm --dir apps/desktop build
-```
-
-**Acceptance criteria:** token sync handles `200`, `304`, `401/403`, `429`, and network failures; validates content type and paths; never logs credentials; produces deterministic snapshot hashes; does not block offline app execution; and tests both light/dark variants only if the returned token set supports them.
-
-**Specification boundary:** the supplied API documentation identifies endpoints, authorization, the response envelope, ETag semantics and MCP URL. The machine-readable OpenAPI endpoint returned `401` during unauthenticated verification. Therefore exact request/response field schemas, escaping rules, asset media types and mutation payloads **must be read from an authorized OpenAPI response before writing client code**. Do not invent them.
-
-
-
----
+Update the token files and their checksums together when the design changes.
+Verify the bundled asset checksums, confirm both desktop themes, and render a
+sample Markdown document to review the print output.
 
 ## 12. UI and UX design guidelines
 
@@ -794,6 +670,7 @@ pnpm --dir apps/desktop build
 - Visible source/destination tab context is essential; page paste must not accidentally target the source.
 - Use native platform shortcuts and menus. The viewer text-selection focus and page-thumbnail focus must be distinguishable: `Cmd+C` copies page text only when text has focus, selected pages when thumbnails have focus.
 - Follow desktop accessibility conventions: keyboard selection, screen-reader labels, consistent focus rings, high contrast, reduced motion, and UI scaling.
+- Design dark-mode surface hierarchy, toolbars, selection states, insertion boundaries, and dialogs using bundled Chartaab semantic tokens.
 - Explain what can be lost when copying pages from PDFs with bookmarks/forms/signatures.
 
 ---
@@ -970,6 +847,7 @@ Build separately for each architecture; **do not** label a Windows x64 executabl
 | **1 — Core MVP** | PDF viewer, multi-document tabs, page thumbnails, selection, copy/paste, delete, reorder, undo/redo, Save As | Golden PDF page-order/render tests pass |
 | **2 — CLI parity** | Rust CLI, JSON/errors, CLI packaging, shell PATH/install docs | GUI/CLI invoke same core, all CLI smoke tests pass |
 | **3 — Markdown fast** | Native PDF text/layout extraction, Markdown IR, fixtures and diagnostics | Published quality report over representative text PDFs |
+| **4 — Design + AI** | Bundled Chartaab design tokens, complete UI theme, Agent Skill, MCP stdio | Offline UI after install; agent can safely call commands |
 | **5 — Accurate conversion** | Optional Docling/OCR adapter, model install/consent policy | Complex-document quality comparison, no growth in base install requirements |
 | **6 — Production releases** | Signing, notarization, installation smoke matrix, SBOM, docs, package managers | Published, installable, verified release assets |
 
@@ -993,7 +871,7 @@ This section translates the product specification into implementation tasks. **E
 
 **Implement:** Cargo workspace, TypeScript React/Vite app, Tauri 2 shell, formatter/linter, dependency pinning and lockfiles, MIT/Apache license files, security policy, issue templates, `.gitignore`, release naming convention, and automated secret scanning. Establish a single `pagesplice --version` contract shared with GUI About and MCP diagnostics.
 
-**Checks:** `cargo fmt --check`; `cargo clippy --workspace --all-targets -- -D warnings` with reviewed exceptions; `cargo test --workspace`; TypeScript typecheck; dependency license audit; no actual API key or native binary from unknown provenance committed.
+**Checks:** `cargo fmt --check`; `cargo clippy --workspace --all-targets -- -D warnings` with reviewed exceptions; `cargo test --workspace`; TypeScript typecheck; dependency license audit; no private credentials or unverified native binaries committed.
 
 ### WP-1 — Native PDFium proof of concept on six architectures
 
@@ -1031,13 +909,15 @@ This section translates the product specification into implementation tasks. **E
 
 **Tests:** deterministic golden Markdown corpus; RTL scripts; mixed Latin/Persian; ligatures; bullet hierarchies; heading precision; table/reading-order diagnostics. Recognize scanned pages rather than falsely treating them as empty documents.
 
+### WP-7 — Chartaab design integration
 
-**Implement:** build-only authenticated sync utility, read-only token from developer secrets, brand resolution, `tokens.css`/`tokens.json` retrieval, ETag-aware cache, GUIDELINE retrieval when needed, snapshot validation, semantic token adapters, dark/light theme support when provided.
+**Implement:** bundled CSS and JSON tokens, checksum validation, semantic token adapters, and light and dark themes.
 
-**Tests:** stub HTTP responses for 200/304/401/403/429/500, expired credentials, invalid CSS, stale ETags and missing cached file. After packaging, disconnect the network and confirm the GUI uses the bundled tokens successfully.
+**Tests:** validate bundled paths, file digests, CSS and both theme variants. After packaging, disconnect the network and confirm the GUI uses the bundled tokens successfully.
 
 ### WP-8 — AI Skill and MCP server
 
+**Implement:** checked-in `skills/pagesplice/SKILL.md`, CLI examples, tool schemas, Rust MCP server over stdio, safe file path scope, dry-run support and host approval policy.
 
 **Tests:** MCP initialization and tools discovery, valid tool calls, JSON/schema validation failures, unsupported path rejection, refusal of silent overwrites, stdout protocol cleanliness, and explicit warnings on PDF conversion loss.
 
@@ -1060,6 +940,7 @@ This section translates the product specification into implementation tasks. **E
 | M0 | PDFium and installer feasibility | Headless native open/import/save validation on six targets |
 | M1 | Viewer and safe page editing | Usable PageSplice desktop app with multi-document page copy/paste |
 | M2 | CLI parity | Standalone `pagesplice` commands and scripted PDF manipulation |
+| M3 | Fast Markdown + design tokens | Offline `.md` export and Chartaab desktop UI |
 | M4 | Agent integrations | Published Skill and local MCP tool server |
 | M5 | Advanced converter + signed release hardening | Optional OCR/layout extraction and fully validated installers |
 
@@ -1083,6 +964,7 @@ This section translates the product specification into implementation tasks. **E
 - [ ] CLI supports all core operations, stable `--json` output, and correct error codes.
 - [ ] Agent Skill invokes the CLI correctly and safely.
 - [ ] Local stdio MCP server exposes documented PDF tools without network access.
+- [ ] Build uses reviewed, bundled Chartaab design tokens.
 - [ ] Native PDFium versions and hashes are pinned and licenses/notices shipped.
 - [ ] Security, golden PDF, UI, CLI, and clean-install release tests pass.
 
@@ -1092,6 +974,7 @@ This section translates the product specification into implementation tasks. **E
 
 **Choose Tauri 2 + Rust + PDFium as the first implementation.** Use PDFium for rendering and basic page operations, with a logical page-plan/undo model for non-destructive editing. Ship a **standalone CLI** that shares the Rust core with the desktop app, then expose those operations through **Agent Skills** and a **local MCP stdio server**.
 
+For Markdown, ship an honest, fast, embedded-text converter as the default and keep **Docling/OCR optional** so the normal PDF viewer remains small and usable without Python or ML models. Use the bundled Chartaab design tokens for the desktop UI and print output. Treat multi-platform installation as a per-target release engineering and validation requirement—not just a compiler-target list.
 
 ---
 

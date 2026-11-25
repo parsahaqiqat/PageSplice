@@ -6,8 +6,7 @@ implementation and evidence; unchecked tasks are not shipped capabilities.
 ## First vertical slice (0.1.0 development)
 
 1. Bootstrap Rust workspace, React/Vite and Tauri 2, lock dependencies.
-2. Resolve Chartaab via authenticated Specimen reads; snapshot real tokens and
-   versioned app icons. Bundle the supplied Alexandria variable font.
+2. Bundle the Chartaab design tokens and versioned app icons. Bundle the supplied Alexandria variable font.
 3. Pin PDFium 8125 with upstream SHA-256 digests for all six targets. Prove native
    open, render, import, save and reopen on this macOS ARM64 development host.
 4. Implement stable page identities, non-destructive plans, range validation,
@@ -17,7 +16,7 @@ implementation and evidence; unchecked tasks are not shipped capabilities.
 6. Expose shared operations through a standalone Clap CLI, JSON and dry run.
 7. Add honest embedded-text Markdown export with scan diagnostics.
 8. Verify domain invariants, native structural output, frontend compilation,
-   token-sync error handling and representative end-to-end editing.
+   bundled design asset integrity and representative end-to-end editing.
 
 ## Follow-up milestones and release gates
 

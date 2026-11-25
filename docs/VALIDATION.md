@@ -9,7 +9,7 @@ pnpm 11.25.0, pdfium-render 0.9.5 and pinned native PDFium chromium/8125.
 ## Passed locally
 
 - `pnpm build`: strict TypeScript check and Vite production build.
-- `pnpm test`: 10 HTTP/token validation, cache, failure and credential-handling tests.
+- `pnpm test` checks the bundled design files and their checksums.
 - `cargo fmt --all --check` and `cargo clippy --workspace --all-targets -- -D warnings`.
 - `cargo test --workspace --locked`: 46 passing Rust tests, including 15 desktop
   tests, 13 Markdown/layout tests, 6 core tests, 7 CLI/agent tests, 1 MCP policy
@@ -395,8 +395,7 @@ physical-coordinate drop tests remain the evidence for image-page insertion.
   Pages only. The running debug bundle was refreshed from the signed release.
 - These checks use local mock providers and dummy tokens, not paid/live provider
   accounts. Provider authentication, billing, and third-party endpoint/model
-  capabilities still need user acceptance with real credentials. API-key account
-  links are provided; consumer ChatGPT/Claude OAuth is not implemented. Chats are
+  capabilities still need user acceptance with real credentials. Provider account links are provided; consumer ChatGPT/Claude OAuth is not implemented. Chats are
   in memory only and are released when the PDF or app closes. Windows/Linux UI and
   credential stores were not executed on this macOS host.
 
