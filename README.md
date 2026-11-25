@@ -8,8 +8,12 @@ React, Rust, and PDFium, it keeps reading, editing, conversion, and file operati
 on the user's device. Optional AI chat sends a selected PDF only when the user asks
 a question.
 
-The project is under active development. Releases and platform support are documented
-in [the changelog](CHANGELOG.md) and [validation record](docs/VALIDATION.md).
+**[Download PageSplice](https://github.com/parsahaqiqat/PageSplice/releases)**.
+Open **Assets** in the newest prerelease and choose your operating system and CPU.
+Use `.dmg` for macOS, `.setup.exe` or `.msi` for Windows, and `.deb` or
+`.AppImage` for Linux. Choose `arm64` for Apple silicon or another ARM64 CPU,
+and `x64` for a 64-bit Intel or AMD CPU. The changelog and validation record
+cover platform support. [Changelog](CHANGELOG.md) · [Validation](docs/VALIDATION.md)
 
 The GUI supports five-colour highlights in both workspace and Pages only views.
 Drop supported raster images into an open PDF to add them as new pages; drop
@@ -255,10 +259,9 @@ its bundled SIL Open Font License. See [design integration](docs/design-system.m
 
 Push a `vMAJOR.MINOR.PATCH` tag matching the package, Cargo and Tauri versions to
 build native desktop installers and CLI packages for macOS, Linux and Windows on
-ARM64 and x64. GitHub creates a draft release with checksum sidecars after all
-six targets build successfully. See [release targets and publishing steps](docs/releasing.md).
-Draft desktop builds are unsigned development packages; production signing and
-notarization remain release requirements.
+ARM64 and x64. GitHub publishes a development prerelease with checksum sidecars
+after all six targets build successfully. You can also dispatch the workflow
+from GitHub Actions. [Release targets and publishing steps](docs/releasing.md)
 
 ## Verify
 

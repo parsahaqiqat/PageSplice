@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -17,27 +18,21 @@ jobs:
           - target: macos-arm64
             runner: macos-15
             rust_target: aarch64-apple-darwin
-            bundles: macos
           - target: macos-x64
             runner: macos-15-intel
             rust_target: x86_64-apple-darwin
-            bundles: macos
           - target: linux-x64
             runner: ubuntu-22.04
             rust_target: x86_64-unknown-linux-gnu
-            bundles: linux
           - target: linux-arm64
             runner: ubuntu-22.04-arm
             rust_target: aarch64-unknown-linux-gnu
-            bundles: linux
           - target: windows-x64
             runner: windows-2025
             rust_target: x86_64-pc-windows-msvc
-            bundles: windows
           - target: windows-arm64
             runner: windows-11-arm
             rust_target: aarch64-pc-windows-msvc
-            bundles: windows
     runs-on: ${{ matrix.runner }}
     env:
       CARGO_PROFILE_RELEASE_DEBUG: 0
@@ -57,11 +52,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y \
             libwebkit2gtk-4.1-dev \
-            build-essential curl wget file libxdo-dev libssl-dev \
+            build-essential curl wget file zip libxdo-dev libssl-dev \
             libayatana-appindicator3-dev librsvg2-dev patchelf
-      - name: Check release tag matches project version
-        run: node scripts/check-release-version.mjs "$GITHUB_REF_NAME"
-        shell: bash
+      - name: Check release version
+        id: version
+        run: node scripts/check-release-version.mjs
       - run: pnpm install --frozen-lockfile
       - name: Stage native PDFium for this architecture
         run: node scripts/stage-pdfium.mjs "${{ matrix.rust_target }}"
@@ -77,32 +72,34 @@ jobs:
         if: startsWith(matrix.target, 'linux-')
         run: pnpm --dir apps/desktop tauri build --bundles deb,appimage
       - name: Collect named installers and checksums
-        run: node scripts/collect-release-assets.mjs "${{ matrix.target }}" "$GITHUB_REF_NAME"
-        shell: bash
+        run: node scripts/collect-release-assets.mjs "${{ matrix.target }}" "${{ steps.version.outputs.tag }}"
       - uses: actions/upload-artifact@v4
         with:
           name: release-${{ matrix.target }}
           path: artifacts/release/${{ matrix.target }}/
           if-no-files-found: error
           compression-level: 0
-          retention-days: 2
+          retention-days: 7
 
-  draft-release:
+  publish:
     needs: build
     runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
+      - name: Check release version
+        id: version
+        run: node scripts/check-release-version.mjs
       - uses: actions/download-artifact@v4
         with:
           pattern: release-*
           path: release-assets
-      - name: Create draft GitHub release
+      - name: Publish GitHub prerelease
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
         run: |
           mapfile -d '' assets < <(find release-assets -type f -print0 | sort -z)
           if ((${#assets[@]} == 0)); then
@@ -110,13 +107,32 @@ jobs:
             exit 1
           fi
           cat > release-notes.md <<'NOTES'
-          PageSplice native desktop installers and portable CLI packages for macOS, Linux, and Windows on ARM64 and x64.
+          Choose a desktop installer under **Assets**.
 
-          Every asset has a SHA-256 sidecar. These builds are unsigned development releases. macOS packages use local ad-hoc signing and are not notarized; Windows installers are not code-signed. Review the release and complete publisher signing/notarization before publishing it to users.
+          | Operating system | ARM64 | x64 |
+          | --- | --- | --- |
+          | macOS | `macos-arm64.dmg` (Apple silicon) | `macos-x64.dmg` (Intel) |
+          | Windows | `windows-arm64.setup.exe` or `windows-arm64.msi` | `windows-x64.setup.exe` or `windows-x64.msi` |
+          | Linux | `linux-arm64.deb` or `linux-arm64.AppImage` | `linux-x64.deb` or `linux-x64.AppImage` |
+
+          Portable CLI packages and the PageSplice agent skill are also under **Assets**. Use the matching `.sha256` file to verify each download.
+
+          This is a development prerelease. macOS packages use ad-hoc signing and are not notarized. Windows installers are unsigned.
           NOTES
-          gh release create "$RELEASE_TAG" "${assets[@]}" \
-            --verify-tag \
-            --draft \
-            --title "PageSplice $RELEASE_TAG" \
-            --notes-file release-notes.md
+          build_commit=$(git rev-parse HEAD)
+          tag_commit=$(git ls-remote --tags origin "refs/tags/$RELEASE_TAG" "refs/tags/$RELEASE_TAG^{}" | tail -n 1 | cut -f 1)
+          if [[ -n "$tag_commit" && "$tag_commit" != "$build_commit" ]]; then
+            echo "$RELEASE_TAG already points to another commit" >&2
+            exit 1
+          fi
+          if ! draft=$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft); then
+            gh release create "$RELEASE_TAG" --target "$build_commit" \
+              --draft --prerelease --title "PageSplice $RELEASE_TAG" \
+              --notes-file release-notes.md
+          elif [[ "$draft" != true ]]; then
+            echo "$RELEASE_TAG has already been published" >&2
+            exit 1
+          fi
+          gh release upload "$RELEASE_TAG" "${assets[@]}" --clobber
+          gh release edit "$RELEASE_TAG" --draft=false --prerelease --target "$build_commit"
         shell: bash
