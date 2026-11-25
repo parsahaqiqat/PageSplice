@@ -26,7 +26,14 @@ import {
 import { highlightColors, SearchExcerpt } from "./Annotations";
 import { DocumentArt, Icon, Modal, Tool } from "./components";
 import { SelectField } from "./SelectField";
-import { Reader, readingLayouts, type ReadingLayout } from "./Reader";
+import {
+  Reader,
+  readingLayouts,
+  FIT_WIDTH,
+  FIT_PAGE,
+  clampZoom,
+  type ReadingLayout,
+} from "./Reader";
 import { ReadingControls } from "./ReadingControls";
 import { ThumbnailPanel } from "./ThumbnailPanel";
 
@@ -113,7 +120,28 @@ export default function App() {
   const [passwordPath, setPasswordPath] = useState("");
   const [password, setPassword] = useState("");
   const [passwordRejected, setPasswordRejected] = useState(false);
-  const [zoom, setZoom] = useState(-1);
+  const [documentZoom, setDocumentZoom] = useState<Record<string, number>>({});
+  const zoom = documentZoom[activeId] ?? FIT_WIDTH;
+  const renderedScale = useRef(1);
+  const updateRenderedScale = useCallback((scale: number) => {
+    renderedScale.current = scale;
+  }, []);
+  const setZoom = useCallback(
+    (value: number) => {
+      if (activeId)
+        setDocumentZoom((previous) => ({ ...previous, [activeId]: value }));
+    },
+    [activeId],
+  );
+  function stepZoom(amount: number) {
+    if (!activeId) return;
+    setDocumentZoom((previous) => {
+      const current = previous[activeId];
+      const scale =
+        current !== undefined && current > 0 ? current : renderedScale.current;
+      return { ...previous, [activeId]: clampZoom(scale + amount) };
+    });
+  }
   const [defaultView, setDefaultView] = useState<PdfView>(savedPdfView);
   const defaultViewRef = useRef(defaultView);
   defaultViewRef.current = defaultView;
@@ -552,6 +580,12 @@ export default function App() {
     await perform("Closing PDF", async () => {
       await request("close", { document_id: target.id });
       setDocuments((old) => old.filter((d) => d.id !== target.id));
+      setDocumentZoom((previous) => {
+        if (!(target.id in previous)) return previous;
+        const next = { ...previous };
+        delete next[target.id];
+        return next;
+      });
       if (target.id === activeId)
         setActiveId(documents.find((d) => d.id !== target.id)?.id ?? "");
     });
@@ -1216,19 +1250,19 @@ export default function App() {
         }
         break;
       case "zoom-in":
-        setZoom((value) => Math.min(2.5, (value > 0 ? value : 1) + 0.1));
+        stepZoom(0.1);
         break;
       case "zoom-out":
-        setZoom((value) => Math.max(0.25, (value > 0 ? value : 1) - 0.1));
+        stepZoom(-0.1);
         break;
       case "actual-size":
         setZoom(1);
         break;
       case "fit-page":
-        setZoom(-1);
+        setZoom(FIT_PAGE);
         break;
       case "fit-width":
-        setZoom(0);
+        setZoom(FIT_WIDTH);
         break;
       case "previous":
         selectPage(Math.max(0, (readingRow - 1) * pageStep));
@@ -1338,14 +1372,9 @@ export default function App() {
         event.preventDefault();
         moveToBoundary(doc.pages.length);
       }
-      if (command && ["+", "=", "-"].includes(event.key)) {
+      if (command && doc && ["+", "=", "-"].includes(event.key)) {
         event.preventDefault();
-        setZoom((z) =>
-          Math.max(
-            0.25,
-            Math.min(2.5, (z > 0 ? z : 1) + (event.key === "-" ? -0.1 : 0.1)),
-          ),
-        );
+        stepZoom(event.key === "-" ? -0.1 : 0.1);
       }
       if (event.key === "Escape") {
         updateSelection({ ids: [] });
@@ -1825,6 +1854,7 @@ export default function App() {
               onLayout={setLayout}
               zoom={zoom}
               onZoom={setZoom}
+              onRenderedScale={updateRenderedScale}
               onNavigate={selectPage}
               onVisible={(current) => updateSelection({ current })}
               onUndo={() => void edit("undo")}

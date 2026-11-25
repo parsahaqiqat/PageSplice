@@ -29,6 +29,11 @@ export const readingLayouts: { value: ReadingLayout; label: string }[] = [
   { value: "two-continuous", label: "Two pages continuous" },
 ];
 
+export const FIT_WIDTH = 0;
+export const FIT_PAGE = -1;
+export const clampZoom = (value: number) =>
+  Math.max(0.05, Math.min(2.5, value));
+
 type PinchEvent = Event & {
   scale: number;
   clientX?: number;
@@ -50,6 +55,7 @@ export function Reader({
   onLayout,
   zoom,
   onZoom,
+  onRenderedScale,
   onNavigate,
   onVisible,
   onUndo,
@@ -74,6 +80,7 @@ export function Reader({
   onLayout: (layout: ReadingLayout) => void;
   zoom: number;
   onZoom: (zoom: number) => void;
+  onRenderedScale: (scale: number) => void;
   onNavigate: (index: number) => void;
   onVisible: (index: number) => void;
   onUndo: () => void;
@@ -115,16 +122,15 @@ export function Reader({
       ),
     [doc.pages],
   );
-  const fitScale = Math.max(
-    0.05,
+  const fitScale = clampZoom(
     (fitWidth - (columns - 1) * 24) / (widest * columns),
   );
   const scale =
-    zoom > 0
-      ? zoom
-      : zoom < 0
-        ? Math.max(0.05, Math.min(fitScale, (size.height - 48) / tallest))
-        : fitScale;
+    zoom === FIT_WIDTH
+      ? fitScale
+      : zoom === FIT_PAGE
+        ? clampZoom(Math.min(fitScale, (size.height - 48) / tallest))
+        : zoom;
   const rows = useMemo(() => {
     const result = [];
     for (let index = 0; index < doc.pages.length; index += columns) {
@@ -186,7 +192,8 @@ export function Reader({
   };
   useLayoutEffect(() => {
     zoomTarget.current = scale;
-  }, [scale]);
+    onRenderedScale(scale);
+  }, [scale, onRenderedScale]);
 
   useLayoutEffect(() => {
     if (!native) return;
@@ -234,7 +241,7 @@ export function Reader({
       event: { clientX?: number; clientY?: number },
     ) => {
       if (!Number.isFinite(value) || value <= 0) return;
-      zoomTarget.current = Math.max(0.1, Math.min(2.5, value));
+      zoomTarget.current = clampZoom(value);
       queued = {
         scale: zoomTarget.current,
         clientX: event.clientX,
@@ -444,7 +451,7 @@ export function Reader({
               <Tool
                 label="Zoom out"
                 disabled={!rows.length}
-                onClick={() => onZoom(Math.max(0.1, scale - 0.1))}
+                onClick={() => onZoom(clampZoom(scale - 0.1))}
               >
                 −
               </Tool>
@@ -454,7 +461,7 @@ export function Reader({
               <Tool
                 label="Zoom in"
                 disabled={!rows.length}
-                onClick={() => onZoom(Math.min(2.5, scale + 0.1))}
+                onClick={() => onZoom(clampZoom(scale + 0.1))}
               >
                 +
               </Tool>
@@ -464,16 +471,22 @@ export function Reader({
                 label="Zoom mode"
                 compact
                 value={
-                  zoom < 0
+                  zoom === FIT_PAGE
                     ? "page"
-                    : zoom === 0
+                    : zoom === FIT_WIDTH
                       ? "width"
                       : zoom === 1
                         ? "actual"
                         : "custom"
                 }
                 onChange={(value) =>
-                  onZoom(value === "page" ? -1 : value === "width" ? 0 : 1)
+                  onZoom(
+                    value === "page"
+                      ? FIT_PAGE
+                      : value === "width"
+                        ? FIT_WIDTH
+                        : 1,
+                  )
                 }
                 options={[
                   { value: "page", label: "Fit page" },
@@ -491,15 +504,17 @@ export function Reader({
                 ]}
               />
               <button
-                onClick={() => onZoom(0)}
-                className={`zoom-fit ${zoom === 0 ? "tool-active" : ""}`}
+                onClick={() => onZoom(FIT_WIDTH)}
+                aria-pressed={zoom === FIT_WIDTH}
+                className={`zoom-fit ${zoom === FIT_WIDTH ? "tool-active" : ""}`}
               >
                 Fit width
               </button>
               <button
-                className={`zoom-fit ${zoom < 0 ? "tool-active" : ""}`}
+                className={`zoom-fit ${zoom === FIT_PAGE ? "tool-active" : ""}`}
+                aria-pressed={zoom === FIT_PAGE}
                 disabled={!spread}
-                onClick={() => onZoom(-1)}
+                onClick={() => onZoom(FIT_PAGE)}
               >
                 Fit page
               </button>

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Open PDFs at Fit width for easier reading. Each open tab keeps its own zoom.
+
 ## 0.3.0 — 25 November 2026
 
 - Apply the PageSplice sub-brand across Home, document tabs, the workspace,
