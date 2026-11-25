@@ -235,7 +235,8 @@
      1.0,
      1.0
     ],
-    "hex": "#ffffff1f"
+    "hex": "#ffffff",
+    "alpha": 0.1216
    },
    "$description": "The hairline round a PDF page."
   },
@@ -312,7 +313,8 @@
      0.5608,
      0.9176
     ],
-    "hex": "#5b8fea40"
+    "hex": "#5b8fea",
+    "alpha": 0.251
    },
    "$description": "Search matches: fill."
   },
@@ -325,7 +327,8 @@
      0.6824,
      1.0
     ],
-    "hex": "#5aaeff59"
+    "hex": "#5aaeff",
+    "alpha": 0.349
    },
    "$description": "Selected PDF text."
   },

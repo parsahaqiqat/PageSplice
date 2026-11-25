@@ -1,11 +1,12 @@
-"""Checks the drop-in tokens.json against the repo's: every value the PDF renderer reads must be identical.
+"""Checks the drop-in tokens.json against the repo's main branch: every value the PDF renderer reads must be identical.
     python verify_tokens.py"""
 import json
 
 from ps import REPO, ROOT
 
 new = json.loads((ROOT / "tokens" / "tokens.json").read_text(encoding="utf-8"))
-old = json.loads((REPO / "design" / "tokens.json").read_text(encoding="utf-8"))
+import subprocess
+old = json.loads(subprocess.run(["git", "-C", str(REPO), "show", "origin/main:design/tokens.json"], capture_output=True, text=True, encoding="utf-8").stdout)
 
 
 def at(doc, pointer):

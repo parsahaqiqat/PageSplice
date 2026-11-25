@@ -29,8 +29,12 @@ HIGHLIGHT = [("yellow", "#FFD840"), ("green", "#5BD28B"), ("blue", "#5AAEFF"), (
 
 
 def colour(hexv, desc=None):
-    h = hexv.lstrip("#")
-    t = {"$type": "color", "$value": {"colorSpace": "srgb", "components": [round(int(h[i:i + 2], 16) / 255, 4) for i in (0, 2, 4)], "hex": hexv.lower()}}
+    """DTCG colour: six-digit hex, and alpha in its own field when there is one (#RRGGBBAA in, never out)."""
+    h = hexv.lstrip("#").lower()
+    v = {"colorSpace": "srgb", "components": [round(int(h[i:i + 2], 16) / 255, 4) for i in (0, 2, 4)], "hex": "#" + h[:6]}
+    if len(h) == 8:
+        v["alpha"] = round(int(h[6:], 16) / 255, 4)
+    t = {"$type": "color", "$value": v}
     if desc:
         t["$description"] = desc
     return t
@@ -196,7 +200,7 @@ def flatten(prefix, node, out):
 def css_value(t):
     v, typ = t["$value"], t.get("$type")
     if typ == "color":
-        return v["hex"]
+        return v["hex"] + (f"{round(v['alpha'] * 255):02x}" if "alpha" in v else "")
     if typ in ("dimension", "duration"):
         return f'{v["value"]:g}{v["unit"]}'
     if typ == "fontFamily":
