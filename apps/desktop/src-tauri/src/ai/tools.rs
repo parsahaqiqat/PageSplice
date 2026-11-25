@@ -1,5 +1,84 @@
-//! Bounded, read-only tools. The model never chooses a path, document ID, or URL.
+//! Bounded PDF readers and page proposals. Tools cannot modify files or the workspace.
 use super::{Provider, Request, Value, Worker, json};
+use pagesplice_pdf::{InsertPosition, valid_page_proposal};
+use serde::{Deserialize, Serialize};
+use uuid::Uuid;
+
+pub const PROPOSE_PAGES: &str = "propose_pdf_pages";
+
+#[derive(Serialize)]
+pub struct PageProposal {
+    pages: Vec<String>,
+    position: InsertPosition,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum Placement {
+    Start,
+    End,
+    Before,
+    After,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ProposalArguments {
+    pages: Vec<String>,
+    placement: Placement,
+    page: Option<usize>,
+}
+
+fn parse_proposal(call: &Call, page_ids: &[Uuid]) -> Result<PageProposal, &'static str> {
+    let args: ProposalArguments = serde_json::from_value(call.arguments.clone())
+        .map_err(|_| "Provide pages, a placement, and a page number for before or after")?;
+    if !valid_page_proposal(&args.pages) {
+        return Err("Provide 1–5 nonempty Markdown sections, up to 12 KiB total");
+    }
+    let position = match (args.placement, args.page) {
+        (Placement::Start, None) => InsertPosition::Start,
+        (Placement::End, None) => InsertPosition::End,
+        (placement @ (Placement::Before | Placement::After), Some(number)) => {
+            let page_id = number
+                .checked_sub(1)
+                .and_then(|index| page_ids.get(index))
+                .copied()
+                .ok_or("The destination is outside the attached pages")?;
+            if matches!(placement, Placement::Before) {
+                InsertPosition::Before { page_id }
+            } else {
+                InsertPosition::After { page_id }
+            }
+        }
+        _ => return Err("Use a page number only with before or after"),
+    };
+    Ok(PageProposal {
+        pages: args.pages,
+        position,
+    })
+}
+
+pub fn propose(
+    call: &Call,
+    page_ids: &[Uuid],
+    can_edit: bool,
+    proposal: &mut Option<PageProposal>,
+) -> ResultData {
+    let value = if !can_edit {
+        json!({"error":"This PDF does not permit page insertion"})
+    } else if proposal.is_some() {
+        json!({"error":"One proposal is allowed per answer. Keep the proposal already submitted."})
+    } else {
+        match parse_proposal(call, page_ids) {
+            Ok(parsed) => {
+                *proposal = Some(parsed);
+                json!({"status":"awaiting_user_review","message":"The proposal is ready. The user can review and add it. The PDF has not changed."})
+            }
+            Err(error) => json!({"error":error}),
+        }
+    };
+    ResultData { value, image: None }
+}
 
 #[derive(Clone, Debug)]
 pub struct Call {
@@ -32,6 +111,11 @@ fn declarations() -> Vec<(&'static str, &'static str, Value)> {
             "view_pdf_page",
             "Inspect an image of a page from the attached PDF, including diagrams, scans and unsaved image edits. Requires a vision-capable model.",
             json!({"type":"object","properties":{"page":{"type":"integer","minimum":1}},"required":["page"],"additionalProperties":false}),
+        ),
+        (
+            PROPOSE_PAGES,
+            "When the user explicitly requests new pages, draft the full page content here for review. Each Markdown section begins on a new PDF page and may continue if too long. Use concise English, headings and readable paragraphs. Use end if no destination is specified. Before and after use a 1-based page number from the attached PDF or selected pages. The tool prepares a proposal; only the user can add it.",
+            json!({"type":"object","properties":{"pages":{"type":"array","minItems":1,"maxItems":5,"items":{"type":"string"}},"placement":{"type":"string","enum":["start","end","before","after"]},"page":{"type":"integer","minimum":1}},"required":["pages","placement"],"additionalProperties":false}),
         ),
     ]
 }
@@ -192,6 +276,42 @@ pub fn append_results(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn proposals_resolve_attachment_positions_without_allowing_file_access() {
+        let ids = [Uuid::new_v4(), Uuid::new_v4()];
+        let make_call = |arguments| Call {
+            id: "proposal".into(),
+            name: PROPOSE_PAGES.into(),
+            arguments,
+        };
+        let call =
+            make_call(json!({"pages":["# Summary", "## Appendix"],"placement":"after","page":2}));
+        let mut proposal = None;
+        assert!(propose(&call, &ids, false, &mut proposal).value["error"].is_string());
+        assert!(proposal.is_none());
+        for args in [
+            json!({"pages":["# Summary"],"placement":"after","page":3}),
+            json!({"pages":["# Summary"],"placement":"end","path":"another.pdf"}),
+            json!({"pages":["  "],"placement":"start"}),
+        ] {
+            assert!(
+                propose(&make_call(args), &ids, true, &mut proposal).value["error"].is_string()
+            );
+            assert!(proposal.is_none());
+        }
+        assert_eq!(
+            propose(&call, &ids, true, &mut proposal).value["status"],
+            "awaiting_user_review"
+        );
+        let proposal_json = json!(&proposal);
+        assert_eq!(proposal_json["pages"].as_array().unwrap().len(), 2);
+        assert_eq!(
+            proposal_json["position"],
+            json!({"kind":"after","page_id":ids[1]})
+        );
+        assert!(propose(&call, &ids, true, &mut proposal).value["error"].is_string());
+    }
     #[tokio::test]
     async fn tools_only_read_the_frozen_selected_pdf_and_never_accept_paths() {
         let worker = Worker::spawn(None).unwrap();
@@ -257,7 +377,7 @@ mod tests {
         }
     }
     #[test]
-    fn every_protocol_has_only_the_four_pdf_tools_and_preserves_tool_images() {
+    fn every_protocol_has_pdf_tools_and_preserves_tool_images() {
         for provider in [
             Provider::Openai,
             Provider::Anthropic,
@@ -270,6 +390,7 @@ mod tests {
                 "read_pdf_page",
                 "search_pdf",
                 "view_pdf_page",
+                PROPOSE_PAGES,
             ] {
                 assert!(definitions.contains(name));
             }

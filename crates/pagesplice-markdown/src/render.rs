@@ -960,6 +960,41 @@ pub fn to_pdf(markdown: &str, title: &str) -> Result<RenderedPdf, String> {
     }
     let mut layout = Layout::new()?;
     layout.document(blocks)?;
+    write_pdf(layout, title, warnings, false)
+}
+
+/// Each section starts on a new page and can continue onto later pages.
+pub fn sections_to_pdf(sections: &[String]) -> Result<RenderedPdf, String> {
+    if sections.is_empty() || sections.iter().map(String::len).sum::<usize>() > MAX_MARKDOWN_BYTES {
+        return Err("Provide printable content within the 4 MiB print limit.".into());
+    }
+    let mut layout = Layout::new()?;
+    let mut warnings = Vec::new();
+    for section in sections {
+        let (blocks, section_warnings) = blocks(section);
+        if blocks.is_empty() {
+            return Err("Each proposed page needs printable text.".into());
+        }
+        warnings.extend(section_warnings);
+        layout.next_page()?;
+        layout.document(blocks)?;
+    }
+    if layout.pages.iter().any(|page| {
+        !page
+            .iter()
+            .any(|draw| matches!(draw, Draw::Text { run, .. } if !run.text.trim().is_empty()))
+    }) {
+        return Err("Each proposed page needs printable text.".into());
+    }
+    write_pdf(layout, "Proposed pages", warnings, true)
+}
+
+fn write_pdf(
+    layout: Layout,
+    title: &str,
+    warnings: Vec<String>,
+    inserted: bool,
+) -> Result<RenderedPdf, String> {
     let mut writer = PdfWriter::with_config(PdfWriterConfig {
         title: Some(title.into()),
         creator: Some("PageSplice".into()),
@@ -999,26 +1034,30 @@ pub fn to_pdf(markdown: &str, title: &str) -> Result<RenderedPdf, String> {
                     height,
                     url,
                 } => {
-                    page.link(Rect::new(x, y, width, height), url);
+                    if !inserted {
+                        page.link(Rect::new(x, y, width, height), url);
+                    }
                 }
             }
         }
         let [r, g, b] = theme().accent;
         page.draw_hline_colored(MARGIN, 44., 22., 2., r, g, b);
         let [r, g, b] = theme().muted;
-        let footer = pdf_oxide::elements::TextContent::new(
-            format!("{} / {}", index + 1, page_count),
-            Rect::new(PAGE_W - MARGIN - 40., 40., 40., theme().caption),
-            pdf_oxide::elements::FontSpec::new("Helvetica", theme().caption),
-            pdf_oxide::elements::TextStyle {
-                color: pdf_oxide::layout::Color::new(r, g, b),
-                ..Default::default()
-            },
-        )
-        .with_artifact_type(pdf_oxide::extractors::text::ArtifactType::Pagination(
-            pdf_oxide::extractors::text::PaginationSubtype::PageNumber,
-        ));
-        page.add_element(&pdf_oxide::elements::ContentElement::Text(footer));
+        if !inserted {
+            let footer = pdf_oxide::elements::TextContent::new(
+                format!("{} / {}", index + 1, page_count),
+                Rect::new(PAGE_W - MARGIN - 40., 40., 40., theme().caption),
+                pdf_oxide::elements::FontSpec::new("Helvetica", theme().caption),
+                pdf_oxide::elements::TextStyle {
+                    color: pdf_oxide::layout::Color::new(r, g, b),
+                    ..Default::default()
+                },
+            )
+            .with_artifact_type(pdf_oxide::extractors::text::ArtifactType::Pagination(
+                pdf_oxide::extractors::text::PaginationSubtype::PageNumber,
+            ));
+            page.add_element(&pdf_oxide::elements::ContentElement::Text(footer));
+        }
         page.finish();
     }
     let bytes = writer.finish().map_err(|e| e.to_string())?;

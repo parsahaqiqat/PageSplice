@@ -14,6 +14,8 @@ import {
   connectionFor,
   type Connection,
   type DocumentChats,
+  type InsertPosition,
+  type PageProposal,
   errorText,
   keyStatus,
   modelsFor,
@@ -32,6 +34,11 @@ type PanelProps = {
   onClose: () => void;
   onSettings: () => void;
   onPage: (id: string) => void;
+  canInsert: boolean;
+  onInsert: (
+    pages: string[],
+    position: InsertPosition,
+  ) => Promise<number | undefined>;
 };
 export default function AiPanel(props: PanelProps) {
   const [book, setBook] = useState<DocumentChats>(() =>
@@ -163,6 +170,15 @@ export default function AiPanel(props: PanelProps) {
       {...props}
       session={session}
       onSave={saveSession}
+      inserted={book.inserted}
+      onInsert={async (id, pages, position) => {
+        if (book.inserted.has(id)) return;
+        const count = await props.onInsert(pages, position);
+        if (count) {
+          book.inserted.set(id, count);
+          setBook((current) => ({ ...current }));
+        }
+      }}
       onNew={addChat}
       canAdd={book.sessions.length < 20}
       canContinue={
@@ -180,24 +196,28 @@ function ChatSessionPanel({
   onClose,
   onSettings,
   onPage,
+  canInsert,
+  onInsert,
+  inserted,
   session,
   onSave,
   onNew,
   canAdd,
   canContinue,
   switcher,
-}: {
+}: Omit<PanelProps, "onInsert"> & {
   session: ChatSession;
   onSave: (session: ChatSession) => void;
   onNew: () => void;
   canAdd: boolean;
   canContinue: boolean;
   switcher: React.ReactNode;
-  document: DocumentView;
-  selection: string[];
-  onClose: () => void;
-  onSettings: () => void;
-  onPage: (id: string) => void;
+  inserted: Map<string, number>;
+  onInsert: (
+    id: string,
+    pages: string[],
+    position: InsertPosition,
+  ) => Promise<void>;
 }) {
   const initial = useRef<ChatSession>(session);
   const [messages, setMessages] = useState(initial.current.messages);
@@ -432,26 +452,27 @@ function ChatSessionPanel({
       );
       if (!live.current || active.current !== requestId) return;
       // The request is the sole action that shares this document. Native code builds the PDF.
-      const answer = await invoke<{ text: string; page_ids: string[] }>(
-        "ai_chat",
-        {
-          request: {
-            request_id: requestId,
-            document_id: document.id,
-            provider,
-            base_url: connection?.base_url,
-            model: model.trim(),
-            page_ids: scope === "selected" ? pageIds : null,
-            messages: [
-              ...history.map(({ role, text }) => ({
-                role,
-                text: text.slice(0, 16000),
-              })),
-              { role: "user", text: question.trim() },
-            ],
-          },
+      const answer = await invoke<{
+        text: string;
+        page_ids: string[];
+        proposal?: PageProposal | null;
+      }>("ai_chat", {
+        request: {
+          request_id: requestId,
+          document_id: document.id,
+          provider,
+          base_url: connection?.base_url,
+          model: model.trim(),
+          page_ids: scope === "selected" ? pageIds : null,
+          messages: [
+            ...history.map(({ role, text }) => ({
+              role,
+              text: text.slice(0, 16000),
+            })),
+            { role: "user", text: question.trim() },
+          ],
         },
-      );
+      });
       if (live.current) {
         setMessages(
           (previous) =>
@@ -464,6 +485,9 @@ function ChatSessionPanel({
                 pageIds: answer.page_ids,
                 model,
                 context: contextKey,
+                proposal: answer.proposal
+                  ? { ...answer.proposal, id: requestId }
+                  : undefined,
               },
             ] as ChatMessage[],
         );
@@ -656,6 +680,21 @@ function ChatSessionPanel({
                 {!message.complete && !pending && <small>Incomplete</small>}
               </div>
             )}
+            {message.proposal && (
+              <ProposalCard
+                document={document}
+                proposal={message.proposal}
+                canInsert={canInsert && !pending}
+                inserted={inserted.get(message.proposal.id)}
+                onInsert={(position) =>
+                  onInsert(
+                    message.proposal!.id,
+                    message.proposal!.pages,
+                    position,
+                  )
+                }
+              />
+            )}
           </article>
         ))}
       </div>
@@ -780,5 +819,92 @@ function ChatSessionPanel({
         </span>
       </div>
     </aside>
+  );
+}
+
+function ProposalCard({
+  document,
+  proposal,
+  canInsert,
+  inserted,
+  onInsert,
+}: {
+  document: DocumentView;
+  proposal: PageProposal;
+  canInsert: boolean;
+  inserted?: number;
+  onInsert: (position: InsertPosition) => Promise<void>;
+}) {
+  const suggested = proposal.position;
+  const [position, setPosition] = useState(suggested.kind);
+  const anchor =
+    "page_id" in suggested
+      ? document.pages.findIndex((page) => page.id === suggested.page_id) + 1
+      : null;
+  const missing = anchor === 0 && position === suggested.kind;
+
+  return (
+    <section className="ai-page-proposal" aria-label="Proposed PDF pages">
+      <details>
+        <summary>Review proposed pages</summary>
+        {proposal.pages.map((markdown, index) => (
+          <div className="ai-markdown ai-proposal-page" key={index}>
+            <Markdown
+              remarkPlugins={[remarkGfm]}
+              skipHtml
+              components={{
+                img: ({ alt }) => (alt ? <span>{alt}</span> : null),
+                a: ({ children }) => <span>{children}</span>,
+              }}
+            >
+              {markdown}
+            </Markdown>
+          </div>
+        ))}
+      </details>
+      {inserted ? (
+        <small role="status">
+          {inserted === 1 ? "1 page added" : `${inserted} pages added`}
+        </small>
+      ) : (
+        <div className="ai-proposal-actions">
+          <SelectField
+            compact
+            label="Insert position"
+            value={position}
+            onChange={(value) => setPosition(value as InsertPosition["kind"])}
+            options={[
+              { value: "start", label: "Start of PDF" },
+              { value: "end", label: "End of PDF" },
+              ...(anchor !== null
+                ? [
+                    {
+                      value: suggested.kind,
+                      label:
+                        anchor === 0
+                          ? "Page removed"
+                          : `${suggested.kind === "before" ? "Before" : "After"} page ${anchor}`,
+                      disabled: anchor === 0,
+                    },
+                  ]
+                : []),
+            ]}
+          />
+          <button
+            className="button accent small"
+            disabled={!canInsert || missing}
+            onClick={() =>
+              void onInsert(
+                position === "start" || position === "end"
+                  ? { kind: position }
+                  : suggested,
+              )
+            }
+          >
+            Add pages
+          </button>
+        </div>
+      )}
+    </section>
   );
 }

@@ -1,7 +1,7 @@
 //! Local Markdown conversion: PDF Oxide structure recovery and a text-only fallback.
 use serde::{Deserialize, Serialize};
 mod render;
-pub use render::{MAX_MARKDOWN_BYTES, RenderedPdf, to_pdf};
+pub use render::{MAX_MARKDOWN_BYTES, RenderedPdf, sections_to_pdf, to_pdf};
 
 pub const STRUCTURED_CONVERTER: &str = "pdf_oxide";
 pub const CONVERTER_VERSION: &str = "0.3.78";

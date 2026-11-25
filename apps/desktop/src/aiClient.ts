@@ -20,6 +20,13 @@ export type Connection = {
 };
 export const connectionFor = (provider: Provider) =>
   invoke<Connection>("ai_connection", { provider });
+export type InsertPosition =
+  | { kind: "start" | "end" }
+  | { kind: "before" | "after"; page_id: string };
+export type PageProposal = {
+  pages: string[];
+  position: InsertPosition;
+};
 export type ChatMessage = {
   role: "user" | "assistant";
   text: string;
@@ -27,6 +34,7 @@ export type ChatMessage = {
   context?: string;
   pageIds?: string[];
   model?: string;
+  proposal?: PageProposal & { id: string };
 };
 export type ChatSession = {
   id: string;
@@ -44,6 +52,7 @@ export type DocumentChats = {
   activeId: string;
   nextNumber: number;
   sessions: ChatSession[];
+  inserted: Map<string, number>;
 };
 export const chats = new Map<string, DocumentChats>();
 export function newSession(number: number): ChatSession {
@@ -58,14 +67,27 @@ export function chatBook(documentId: string): DocumentChats {
   const existing = chats.get(documentId);
   if (existing) return existing;
   const session = newSession(1);
-  const book = { activeId: session.id, nextNumber: 2, sessions: [session] };
+  const book = {
+    activeId: session.id,
+    nextNumber: 2,
+    sessions: [session],
+    inserted: new Map<string, number>(),
+  };
   chats.set(documentId, book);
   return book;
 }
 export function chatSize(book: DocumentChats): number {
   return book.sessions.reduce(
     (sum, session) =>
-      sum + session.messages.reduce((n, m) => n + m.text.length, 0),
+      sum +
+      session.messages.reduce(
+        (n, m) =>
+          n +
+          m.text.length +
+          (m.proposal?.pages.reduce((size, page) => size + page.length, 0) ??
+            0),
+        0,
+      ),
     0,
   );
 }
