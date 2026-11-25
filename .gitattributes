@@ -1,0 +1,4 @@
+# Keep checksums of bundled design files stable across checkouts.
+design/tokens.css text eol=lf
+design/tokens.json text eol=lf
+apps/desktop/public/*.svg text eol=lf

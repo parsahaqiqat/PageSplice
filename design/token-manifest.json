@@ -1,16 +1,11 @@
 {
   "brand": "chartaab",
-  "source": "https://specimen.ariaashrafi.com/api/v1",
   "files": {
     "tokens.css": {
-      "sha256": "5aab85fb8688c21c3bca0beaa0a9f81289748dc09780151b610092240f9ec47d",
-      "etag": "W/\"5bf1e0d3a2e83ef59b8f3313\"",
-      "content_version": null
+      "sha256": "b06c290a91af5961a8b96287c1fd3bc2e1cd1a7df463916dfc09244f81b52def"
     },
     "tokens.json": {
-      "sha256": "b4376b1d2a4ffea1ec986fd41f299765a3221d8187dd42b78ee23bf74608df3c",
-      "etag": "\"1ce65038c1605644bf3fdcff\"",
-      "content_version": null
+      "sha256": "5c9495c601114297e37a42630327b1f17eec6360acd5412362a04b03da3034f1"
     }
   }
 }

@@ -251,12 +251,12 @@ test("PDF chat has explicit sharing, private keys, provider models, context and 
     panel.getByRole("button", { name: "Send", exact: true }),
   ).toBeDisabled();
   await panel
-    .getByRole("button", { name: "Add an API key in Settings" })
+    .getByRole("button", { name: "Add a provider token in Settings" })
     .click();
   const settings = page.getByRole("dialog", { name: "Settings", exact: true });
   await settings
     .getByRole("button", {
-      name: "Open OpenAI account / API keys ↗",
+      name: "Open OpenAI account ↗",
       exact: true,
     })
     .click();
@@ -266,12 +266,14 @@ test("PDF chat has explicit sharing, private keys, provider models, context and 
     ),
   ).toBe(true);
   await settings
-    .getByLabel("API key", { exact: false })
+    .getByLabel("Provider token", { exact: false })
     .fill("test-provider-token");
   await expect(settings.locator("#ai-key")).toHaveAttribute("type", "password");
-  await settings.getByRole("button", { name: "Save key", exact: true }).click();
+  await settings
+    .getByRole("button", { name: "Save token", exact: true })
+    .click();
   await expect(
-    settings.getByText("Key saved securely.", { exact: true }),
+    settings.getByText("Token saved securely.", { exact: true }),
   ).toBeVisible();
   await expect(settings.locator("#ai-key")).toHaveValue("");
   expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain(
@@ -470,7 +472,7 @@ test("PDF chat has explicit sharing, private keys, provider models, context and 
     .getByRole("button", { name: "Save endpoint", exact: true })
     .click();
   await expect(
-    settings.getByText("Endpoint saved. Keys stay separate for each URL.", {
+    settings.getByText("Endpoint saved. Tokens stay separate for each URL.", {
       exact: true,
     }),
   ).toBeVisible();
@@ -513,7 +515,7 @@ test("PDF chat has explicit sharing, private keys, provider models, context and 
   waitForStop = false;
   await panel.getByRole("button", { name: "AI settings", exact: true }).click();
   await expect(
-    settings.getByRole("combobox", { name: "AI key provider", exact: true }),
+    settings.getByRole("combobox", { name: "AI provider", exact: true }),
   ).toHaveText("Custom provider");
   await expect(
     settings.getByText(
@@ -528,25 +530,27 @@ test("PDF chat has explicit sharing, private keys, provider models, context and 
     .getByRole("button", { name: "Save endpoint", exact: true })
     .click();
   await expect(
-    settings.getByText("Endpoint saved. Keys stay separate for each URL.", {
+    settings.getByText("Endpoint saved. Tokens stay separate for each URL.", {
       exact: true,
     }),
   ).toBeVisible();
   await expect(
-    settings.getByText("Local endpoint. An API key is optional.", {
+    settings.getByText("Local endpoint. A provider token is optional.", {
       exact: true,
     }),
   ).toHaveCount(0);
   await settings.locator("#ai-key").fill("test-custom-provider-token");
   await settings
     .getByRole("checkbox", {
-      name: "Remember key in system keychain",
+      name: "Remember token in system keychain",
       exact: true,
     })
     .uncheck();
-  await settings.getByRole("button", { name: "Save key", exact: true }).click();
+  await settings
+    .getByRole("button", { name: "Save token", exact: true })
+    .click();
   await expect(
-    settings.getByText("Key set for this session.", { exact: true }),
+    settings.getByText("Token set for this session.", { exact: true }),
   ).toBeVisible();
   await settings
     .getByRole("button", { name: "Close dialog", exact: true })

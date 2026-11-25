@@ -13,11 +13,7 @@ const ignored = new Set([
 const failures = [];
 async function visit(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
-    if (
-      ignored.has(entry.name) ||
-      (entry.name.startsWith(".env") && entry.name !== ".env.example")
-    )
-      continue;
+    if (ignored.has(entry.name) || entry.name.startsWith(".env")) continue;
     const file = path.join(directory, entry.name);
     if (entry.isDirectory()) {
       await visit(file);

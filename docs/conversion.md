@@ -3,7 +3,7 @@
 Both directions run in Rust with the already-bundled
 [PDF Oxide 0.3.78](https://github.com/yfedoseev/pdf_oxide). Markdown parsing uses
 [pulldown-cmark 0.13.6](https://github.com/pulldown-cmark/pulldown-cmark) with default
-features disabled. No browser engine, subprocess, Python, model, API key, HTTP
+features disabled. No browser engine, subprocess, Python, model, HTTP
 client or OCR runtime is added. Conversion runs on the existing native worker.
 
 ## PDF to agent-readable Markdown
@@ -46,7 +46,7 @@ pagesplice from-md notes.md -o clean-notes.pdf --dry-run --json
 The GUI’s **Convert** action supports both directions, native input/output dialogs,
 formatting notes and opening the generated PDF. The agent tool is `markdown_to_pdf`.
 
-`chartaab-print-v1` reads the committed Specimen token snapshot for ink, muted text,
+`chartaab-print-v1` reads the bundled Chartaab print tokens for ink, muted text,
 accent, links, rules, shaded blocks, font sizes and line heights. Token dimensions
 in CSS pixels become PDF points at 0.75. A4 and 48pt margins are print-specific
 layout choices. PDFs use a light paper theme independent of the app’s UI mode.

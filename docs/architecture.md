@@ -54,5 +54,5 @@ permitted roots; they only create new outputs. There is no network listener,
 shell tool, or credential dependency. No timeout returns while a pending native
 write could still commit afterwards.
 
-The application has no network backend or database. Specimen is used only by
-developer scripts; tokens, font and icons are bundled into the offline frontend.
+The application has no network backend or database. Design tokens, fonts, and
+icons are bundled with the desktop frontend.

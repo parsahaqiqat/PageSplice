@@ -2,7 +2,7 @@
 
 Quote paths in shell examples; when invoking a process API, pass a separate
 argument array. Use `--json` for one structured result on stdout; inspect both
-the exit status and `ok`. Diagnostics go to stderr. No API key is needed.
+the exit status and `ok`. Diagnostics go to stderr.
 
 ## Conversion
 

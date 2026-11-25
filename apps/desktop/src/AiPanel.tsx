@@ -732,7 +732,7 @@ function ChatSessionPanel({
         )}
         {!checking && !configured && (
           <button className="ai-connect" onClick={onSettings}>
-            Add an API key in Settings
+            Add a provider token in Settings
           </button>
         )}
         {stale && (

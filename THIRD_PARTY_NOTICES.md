@@ -27,8 +27,7 @@
   with bundled AWS-LC third-party notices). Their notices are retained in `licenses/`.
   react-markdown 10.1.0 and remark-gfm 4.0.1 (MIT) render answers in a lazy-loaded
   UI chunk. Keys are supplied by the user; no model or cloud SDK is bundled.
-- **Chartaab design tokens, symbol, icon sprite and app icon**: supplied through
-  the owner's Specimen API authorization. No independent open-source artwork
+- **Chartaab design tokens, symbol, icon sprite and app icon**: supplied by the project owner. No independent open-source artwork
   license is asserted. Obtain public redistribution permission before release.
 - **Tauri, React, Vite and other dependencies**: retain upstream licenses.
   A complete transitive license/SBOM audit is required before distribution.

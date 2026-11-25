@@ -1,6 +1,6 @@
 # PageSplice
 
-**A Chartaab product**
+**A [Chartaab](https://chartaab.ir) product**
 
 PageSplice is a local-first PDF workspace for macOS, Windows, and Linux, with a
 standalone command-line interface and local tools for AI agents. Built with Tauri 2,
@@ -23,20 +23,16 @@ between thumbnails to choose the position. Undo/redo and Save as include them.
 
 In **Workspace**, open a PDF and choose **Ask PDF** in the toolbar. The sidebar
 is hidden in **Pages only**. In **Settings → AI providers**, choose OpenAI,
-Anthropic, Google Gemini, or **Custom provider**, then set the **Base URL** and your
-own API key. The built-in provider options use their native APIs; Custom provider
-uses OpenAI-compatible Chat Completions for third-party services and local servers.
+Anthropic, Google Gemini, or **Custom provider**, then configure the **Base URL**
+and provider access. The built-in provider options use their native APIs.
+Custom provider uses OpenAI-compatible Chat Completions for third-party services
+and local servers.
 The selected model must support tool calling; vision is needed only for page images.
 HTTP is supported for loopback local servers; remote endpoints require HTTPS.
 
-Keys are separate for every provider/base URL and remembered in the system's
-credential store. Uncheck Remember key for session use; a session replacement
-leaves any previously saved key intact. Remove key clears the current session and
-saved credential when the vault is accessible. A local Custom endpoint can run
-without a key. Account/API keys links open the provider's website to sign in and
-create an API key; ChatGPT/Claude subscription sign-in does not authenticate these
-APIs. See [OpenAI API authentication](https://learn.chatgpt.com/docs/auth) and
-[Anthropic authentication](https://platform.claude.com/docs/en/manage-claude/authentication).
+Provider credentials are scoped to each endpoint. You can use session access
+or save credentials in the system credential store. Local custom endpoints
+can run without authentication.
 
 Choose **Load models**, select a model, or enter its model ID. Use a PDF/vision
 model for the built-in providers, or a tool-capable model for Custom provider.
@@ -126,8 +122,8 @@ desktop app. The welcome screen includes a bundled five-page sample document.
 - Convert a PDF to agent-readable Markdown, with source and page references,
   typography cleanup, detected tables, timing and warnings for scanned pages.
   The fast default engine is bundled PDF Oxide; a lightweight PDFium text engine
-  is also available. Neither conversion engine requires Python, Java, an LLM or
-  an API key. Scanned-only PDFs are reported when no text layer is present.
+  is also available. Both engines run offline. Scanned-only PDFs are reported
+  when no text layer is present.
 - Convert Markdown to a clean, selectable-text A4 PDF using Chartaab print tokens
   and the Alexandria typeface. Pagination keeps paragraphs, code, lists, quotes,
   headings and tables together where they fit, and repeats table headers across
@@ -139,9 +135,7 @@ desktop app. The welcome screen includes a bundled five-page sample document.
 ### Ask questions about a PDF
 
 - In Workspace, open **Ask PDF** and connect OpenAI, Anthropic, Google Gemini or
-  a custom OpenAI-compatible endpoint. Set a base URL, model and API key in
-  Settings. Credentials can be remembered in the system credential store or used
-  for the current session; a local custom endpoint can run without a key.
+  a custom OpenAI-compatible endpoint. Choose the endpoint and model in Settings.
 - Start multiple independent chats per open PDF, then switch, rename or delete
   them. Answers stream as they arrive; stop an answer at any time and follow page
   references back into the document.
@@ -182,8 +176,8 @@ using changed contents.
 ## CLI
 
 Extract the CLI package for your system. From that folder, run `./install.sh`
-on macOS/Linux or `.\install.ps1` in Windows PowerShell. No administrator access,
-Rust, Node, Python or API key is needed. Add the printed `bin` directory to PATH
+on macOS/Linux or `.\install.ps1` in Windows PowerShell. You can install without
+administrator access, Rust, Node, or Python. Add the printed `bin` directory to PATH
 if needed, then open a new terminal and run `pagesplice doctor`.
 
 Quick conversion: `pagesplice convert notes.md` creates `notes.pdf`, and
@@ -206,7 +200,7 @@ pagesplice agent config claude --allow-root /absolute/workspace
 
 `--engine fast` (default) uses PDF Oxide 0.3.78, compiled into the executable with
 OCR/ML/network features disabled. `--engine text` keeps the lightweight PDFium
-text-only path. Neither needs Python, Java, models or an API key. Scanned-only PDFs
+text-only path. Both are bundled and run offline. Scanned-only PDFs
 report `NO_TEXT_LAYER`; complex tables/figures still need review.
 
 `pnpm package:cli` creates a portable CLI folder and `.tar.gz` download under
@@ -249,18 +243,10 @@ Place the architecture-matched PDFium library beside the executable, or set
 
 ## Design system
 
-The application runs offline using committed snapshots in `design/`. To refresh:
-
-```sh
-cp .env.example .env.local
-# Set SPECIMEN_API_TOKEN in .env.local; never use a VITE_ variable for it.
-pnpm design:sync
-node --env-file=.env.local scripts/sync-specimen-assets.mjs
-```
-
-The key is build-only and never enters the app. Asset provenance and SHA-256
-digests are recorded in `design/asset-manifest.json`. Alexandria is supplied under
-its bundled SIL Open Font License. See [design integration](docs/design-system.md).
+PageSplice bundles Chartaab design tokens and icons alongside Alexandria, which
+is licensed under the SIL Open Font License. The desktop themes and PDF print
+styles use these local files.
+See [design integration](docs/design-system.md).
 
 ## Build and release
 
