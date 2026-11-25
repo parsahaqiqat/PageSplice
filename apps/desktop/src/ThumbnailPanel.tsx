@@ -32,6 +32,8 @@ export function ThumbnailPanel({
   panelRef,
   disabled,
   showInsertion,
+  clipboardCount,
+  clipboardSource,
   imageDropAt = null,
 }: {
   document: DocumentView;
@@ -42,6 +44,8 @@ export function ThumbnailPanel({
   panelRef: RefObject<HTMLDivElement | null>;
   disabled: boolean;
   showInsertion: boolean;
+  clipboardCount: number;
+  clipboardSource: string;
   imageDropAt?: number | null;
 }) {
   const parent = useRef<HTMLDivElement>(null);
@@ -224,10 +228,8 @@ export function ThumbnailPanel({
         }}
       >
         <div className="panel-heading">
-          <span>
-            Thumbnails <span className="count-tag">{doc.pages.length}</span>
-          </span>
-          <Icon name="list" size={16} />
+          <span>Pages</span>
+          <span>{doc.pages.length}</span>
         </div>
         <div className="thumbnail-scroll" ref={parent}>
           <div
@@ -257,6 +259,14 @@ export function ThumbnailPanel({
                     onClick={() => onInsertion(item.index)}
                   >
                     <span />
+                    {clipboardCount > 0 &&
+                      showInsertion &&
+                      dropBoundary === null &&
+                      selection.insertion === item.index && (
+                        <small className="paste-count" title={clipboardSource}>
+                          +{clipboardCount}
+                        </small>
+                      )}
                   </button>
                   <button
                     className={`thumbnail ${selected ? "selected" : ""} ${draggedIds.includes(page.id) ? "dragging-thumbnail" : ""}`}
@@ -309,7 +319,11 @@ export function ThumbnailPanel({
                         </span>
                       )}
                     </div>
-                    <span className="page-number">{item.index + 1}</span>
+                    <span
+                      className={`page-number ${selection.current === item.index ? "current" : ""}`}
+                    >
+                      {item.index + 1}
+                    </span>
                   </button>
                 </div>
               );
@@ -331,6 +345,14 @@ export function ThumbnailPanel({
             onClick={() => onInsertion(doc.pages.length)}
           >
             <span />
+            {clipboardCount > 0 &&
+              showInsertion &&
+              dropBoundary === null &&
+              selection.insertion === doc.pages.length && (
+                <small className="paste-count" title={clipboardSource}>
+                  +{clipboardCount}
+                </small>
+              )}
           </button>
           {!doc.pages.length && (
             <div className="empty-pages">

@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { createPortal } from "react-dom";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
@@ -58,6 +59,7 @@ export function Reader({
   onHighlight,
   onRemoveHighlight,
   minimal = false,
+  controlsHost,
   gesturesEnabled = true,
   selectedImage,
   imageBusy = false,
@@ -81,6 +83,7 @@ export function Reader({
   onHighlight: (pageId: string, start: number, end: number) => void;
   onRemoveHighlight: (pageId: string, highlightId: string) => void;
   minimal?: boolean;
+  controlsHost: HTMLElement | null;
   gesturesEnabled?: boolean;
   selectedImage: { pageId: string; imageId: string } | null;
   imageBusy?: boolean;
@@ -434,109 +437,103 @@ export function Reader({
   const effectiveZoom = Math.round(scale * 100);
   return (
     <section className="reader-shell" aria-label="PDF reader">
-      {!minimal && (
-        <div className="reader-toolbar">
-          <div
-            className={`viewer-breadcrumb ${size.width < 800 ? "sr-only" : ""}`}
-          >
-            <span>
-              Page {doc.pages.length ? current + 1 : 0} / {doc.pages.length}
-            </span>
-            {doc.dirty && <span className="modified-tag">Modified</span>}
-          </div>
-          <div className="zoom-controls">
-            <Tool
-              label="Zoom out"
-              disabled={!rows.length}
-              onClick={() => onZoom(Math.max(0.1, scale - 0.1))}
-            >
-              −
-            </Tool>
-            <button onClick={() => onZoom(1)} title="Actual size">
-              {effectiveZoom}%
-            </button>
-            <Tool
-              label="Zoom in"
-              disabled={!rows.length}
-              onClick={() => onZoom(Math.min(2.5, scale + 0.1))}
-            >
-              +
-            </Tool>
-            <span />
-            <SelectField
-              className="compact-zoom-mode"
-              label="Zoom mode"
-              compact
-              value={
-                zoom < 0
-                  ? "page"
-                  : zoom === 0
-                    ? "width"
-                    : zoom === 1
-                      ? "actual"
-                      : "custom"
-              }
-              onChange={(value) =>
-                onZoom(value === "page" ? -1 : value === "width" ? 0 : 1)
-              }
-              options={[
-                { value: "page", label: "Fit page" },
-                { value: "width", label: "Fit width" },
-                { value: "actual", label: "100%" },
-                ...(zoom > 0 && zoom !== 1
-                  ? [
-                      {
-                        value: "custom",
-                        label: `${effectiveZoom}%`,
-                        disabled: true,
-                      },
-                    ]
-                  : []),
-              ]}
-            />
-            <button
-              onClick={() => onZoom(0)}
-              className={`zoom-fit ${zoom === 0 ? "tool-active" : ""}`}
-            >
-              Fit width
-            </button>
-            <button
-              className={`zoom-fit ${zoom < 0 ? "tool-active" : ""}`}
-              disabled={!spread}
-              onClick={() => onZoom(-1)}
-            >
-              Fit page
-            </button>
-          </div>{" "}
-          <div className="reader-options">
-            <Tool
-              label="Previous page"
-              icon="chevron-left"
-              disabled={!doc.pages.length || currentRow === 0}
-              onClick={() =>
-                onNavigate(Math.max(0, (currentRow - 1) * columns))
-              }
-            />
-            <Tool
-              label="Next page"
-              icon="chevron-right"
-              disabled={!doc.pages.length || currentRow >= rows.length - 1}
-              onClick={() =>
-                onNavigate(
-                  Math.min(doc.pages.length - 1, (currentRow + 1) * columns),
-                )
-              }
-            />
-            <SelectField
-              label="Reading layout"
-              compact
-              value={layout}
-              onChange={(value) => onLayout(value as ReadingLayout)}
-              options={readingLayouts}
-            />
-          </div>
-        </div>
-      )}
+      {controlsHost &&
+        createPortal(
+          <div className={minimal ? "reading-zoom-toolbar" : "reader-toolbar"}>
+            <div className="zoom-controls">
+              <Tool
+                label="Zoom out"
+                disabled={!rows.length}
+                onClick={() => onZoom(Math.max(0.1, scale - 0.1))}
+              >
+                −
+              </Tool>
+              <button onClick={() => onZoom(1)} title="Actual size">
+                {effectiveZoom}%
+              </button>
+              <Tool
+                label="Zoom in"
+                disabled={!rows.length}
+                onClick={() => onZoom(Math.min(2.5, scale + 0.1))}
+              >
+                +
+              </Tool>
+              <span />
+              <SelectField
+                className="compact-zoom-mode"
+                label="Zoom mode"
+                compact
+                value={
+                  zoom < 0
+                    ? "page"
+                    : zoom === 0
+                      ? "width"
+                      : zoom === 1
+                        ? "actual"
+                        : "custom"
+                }
+                onChange={(value) =>
+                  onZoom(value === "page" ? -1 : value === "width" ? 0 : 1)
+                }
+                options={[
+                  { value: "page", label: "Fit page" },
+                  { value: "width", label: "Fit width" },
+                  { value: "actual", label: "100%" },
+                  ...(zoom > 0 && zoom !== 1
+                    ? [
+                        {
+                          value: "custom",
+                          label: `${effectiveZoom}%`,
+                          disabled: true,
+                        },
+                      ]
+                    : []),
+                ]}
+              />
+              <button
+                onClick={() => onZoom(0)}
+                className={`zoom-fit ${zoom === 0 ? "tool-active" : ""}`}
+              >
+                Fit width
+              </button>
+              <button
+                className={`zoom-fit ${zoom < 0 ? "tool-active" : ""}`}
+                disabled={!spread}
+                onClick={() => onZoom(-1)}
+              >
+                Fit page
+              </button>
+            </div>{" "}
+            <div className="reader-options">
+              <Tool
+                label="Previous page"
+                icon="chevron-left"
+                disabled={!doc.pages.length || currentRow === 0}
+                onClick={() =>
+                  onNavigate(Math.max(0, (currentRow - 1) * columns))
+                }
+              />
+              <Tool
+                label="Next page"
+                icon="chevron-right"
+                disabled={!doc.pages.length || currentRow >= rows.length - 1}
+                onClick={() =>
+                  onNavigate(
+                    Math.min(doc.pages.length - 1, (currentRow + 1) * columns),
+                  )
+                }
+              />
+              <SelectField
+                label="Reading layout"
+                compact
+                value={layout}
+                onChange={(value) => onLayout(value as ReadingLayout)}
+                options={readingLayouts}
+              />
+            </div>
+          </div>,
+          controlsHost,
+        )}
       <main
         className="page-viewport"
         ref={viewport}

@@ -21,5 +21,5 @@ node capture.mjs build/jobs/art.json
 python art.py pack                # BMPs and the print PDF
 python kit.py                     # manifests for screens, CSS, fonts
 python guide.py                   # guideline pages
-python dropin.py                  # copies the drop-ins into ../../repo (the product clone) and refreshes its manifests
+python dropin.py                  # copies the drop-ins into the app and refreshes its manifests
 echo "Built the PageSplice brand kit."

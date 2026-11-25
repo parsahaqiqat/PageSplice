@@ -288,7 +288,7 @@ test("welcome is offline and uses the bundled font, theme and real icon", async 
     ),
   ).toHaveCount(0);
   await expect(
-    page.getByRole("heading", { name: "Your PDFs. In good order." }),
+    page.getByRole("heading", { name: "Put your PDFs in order." }),
   ).toBeVisible();
   await expect(page.getByRole("button", { name: "Open a PDF" })).toBeVisible();
   await changeAppearance(page, "dark");
@@ -306,7 +306,7 @@ test("welcome is offline and uses the bundled font, theme and real icon", async 
   await page.getByRole("button", { name: "Close dialog" }).click();
   expect(
     await page.evaluate(() => getComputedStyle(document.body).fontFamily),
-  ).toContain("Alexandria");
+  ).toContain("IBM Plex Sans");
   expect(
     (
       await new AxeBuilder({ page })
@@ -328,6 +328,8 @@ test("app dropdowns have usable heights, themed menus and keyboard navigation", 
   });
   await expect(page.locator("select,option")).toHaveCount(0);
   expect((await appearance.boundingBox())!.height).toBe(44);
+  await expect(appearance).toHaveAttribute("data-value", "system");
+  await selectValue(page, "Appearance", "light");
   await appearance.click();
   const menu = page.getByRole("listbox", { name: "Appearance", exact: true });
   await expect(menu).toBeVisible();
@@ -600,9 +602,7 @@ test("cross-tab keyboard editing, undo identity, native export and reopen", asyn
       page.getByRole("button", { name: "A.pdf", exact: true }),
     ).toBeVisible();
     await page.getByRole("button", { name: "Page 2", exact: true }).click();
-    await page
-      .getByRole("button", { name: "Pages only view", exact: true })
-      .click();
+    await page.getByRole("button", { name: "Pages only", exact: true }).click();
     await expect(page.locator(".pages-only-workspace")).toHaveCount(1);
     await expect(
       page.locator(
@@ -666,7 +666,7 @@ test("cross-tab keyboard editing, undo identity, native export and reopen", asyn
       ).violations,
     ).toEqual([]);
     await page.keyboard.press("Escape");
-    await expect(page.locator(".document-header")).toHaveCount(1);
+    await expect(page.locator(".editor-toolbar")).toHaveCount(1);
     await expect(page.getByLabel("Go to page")).toHaveValue("2");
     // A temporary view change must not change the user's saved default.
     expect(
@@ -675,9 +675,7 @@ test("cross-tab keyboard editing, undo identity, native export and reopen", asyn
       ),
     ).toBe("pages-only");
     nextOpen = b;
-    await page
-      .getByRole("button", { name: "Open another PDF", exact: true })
-      .click();
+    await page.getByRole("button", { name: "Open PDF", exact: true }).click();
     await expect(page.locator(".pages-only-workspace")).toHaveCount(1);
     await expect(
       page.getByRole("complementary", { name: "Page thumbnails", exact: true }),
@@ -704,16 +702,14 @@ test("cross-tab keyboard editing, undo identity, native export and reopen", asyn
     await page
       .getByRole("button", { name: "Close dialog", exact: true })
       .click();
-    await expect(page.locator(".document-header")).toHaveCount(1);
+    await expect(page.locator(".editor-toolbar")).toHaveCount(1);
     await menu("view-pages-only");
     await expect(page.locator(".pages-only-workspace")).toHaveCount(1);
     await expect.poll(() => menuState.view).toBe("pages-only");
     await menu("view-workspace");
     await expect(page.locator(".pages-only-workspace")).toHaveCount(0);
     nextOpen = a;
-    await page
-      .getByRole("button", { name: "Open another PDF", exact: true })
-      .click();
+    await page.getByRole("button", { name: "Open PDF", exact: true }).click();
     await expect(
       page.getByRole("button", { name: "A.pdf", exact: true }),
     ).toBeVisible();
@@ -800,7 +796,7 @@ test("cross-tab keyboard editing, undo identity, native export and reopen", asyn
     await expect(page.getByLabel("New starting position")).toHaveValue("1");
     await page.getByLabel("New starting position").fill("3");
     await page.getByRole("button", { name: "Move page", exact: true }).click();
-    await expect(page.locator(".viewer-breadcrumb")).toContainText("Page 3");
+    await expect(page.getByLabel("Go to page")).toHaveValue("3");
     await page
       .getByRole("button", { name: "Show selectable page text" })
       .click();
@@ -814,7 +810,7 @@ test("cross-tab keyboard editing, undo identity, native export and reopen", asyn
         exact: true,
       }),
     );
-    await expect(page.locator(".viewer-breadcrumb")).toContainText("Page 3");
+    await expect(page.getByLabel("Go to page")).toHaveValue("3");
     await expect(page.locator(".selectable-text")).toContainText("A2");
     await page.getByRole("button", { name: "Undo", exact: true }).click();
     await page.getByRole("button", { name: "Undo", exact: true }).click();
@@ -830,7 +826,7 @@ test("cross-tab keyboard editing, undo identity, native export and reopen", asyn
       .dragTo(page.getByRole("button", { name: "Page 1", exact: true }), {
         targetPosition: { x: 70, y: 20 },
       });
-    await expect(page.locator(".viewer-breadcrumb")).toContainText("Page 1");
+    await expect(page.getByLabel("Go to page")).toHaveValue("1");
     await expect(page.locator(".selectable-text")).toContainText("A3");
     await page.getByRole("button", { name: "Page 2", exact: true }).click();
     await expect(page.locator(".selectable-text")).toContainText("A1");
@@ -865,7 +861,7 @@ test("cross-tab keyboard editing, undo identity, native export and reopen", asyn
     await page.getByRole("button", { name: "Delete selected pages" }).click();
     await expect(page.locator(".status-bar")).toContainText("2 pages");
     await page.getByRole("button", { name: "Undo", exact: true }).click();
-    await expect(page.locator(".viewer-breadcrumb")).toContainText("Page 3");
+    await expect(page.getByLabel("Go to page")).toHaveValue("3");
     await expect(
       page.getByRole("button", { name: "Page 3", exact: true }),
     ).toHaveAttribute("aria-pressed", "true");
@@ -876,7 +872,7 @@ test("cross-tab keyboard editing, undo identity, native export and reopen", asyn
     await page.keyboard.press("ControlOrMeta+c");
     await expect(page.getByRole("status")).toContainText("2 pages copied");
     nextOpen = b;
-    await page.getByRole("button", { name: "Open another PDF" }).click();
+    await page.getByRole("button", { name: "Open PDF" }).click();
     await expect(
       page.getByRole("button", { name: "B.pdf", exact: true }),
     ).toBeVisible();
@@ -919,15 +915,15 @@ test("cross-tab keyboard editing, undo identity, native export and reopen", asyn
     ).toEqual([]);
     await changeAppearance(page, "light");
     nextOpen = output;
-    await page.getByRole("button", { name: "Open another PDF" }).click();
+    await page.getByRole("button", { name: "Open PDF" }).click();
     await expect(
       page.getByRole("button", { name: "edited.pdf", exact: true }),
     ).toBeVisible();
     await expect(page.locator(".status-bar")).toContainText("4 pages");
-    await page.getByRole("button", { name: "Search PDF text" }).click();
+    await page.getByRole("button", { name: "Find" }).click();
     await page.getByRole("textbox", { name: "Search document" }).fill("A3");
     await page.getByRole("button", { name: "Run search" }).click();
-    await expect(page.locator(".search-summary")).toHaveText("1 matching page");
+    await expect(page.locator(".search-summary")).toHaveText("1 / 1");
     await expect(page.locator(".search-highlight").first()).toBeVisible();
     await expect(page.locator(".search-results mark")).toHaveText("A3");
     await expect(page.getByLabel("Go to page")).toHaveValue("3");
@@ -937,11 +933,17 @@ test("cross-tab keyboard editing, undo identity, native export and reopen", asyn
     await expect
       .poll(() => page.locator(".search-highlight").count())
       .toBeGreaterThan(1);
+    await page.getByRole("button", { name: "Next match" }).click();
+    await expect(page.locator(".search-summary")).toHaveText(/^2 \/ /);
+    await page.getByRole("button", { name: "Previous match" }).click();
+    await expect(page.locator(".search-summary")).toHaveText(/^1 \/ /);
     await page.getByRole("textbox", { name: "Search document" }).fill("A3");
     await expect(page.locator(".search-highlight")).toHaveCount(0);
     const markdown = path.join(temporary, "edited.md");
     nextSave = markdown;
-    await page.getByRole("button", { name: "Export", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Export Markdown", exact: true })
+      .click();
     await expect(page.getByLabel("Markdown conversion")).toHaveAttribute(
       "data-value",
       "fast",
@@ -952,6 +954,7 @@ test("cross-tab keyboard editing, undo identity, native export and reopen", asyn
     );
     await selectValue(page, "Markdown conversion", "fast");
     await page
+      .getByRole("dialog", { name: "Export Markdown" })
       .getByRole("button", { name: "Export Markdown", exact: true })
       .click();
     await expect(page.getByRole("status")).toContainText("Markdown saved in");
@@ -977,7 +980,7 @@ test("cross-tab keyboard editing, undo identity, native export and reopen", asyn
     await page.getByRole("button", { name: "Undo", exact: true }).click();
     await expect(page.locator(".status-bar")).toContainText("4 pages");
     nextOpen = [a, path.resolve("tests/fixtures/scanned.pdf")];
-    await page.getByRole("button", { name: "Open another PDF" }).click();
+    await page.getByRole("button", { name: "Open PDF" }).click();
     await expect(
       page.getByRole("button", { name: "A.pdf", exact: true }),
     ).toBeVisible();
@@ -1125,7 +1128,7 @@ test("cross-tab keyboard editing, undo identity, native export and reopen", asyn
       "%PDF-",
     );
     nextOpen = highlighted;
-    await page.getByRole("button", { name: "Open another PDF" }).click();
+    await page.getByRole("button", { name: "Open PDF" }).click();
     await expect(
       page.getByRole("button", { name: "highlighted.pdf", exact: true }),
     ).toBeVisible();
@@ -1143,7 +1146,7 @@ test("cross-tab keyboard editing, undo identity, native export and reopen", asyn
       ),
     );
     nextOpen = longFile;
-    await page.getByRole("button", { name: "Open another PDF" }).click();
+    await page.getByRole("button", { name: "Open PDF" }).click();
     await expect(page.locator(".status-bar")).toContainText("1000 pages");
     await expect(layout).toHaveAttribute("data-value", "single-continuous");
     expect(await page.locator(".viewer-page").count()).toBeLessThan(6);
@@ -1238,6 +1241,10 @@ test("cross-tab keyboard editing, undo identity, native export and reopen", asyn
     await selectValue(page, "Reading layout", "two");
     await expect(page.locator(".viewer-page")).toHaveCount(2);
     await page.setViewportSize({ width: 880, height: 620 });
+    const saveBounds = await page
+      .getByRole("button", { name: "Save as", exact: true })
+      .boundingBox();
+    expect(saveBounds!.x + saveBounds!.width).toBeLessThanOrEqual(880);
     const zoomMode = page.getByRole("combobox", {
       name: "Zoom mode",
       exact: true,
@@ -1290,9 +1297,7 @@ test("cross-tab keyboard editing, undo identity, native export and reopen", asyn
     );
     await writeFile(imagePath, imageFixture());
     nextOpen = imageBase;
-    await page
-      .getByRole("button", { name: "Open another PDF", exact: true })
-      .click();
+    await page.getByRole("button", { name: "Open PDF", exact: true }).click();
     await expect(
       page.getByRole("button", { name: "image-base.pdf", exact: true }),
     ).toHaveAttribute("aria-pressed", "true");
@@ -1399,9 +1404,7 @@ test("cross-tab keyboard editing, undo identity, native export and reopen", asyn
       "%PDF-",
     );
     nextOpen = imageOutput;
-    await page
-      .getByRole("button", { name: "Open another PDF", exact: true })
-      .click();
+    await page.getByRole("button", { name: "Open PDF", exact: true }).click();
     await expect(
       page.getByRole("button", { name: "with-image.pdf", exact: true }),
     ).toBeVisible();
@@ -1412,9 +1415,7 @@ test("cross-tab keyboard editing, undo identity, native export and reopen", asyn
     ).toHaveJSProperty("complete", true);
     await page.screenshot({ path: "artifacts/inserted-image-reopened.png" });
     // Pages only reuses workspace highlights, colours, undo, and Save As.
-    await page
-      .getByRole("button", { name: "Pages only view", exact: true })
-      .click();
+    await page.getByRole("button", { name: "Pages only", exact: true }).click();
     await page.mouse.move(700, 20);
     await page
       .getByRole("button", { name: "Highlight text", exact: true })
@@ -1500,7 +1501,7 @@ test("cross-tab keyboard editing, undo identity, native export and reopen", asyn
       .getByRole("button", { name: "Finish highlighting", exact: true })
       .click();
     await page.keyboard.press("Escape");
-    await expect(page.locator(".document-header")).toBeVisible();
+    await expect(page.locator(".editor-toolbar")).toBeVisible();
     // Native drag events use physical coordinates; drop at the first thumbnail.
     const firstThumb = (await page
       .locator('[data-page-index="0"]')

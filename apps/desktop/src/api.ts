@@ -61,6 +61,7 @@ export interface SearchMatch {
   excerpt: string;
   rects: TextRect[];
   count: number;
+  hit_starts?: number[];
 }
 
 export const native = isTauri();

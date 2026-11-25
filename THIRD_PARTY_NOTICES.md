@@ -4,6 +4,8 @@
   original OFL is also bundled at `apps/desktop/public/fonts/OFL.txt` and
   `licenses/alexandria/OFL.txt`. PDF generation embeds subsets of the supplied
   unmodified static Regular/SemiBold faces; provenance is recorded with the assets.
+- **IBM Plex Sans and IBM Plex Mono**: SIL Open Font License 1.1. PageSplice
+  bundles the supplied unmodified fonts and their notices in `apps/desktop/public/fonts/`.
 - **PDFium**: BSD-style license and many third-party notices. The exact pinned
   distribution's complete `LICENSE` is staged beside its library and bundled in
   desktop resources. Preserve this file in CLI archives and installers.

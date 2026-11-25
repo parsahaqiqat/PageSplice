@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Apply the PageSplice sub-brand across Home, document tabs, the workspace,
+  Pages only, and Windows installer artwork.
+- Put reading controls in the workspace toolbar, add zoom to Pages only, and
+  make thumbnail selection, paste position, and unsaved changes easier to see.
+
 ## 0.2.0 — 25 November 2026
 
 - Ask PDF can propose new pages. Review the draft and insertion position, then

@@ -22,6 +22,16 @@
     "resources": { "resources/pdfium/": "pdfium/", "resources/examples/": "examples/", "../../../licenses/": "licenses/" },
     "category": "Productivity",
     "macOS": { "minimumSystemVersion": "12.0" },
+    "windows": {
+      "nsis": {
+        "headerImage": "installer/nsis-header.bmp",
+        "sidebarImage": "installer/nsis-sidebar.bmp"
+      },
+      "wix": {
+        "bannerPath": "installer/wix-banner.bmp",
+        "dialogImagePath": "installer/wix-dialog.bmp"
+      }
+    },
     "fileAssociations": [{ "ext": ["pdf"], "contentTypes": ["com.adobe.pdf"], "mimeType": "application/pdf", "name": "PDF document", "role": "Editor", "rank": "Alternate" }],
     "shortDescription": "A local-first PDF viewer and page organizer"
   }

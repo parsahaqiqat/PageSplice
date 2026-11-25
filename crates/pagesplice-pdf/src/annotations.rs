@@ -151,6 +151,7 @@ impl Service<'_> {
                     .search(query, &PdfSearchOptions::new())
                     .map_err(native)?;
                 let mut rects = vec![];
+                let mut hit_starts = vec![];
                 let mut count = 0;
                 while let Some(found) = search.find_next() {
                     if total >= 10_000 {
@@ -159,11 +160,15 @@ impl Service<'_> {
                     }
                     count += 1;
                     total += 1;
+                    let start = rects.len();
                     for segment in found.iter() {
                         let rect = display_rect(&page, segment.bounds())?;
                         if rect.width > 0. && rect.height > 0. {
                             rects.push(rect);
                         }
+                    }
+                    if rects.len() > start {
+                        hit_starts.push(start);
                     }
                 }
                 if count > 0 {
@@ -176,7 +181,7 @@ impl Service<'_> {
                         .count()
                         .saturating_sub(45);
                     let excerpt: String = all.chars().skip(start).take(180).collect();
-                    matches.push(json!({"page_id":page_ref.id,"index":index,"excerpt":excerpt,"rects":rects,"count":count}));
+                    matches.push(json!({"page_id":page_ref.id,"index":index,"excerpt":excerpt,"rects":rects,"count":count,"hit_starts":hit_starts}));
                 }
                 if truncated {
                     break 'pages;

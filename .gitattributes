@@ -2,3 +2,8 @@
 design/tokens.css text eol=lf
 design/tokens.json text eol=lf
 apps/desktop/public/*.svg text eol=lf
+apps/desktop/public/fonts/IBM*-OFL.txt text eol=lf
+brand/**/*.svg text eol=lf
+brand/fonts-src/*-OFL.txt text eol=lf
+brand/tokens/tokens.css text eol=lf
+brand/tokens/tokens.json text eol=lf

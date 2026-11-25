@@ -3,18 +3,16 @@ import type { DocumentView, HighlightColor } from "./api";
 import { Tool } from "./components";
 import { SelectField } from "./SelectField";
 import { highlightColors } from "./Annotations";
-import { readingLayouts, type ReadingLayout } from "./Reader";
 
 export function ReadingControls({
   documents,
   activeId,
   current,
   pageCount,
-  layout,
   thumbnails,
   onDocument,
   onNavigate,
-  onLayout,
+  controlsRef,
   onThumbnails,
   onWorkspace,
   onOpen,
@@ -34,11 +32,10 @@ export function ReadingControls({
   activeId: string;
   current: number;
   pageCount: number;
-  layout: ReadingLayout;
   thumbnails: boolean;
   onDocument: (id: string) => void;
   onNavigate: (index: number) => void;
-  onLayout: (layout: ReadingLayout) => void;
+  controlsRef: (element: HTMLDivElement | null) => void;
   onThumbnails: () => void;
   onWorkspace: () => void;
   onOpen: () => void;
@@ -95,15 +92,28 @@ export function ReadingControls({
     const key = (event: KeyboardEvent) => {
       if (event.key === "Tab") setKeyboard(true);
     };
+    const selectOption = (event: MouseEvent) => {
+      const option = (event.target as Element).closest('[role="option"]');
+      const menu = option?.closest('[role="listbox"]');
+      if (
+        menu &&
+        [...(root.current?.querySelectorAll("[aria-controls]") ?? [])].some(
+          (control) => control.getAttribute("aria-controls") === menu.id,
+        )
+      )
+        setVisible(false);
+    };
     window.addEventListener("pointerdown", click);
     window.addEventListener("pointermove", move);
     window.addEventListener("keydown", key);
+    window.addEventListener("click", selectOption, true);
     document.documentElement.addEventListener("pointerleave", leave);
     return () => {
       clearTimeout(timer);
       window.removeEventListener("pointerdown", click);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("keydown", key);
+      window.removeEventListener("click", selectOption, true);
       document.documentElement.removeEventListener("pointerleave", leave);
     };
   }, []);
@@ -131,7 +141,7 @@ export function ReadingControls({
       </Tool>
       <Tool
         label={thumbnails ? "Hide thumbnails" : "Show thumbnails"}
-        icon="list"
+        icon="sidebar-left"
         aria-pressed={thumbnails}
         onClick={onThumbnails}
       />
@@ -144,7 +154,7 @@ export function ReadingControls({
           className="reading-document-select"
           options={documents.map((document) => ({
             value: document.id,
-            label: document.name + (document.dirty ? " · Edited" : ""),
+            label: document.name + (document.dirty ? " · Unsaved changes" : ""),
           }))}
         />
       )}
@@ -166,16 +176,10 @@ export function ReadingControls({
         />{" "}
         <span>/ {pageCount}</span>
       </label>
-      <SelectField
-        label="Reading layout"
-        compact
-        value={layout}
-        onChange={(value) => onLayout(value as ReadingLayout)}
-        options={readingLayouts}
-      />
+      <div className="reading-controls-slot" ref={controlsRef} />
       <Tool
         label="Highlight text"
-        icon="edit"
+        icon="highlight"
         aria-pressed={highlightMode}
         disabled={busy || !canHighlight}
         onClick={onHighlight}

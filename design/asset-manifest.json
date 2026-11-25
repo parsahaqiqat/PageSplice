@@ -21,6 +21,36 @@
       "file": "icons.svg",
       "sha256": "0c2f5df375baa6771fa73baef635a0b23c9e871562bd06d28637e5c1780f9adc",
       "version": 2
+    },
+    {
+      "file": "pagesplice-cards.svg",
+      "sha256": "c61a557a6375140b68f9ca94949de2e8629f7669256495be9c331f914e3681a5",
+      "version": 2
+    },
+    {
+      "file": "pagesplice-cards-dark.svg",
+      "sha256": "50a2c6c865691a1286beae4d3ffb233f8bfc970f1144aae280d1fcb29b06946a",
+      "version": 2
+    },
+    {
+      "file": "fonts/IBMPlexSans.ttf",
+      "sha256": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+      "version": 2
+    },
+    {
+      "file": "fonts/IBMPlexMono.ttf",
+      "sha256": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46",
+      "version": 2
+    },
+    {
+      "file": "fonts/IBMPlexSans-OFL.txt",
+      "sha256": "d741e57d5f865e294df801f96b7b5161a88b211df65887e4358d271c9fc5fb4f",
+      "version": 2
+    },
+    {
+      "file": "fonts/IBMPlexMono-OFL.txt",
+      "sha256": "d741e57d5f865e294df801f96b7b5161a88b211df65887e4358d271c9fc5fb4f",
+      "version": 2
     }
   ]
 }

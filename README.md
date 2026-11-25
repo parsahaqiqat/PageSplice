@@ -1,5 +1,10 @@
 # PageSplice
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/github/readme-header-dark.png">
+  <img alt="PageSplice" src="brand/github/readme-header-light.png">
+</picture>
+
 **A [Chartaab](https://chartaab.ir) product**
 
 PageSplice is a local-first PDF workspace for macOS, Windows, and Linux, with a
@@ -298,6 +303,6 @@ before a public release. See [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## Company
 
-PageSplice is developed by **Chartaab**. The product uses Chartaab design tokens and
-the Alexandria typeface. See [third-party notices](THIRD_PARTY_NOTICES.md) and the
-included license files for dependency and asset notices.
+PageSplice is developed by **Chartaab**. The desktop app uses the PageSplice design
+kit, Alexandria for titles, and IBM Plex for the interface. See
+[third-party notices](THIRD_PARTY_NOTICES.md) for dependency and asset notices.

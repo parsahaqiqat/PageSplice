@@ -634,9 +634,7 @@ test("PDF chat has explicit sharing, private keys, provider models, context and 
     page.getByRole("button", { name: "Undo", exact: true }),
   ).toBeDisabled();
   await panel.getByRole("button", { name: "Close chat" }).click();
-  await page
-    .getByRole("button", { name: "Pages only view", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Pages only", exact: true }).click();
   await expect(panel).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: "Ask PDF", exact: true }),

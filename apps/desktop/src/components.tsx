@@ -121,46 +121,17 @@ export function PageImage({
 export function DocumentArt() {
   return (
     <div className="document-art" aria-hidden="true">
-      <div className="art-back">
-        <div className="art-grid" />
-        <span>02</span>
-      </div>
       <div className="art-front">
-        <div className="art-top">
-          <span>PAGE / SPLICE</span>
-          <span>01 — 03</span>
-        </div>
-        <div className="art-title">
-          Good things.
-          <br />
-          In good order.
-        </div>
-        <div className="art-graphic">
-          <div className="graphic-circle" />
-          <div className="graphic-cut" />
-          <div className="graphic-stripe" />
-        </div>
-        <div className="art-lines">
-          <i />
-          <i />
-          <i />
-        </div>
-        <div className="art-footer">
-          <span>A fresh perspective, page by page.</span>
-          <span>01</span>
-        </div>
+        <span />
+        <span />
+        <span />
       </div>
-      <div className="art-label">
-        <Icon name="check" size={14} /> Everything in its place
+      <div className="art-back">
+        <span />
+        <span />
+        <span />
       </div>
-      <div className="art-dots">
-        <i />
-        <i />
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
+      <div className="art-splice" />
     </div>
   );
 }

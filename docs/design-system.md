@@ -24,6 +24,8 @@ When a design file changes, update its SHA-256 in `design/token-manifest.json` o
 
 ## Fonts
 
-The interface is set in IBM Plex Sans and IBM Plex Mono, and titles in Alexandria. All three are under the SIL Open Font License, in `brand/fonts-src/`. Plex isn't bundled in `public/fonts` yet. Add it with the CSS change that sets `font-family: var(--font-ui)`.
+The app loads IBM Plex Sans and IBM Plex Mono from `apps/desktop/public/fonts`.
+Titles use Alexandria. The bundled font files include their SIL Open Font
+License notices. The PDF renderer uses the existing Alexandria print faces.
 
 [Chartaab](https://chartaab.ir)

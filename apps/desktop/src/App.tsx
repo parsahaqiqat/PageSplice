@@ -3,6 +3,7 @@ import {
   Suspense,
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type MouseEvent,
@@ -33,7 +34,7 @@ import { pruneChats, type InsertPosition } from "./aiClient";
 const AiPanel = lazy(() => import("./AiPanel"));
 const AiSettings = lazy(() => import("./AiSettings"));
 
-type Recent = { path: string; name: string };
+type Recent = { path: string; name: string; pageCount?: number };
 export type Selection = {
   ids: string[];
   anchor: number;
@@ -74,16 +75,29 @@ export default function App() {
   const [activeId, setActiveId] = useState("");
   const [selections, setSelections] = useState<Record<string, Selection>>({});
   const [clipboardCount, setClipboardCount] = useState(0);
+  const [clipboardSource, setClipboardSource] = useState("");
+  const [workspaceControls, setWorkspaceControls] =
+    useState<HTMLDivElement | null>(null);
+  const [readingControls, setReadingControls] = useState<HTMLDivElement | null>(
+    null,
+  );
   const [recents, setRecents] = useState<Recent[]>(() =>
     readPreference("pagesplice.recents", []),
   );
   const [theme, setTheme] = useState<"light" | "dark" | "system">(() =>
-    readPreference("pagesplice.theme", "light"),
+    readPreference("pagesplice.theme", "system"),
   );
   const [busy, setBusy] = useState("");
   const [markdownEngine, setMarkdownEngine] = useState<"fast" | "text">("fast");
   const [error, setError] = useState<PdfError | null>(null);
-  const [toast, setToast] = useState("");
+  const [notification, setNotification] = useState<{
+    message: string;
+    undo?: DocumentView;
+  } | null>(null);
+  const toast = notification?.message;
+  function setToast(message: string, undo?: DocumentView) {
+    setNotification(message ? { message, undo } : null);
+  }
   const [modal, setModal] = useState<
     "help" | "export" | "settings" | "move" | "convert" | null
   >(null);
@@ -98,12 +112,21 @@ export default function App() {
   } | null>(null);
   const [passwordPath, setPasswordPath] = useState("");
   const [password, setPassword] = useState("");
+  const [passwordRejected, setPasswordRejected] = useState(false);
   const [zoom, setZoom] = useState(-1);
   const [defaultView, setDefaultView] = useState<PdfView>(savedPdfView);
   const defaultViewRef = useRef(defaultView);
   defaultViewRef.current = defaultView;
   const [view, setView] = useState<PdfView>(savedPdfView);
-  const [workspaceThumbnails, setWorkspaceThumbnails] = useState(true);
+  const [workspaceThumbnails, setWorkspaceThumbnails] = useState(() =>
+    readPreference("pagesplice.workspaceThumbnails", true),
+  );
+  useEffect(() => {
+    localStorage.setItem(
+      "pagesplice.workspaceThumbnails",
+      JSON.stringify(workspaceThumbnails),
+    );
+  }, [workspaceThumbnails]);
   const [readingThumbnails, setReadingThumbnails] = useState(
     () =>
       readPreference<boolean>("pagesplice.readingThumbnails", false) === true,
@@ -132,6 +155,17 @@ export default function App() {
   }, [searchVisible, textVisible]);
   const [query, setQuery] = useState("");
   const [matches, setMatches] = useState<SearchMatch[]>([]);
+  const [activeHit, setActiveHit] = useState(0);
+  const searchHits = useMemo(
+    () =>
+      matches.flatMap((match) =>
+        (match.hit_starts?.length ? match.hit_starts : [0]).map((index) => ({
+          pageId: match.page_id,
+          rect: match.rects[index],
+        })),
+      ),
+    [matches],
+  );
   const [searched, setSearched] = useState(false);
   const [searchTruncated, setSearchTruncated] = useState(false);
   const [highlightMode, setHighlightMode] = useState(false);
@@ -259,10 +293,13 @@ export default function App() {
     localStorage.setItem("pagesplice.recents", JSON.stringify(recents));
   }, [recents]);
   useEffect(() => {
-    if (!toast) return;
-    const timer = setTimeout(() => setToast(""), 4200);
+    if (!notification) return;
+    const timer = setTimeout(
+      () => setNotification(null),
+      notification.undo ? 6500 : 4200,
+    );
     return () => clearTimeout(timer);
-  }, [toast]);
+  }, [notification]);
   useEffect(() => {
     localStorage.setItem("pagesplice.layout", JSON.stringify(layout));
   }, [layout]);
@@ -322,7 +359,7 @@ export default function App() {
     void getCurrentWindow()
       .setTitle(
         doc
-          ? `${doc.name}${doc.dirty ? " — Edited" : ""} — PageSplice`
+          ? `${doc.name}${doc.dirty ? " — Unsaved changes" : ""} — PageSplice`
           : "PageSplice",
       )
       .catch(() => {});
@@ -419,7 +456,11 @@ export default function App() {
       }));
       setRecents((old) =>
         [
-          { path: opened.path, name: opened.name },
+          {
+            path: opened.path,
+            name: opened.name,
+            pageCount: opened.pages.length,
+          },
           ...old.filter((r) => r.path !== opened.path),
         ].slice(0, 6),
       );
@@ -428,13 +469,16 @@ export default function App() {
     } catch (e) {
       const failure = e as PdfError;
       if (failure.code === "PASSWORD_REQUIRED") {
+        setPasswordRejected(!!secret);
         setPasswordPath(path);
         setPassword("");
-      } else
+      } else {
+        setPasswordPath("");
         setError({
           code: failure.code ?? "OPEN_FAILED",
           message: failure.message ?? String(e),
         });
+      }
     } finally {
       openingPaths.current.delete(path);
       setBusy("");
@@ -694,6 +738,15 @@ export default function App() {
     });
     setNavigation((value) => value + 1);
   }
+  function jumpToSearchHit(hit: number) {
+    const target = searchHits[hit];
+    if (!doc || !target) return;
+    const index = doc.pages.findIndex((page) => page.id === target.pageId);
+    if (index < 0) return;
+    setActiveHit(hit);
+    selectPage(index);
+    setSearchTarget(target.rect ? target : null);
+  }
   async function edit(
     operation: "delete" | "paste" | "undo" | "redo" | "move",
     args: Record<string, unknown> = {},
@@ -707,6 +760,16 @@ export default function App() {
           ...args,
         });
         updateDocument(updated);
+        if (operation === "delete" || operation === "paste") {
+          const count = Math.abs(updated.pages.length - doc.pages.length);
+          if (count)
+            setToast(
+              `${count} ${count === 1 ? "page" : "pages"} ${operation === "paste" ? "pasted" : "deleted"}.`,
+              updated,
+            );
+        } else if (operation === "undo" || operation === "redo") {
+          setNotification(null);
+        }
       },
     );
   }
@@ -718,6 +781,7 @@ export default function App() {
         page_ids: selection.ids,
       });
       setClipboardCount(result.count);
+      setClipboardSource(doc.name);
       setToast(
         `${result.count} ${result.count === 1 ? "page" : "pages"} copied. Switch tabs to paste.`,
       );
@@ -1208,7 +1272,10 @@ export default function App() {
       )
         return;
       const command = event.metaKey || event.ctrlKey;
-      const pageFocus = !!panelRef.current?.contains(document.activeElement);
+      const pageFocus =
+        !pagesOnly &&
+        (!!panelRef.current?.contains(document.activeElement) ||
+          !!target.closest(".page-viewport"));
       if (command && event.shiftKey && event.key.toLowerCase() === "p" && doc) {
         event.preventDefault();
         setView((value) =>
@@ -1224,7 +1291,7 @@ export default function App() {
         event.preventDefault();
         if (!busy) void exportFile("pdf");
       }
-      if (command && event.key.toLowerCase() === "f") {
+      if (command && event.key.toLowerCase() === "f" && doc?.can_extract) {
         event.preventDefault();
         setView("workspace");
         setSearchVisible((v) => !v);
@@ -1233,7 +1300,12 @@ export default function App() {
         event.preventDefault();
         void edit(event.shiftKey ? "redo" : "undo");
       }
-      if (command && event.key.toLowerCase() === "c" && pageFocus) {
+      if (
+        command &&
+        event.key.toLowerCase() === "c" &&
+        pageFocus &&
+        !window.getSelection()?.toString()
+      ) {
         event.preventDefault();
         void copy();
       }
@@ -1300,115 +1372,48 @@ export default function App() {
           });
       }}
     >
-      {!doc && (
-        <header className="app-header">
+      {!pagesOnly && (
+        <nav className="document-tabs" aria-label="Open PDFs">
           <button
-            className="brand"
+            className="home-tab"
             aria-label="PageSplice home"
+            title="Home"
+            aria-current={!doc ? "page" : undefined}
             onClick={() => setActiveId("")}
           >
             <img src="/app-icon.svg" alt="" />
-            <span>
-              PageSplice<span className="brand-period">.</span>
-            </span>
           </button>
-          <span className="header-divider" />
-          <span className="workspace-label">YOUR WORKSPACE</span>
-          <div className="header-right">
-            <span className="privacy-label">
-              <span className="status-dot" /> Local. Private. Yours.
-            </span>
-            <span className="header-divider" />
-
-            <Tool
-              className="icon-button"
-              label="Settings"
-              icon="settings"
-              onClick={() => setModal("settings")}
-            />
-            <Tool
-              className="icon-button"
-              label="Help and keyboard shortcuts"
-              icon="help"
-              onClick={() => setModal("help")}
-            />
-            <button
-              className="button outlined small header-file-action"
-              disabled={!!busy}
-              onClick={() => {
-                setConversionInput("");
-                setConversionResult(null);
-                setModal("convert");
-              }}
-            >
-              <Icon name="export" size={18} />
-              Convert
-            </button>
-            <button
-              className="button ink small header-file-action"
-              onClick={() => void openFiles()}
-              disabled={!!busy}
-            >
-              <Icon name="add" size={18} /> Open PDF
-            </button>
+          <div className="tab-strip">
+            {documents.map((d) => (
+              <div
+                className={`document-tab ${d.id === activeId ? "active" : ""}`}
+                key={d.id}
+              >
+                <button
+                  aria-pressed={d.id === activeId}
+                  onClick={() => setActiveId(d.id)}
+                  title={d.path}
+                >
+                  <Icon name="file" size={16} />
+                  <span>{d.name}</span>
+                  {d.dirty && (
+                    <span className="dirty-dot" aria-label="Unsaved changes" />
+                  )}
+                </button>
+                <Tool
+                  label={`Close ${d.name}`}
+                  icon="close"
+                  onClick={() => void closeDocument(d)}
+                  disabled={!!busy}
+                />
+              </div>
+            ))}
           </div>
-        </header>
-      )}
-      {doc && !pagesOnly && (
-        <header className="document-header">
-          <Tool
-            label={thumbnailsVisible ? "Hide thumbnails" : "Show thumbnails"}
-            icon="list"
-            aria-pressed={thumbnailsVisible}
-            onClick={toggleThumbnails}
-          />
-          <div className="document-title">
-            <Icon name="file" size={18} />
-            <strong title={doc.path}>{doc.name}</strong>
-            {doc.dirty && <span>Edited</span>}
-          </div>
-          <div className="document-header-actions">
-            <Tool
-              label="Ask PDF"
-              icon="chat"
-              className={`button outlined small ask-pdf-action ${chatVisible ? "active" : ""}`}
-              aria-pressed={chatVisible}
-              onClick={() => {
-                setChatVisible(!chatVisible);
-                setSearchVisible(false);
-                setTextVisible(false);
-              }}
-            >
-              Ask PDF
-            </Tool>
-            <Tool
-              label="Pages only view"
-              className="button outlined small pages-only-action"
-              icon="file"
-              onClick={() => setView("pages-only")}
-            >
-              Pages only
-            </Tool>
-            <Tool
-              label="PageSplice home"
-              icon="home"
-              onClick={() => setActiveId("")}
-            />
-
-            <Tool
-              label="Settings"
-              icon="settings"
-              onClick={() => setModal("settings")}
-            />
-            <Tool
-              label="Help and keyboard shortcuts"
-              icon="help"
-              onClick={() => setModal("help")}
-            />
+          <div className="tab-actions">
             <Tool
               label="Convert"
-              className="button outlined small header-file-action"
-              icon="export"
+              icon="convert"
+              className="button outlined small"
               disabled={!!busy}
               onClick={() => {
                 setConversionInput("");
@@ -1416,65 +1421,36 @@ export default function App() {
                 setModal("convert");
               }}
             >
-              Convert
+              <span>Convert</span>
             </Tool>
             <Tool
               label="Open PDF"
-              className="button ink small header-file-action"
-              icon="add"
-              onClick={() => void openFiles()}
+              icon="open"
+              className="button outlined small"
               disabled={!!busy}
+              onClick={() => void openFiles()}
             >
-              Open PDF
+              <span>Open PDF</span>
             </Tool>
+            <Tool
+              label="Settings"
+              icon="settings"
+              onClick={() => setModal("settings")}
+            />
+            <Tool label="Help" icon="help" onClick={() => setModal("help")} />
           </div>
-        </header>
-      )}
-      {documents.length > 0 && !pagesOnly && (
-        <nav className="document-tabs" aria-label="Open PDFs">
-          {documents.map((d) => (
-            <div
-              className={`document-tab ${d.id === activeId ? "active" : ""}`}
-              key={d.id}
-            >
-              <button
-                aria-pressed={d.id === activeId}
-                onClick={() => setActiveId(d.id)}
-              >
-                <Icon name="file" size={16} />
-                <span>{d.name}</span>
-                {d.dirty && (
-                  <span className="dirty-dot" aria-label="Unsaved changes" />
-                )}
-              </button>
-              <Tool
-                label={`Close ${d.name}`}
-                icon="close"
-                onClick={() => void closeDocument(d)}
-                disabled={!!busy}
-              />
-            </div>
-          ))}
-          <Tool
-            label="Open another PDF"
-            icon="add"
-            className="icon-button"
-            onClick={() => void openFiles()}
-            disabled={!!busy}
-          />
         </nav>
       )}
       {!doc ? (
         <div className="welcome-layout">
           <aside className="welcome-sidebar">
-            <div className="sidebar-section-label">LIBRARY</div>
-            <button className="sidebar-nav active">
-              <Icon name="layers" size={19} /> My workspace{" "}
-              <span className="nav-indicator" />
-            </button>
             <div className="recent-heading">
-              <span className="sidebar-section-label">RECENT DOCUMENTS</span>
-              <Icon name="clock" size={14} />
+              <h2>Recent</h2>
+              {recents.length > 0 && (
+                <button className="text-button" onClick={() => setRecents([])}>
+                  Clear
+                </button>
+              )}
             </div>
             {recents.length ? (
               recents.map((recent) => (
@@ -1487,7 +1463,15 @@ export default function App() {
                   <Icon name="file" size={19} />
                   <span>
                     {recent.name}
-                    <small>Local PDF</small>
+                    {recent.pageCount !== undefined && (
+                      <small>
+                        {recent.pageCount}{" "}
+                        {recent.pageCount === 1 ? "page" : "pages"}
+                      </small>
+                    )}
+                    <small title={recent.path}>
+                      {recent.path.split(/[/\\]/).slice(0, -1).join("/")}
+                    </small>
                   </span>
                 </button>
               ))
@@ -1498,56 +1482,34 @@ export default function App() {
               </div>
             )}
             <div className="sidebar-bottom">
-              <button className="sidebar-nav" onClick={() => setModal("help")}>
-                <Icon name="code" size={19} /> CLI guide{" "}
-                <Icon name="arrow-right" size={15} />
-              </button>
               <div className="sidebar-version">
-                <span>PageSplice</span>
-                <span>
-                  {version} <span className="dev-label">DEV</span>
-                </span>
+                <span>PageSplice {version}</span>
               </div>
             </div>
           </aside>
           <main className="welcome-main">
-            <div className="welcome-eyebrow">
-              <span className="eyebrow-line" /> YOUR DOCUMENTS
+            <div className="home-brand">
+              <span
+                className="home-wordmark"
+                role="img"
+                aria-label="PageSplice"
+              />
+              <span>A Chartaab product</span>
             </div>
             <section className="welcome-hero">
               <div className="hero-copy">
-                <h1>
-                  Your PDFs.
-                  <br />
-                  In <span>good order.</span>
-                </h1>
-                <p>
-                  Read, arrange, and convert.
-                  <br />
-                  Files stay on your device.
-                </p>
+                <h1>Put your PDFs in order.</h1>
+                <p>Read, arrange, and convert PDFs on your device.</p>
                 <button
                   className="button accent open-primary"
                   onClick={() => void openFiles()}
                   disabled={!!busy}
                 >
-                  <Icon name="folder" size={19} /> Open a PDF <kbd>{mod} O</kbd>
+                  <Icon name="open" size={19} /> Open a PDF <kbd>{mod} O</kbd>
                 </button>
                 <span className="drop-hint">or drop your files anywhere</span>
               </div>
               <DocumentArt />
-            </section>
-            <section className="quick-start">
-              <div>
-                <h2>Convert files</h2>
-              </div>
-              <button
-                className="text-button"
-                onClick={() => void openExample()}
-                disabled={!!busy}
-              >
-                Try a sample PDF <Icon name="arrow-right" size={17} />
-              </button>
             </section>
             <div className="quick-convert-actions">
               <button
@@ -1557,7 +1519,8 @@ export default function App() {
               >
                 <Icon name="code" size={23} />
                 <span>
-                  PDF → Markdown<small>Extract text</small>
+                  PDF to Markdown
+                  <small>Extract text with page references</small>
                 </span>
                 <Icon name="arrow-right" size={18} />
               </button>
@@ -1568,9 +1531,30 @@ export default function App() {
               >
                 <Icon name="file" size={23} />
                 <span>
-                  Markdown → PDF<small>Clean print layout</small>
+                  Markdown to PDF<small>Create a clean print layout</small>
                 </span>
                 <Icon name="arrow-right" size={18} />
+              </button>
+              <button
+                onClick={() => void openExample()}
+                disabled={!!busy}
+                aria-label="Try a sample PDF"
+              >
+                <Icon name="file" size={23} />
+                <span>
+                  Try a sample PDF<small>Explore the workspace</small>
+                </span>
+                <Icon name="arrow-right" size={18} />
+              </button>
+            </div>
+            <div className="home-terminal">
+              <Icon name="terminal" size={18} />
+              <code>pagesplice convert report.pdf</code>
+              <button
+                className="button outlined small"
+                onClick={() => setModal("help")}
+              >
+                CLI guide
               </button>
             </div>
           </main>
@@ -1579,7 +1563,16 @@ export default function App() {
         <>
           {!pagesOnly && (
             <div className="editor-toolbar">
-              <div className="toolbar-group">
+              <div className="toolbar-group page-actions">
+                <Tool
+                  label={
+                    thumbnailsVisible ? "Hide thumbnails" : "Show thumbnails"
+                  }
+                  icon="sidebar-left"
+                  aria-pressed={thumbnailsVisible}
+                  onClick={toggleThumbnails}
+                />
+                <span className="toolbar-divider" />
                 <Tool
                   label="Undo"
                   icon="undo"
@@ -1588,8 +1581,7 @@ export default function App() {
                 />
                 <Tool
                   label="Redo"
-                  icon="undo"
-                  className="redo-icon"
+                  icon="redo"
                   disabled={!doc.can_redo || !!busy}
                   onClick={() => void edit("redo")}
                 />
@@ -1600,17 +1592,21 @@ export default function App() {
                   disabled={!selection.ids.length || !!busy}
                   onClick={() => void copy()}
                 >
-                  Copy
+                  <span className="toolbar-label">Copy</span>
                 </Tool>
                 <Tool
-                  label={`Paste ${clipboardCount} ${clipboardCount === 1 ? "page" : "pages"} before page ${selection.insertion + 1}`}
-                  icon="add"
+                  label={
+                    clipboardCount
+                      ? `Paste ${clipboardCount} ${clipboardCount === 1 ? "page" : "pages"} before page ${selection.insertion + 1}`
+                      : "Paste"
+                  }
+                  icon="paste"
                   disabled={!clipboardCount || !doc.can_edit || !!busy}
                   onClick={() =>
                     void edit("paste", { at: selection.insertion })
                   }
                 >
-                  Paste
+                  <span className="toolbar-label">Paste</span>
                   {clipboardCount > 0 && (
                     <span className="count-tag">{clipboardCount}</span>
                   )}
@@ -1641,83 +1637,135 @@ export default function App() {
                     setModal("move");
                   }}
                 >
-                  Move
+                  <span className="toolbar-label">Move</span>
                 </Tool>
               </div>
-              <div className="toolbar-group">
+              <div className="toolbar-group markup-actions">
+                <Tool
+                  label="Highlight text"
+                  icon="highlight"
+                  aria-pressed={highlightMode}
+                  disabled={!!busy || !doc.can_annotate}
+                  onClick={() => {
+                    setSelectedImage(null);
+                    setHighlightMode((value) => !value);
+                  }}
+                />
                 <Tool
                   label="Add image"
                   icon="image"
                   disabled={!!busy || !currentPage || !doc.can_add_images}
                   onClick={() => void addImage()}
-                >
-                  Image
-                </Tool>
-                {selectedPlacement && selectedImage ? (
-                  <>
-                    <Tool
-                      label="Remove selected image"
-                      icon="delete"
-                      disabled={!!busy}
-                      onClick={() =>
-                        void removeImage(
-                          selectedImage.pageId,
-                          selectedImage.imageId,
+                />
+              </div>
+              <div className="toolbar-group reading-tools">
+                <label className="page-jump">
+                  <input
+                    key={`${doc.id}-${selection.current}-${doc.pages.length}`}
+                    type="number"
+                    min="1"
+                    max={doc.pages.length}
+                    defaultValue={doc.pages.length ? selection.current + 1 : 0}
+                    aria-label="Go to page"
+                    disabled={!doc.pages.length}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter") {
+                        const n = Number(event.currentTarget.value);
+                        if (
+                          Number.isInteger(n) &&
+                          n >= 1 &&
+                          n <= doc.pages.length
                         )
+                          selectPage(n - 1);
+                        else
+                          event.currentTarget.value = String(
+                            selection.current + 1,
+                          );
                       }
-                    >
-                      Remove
-                    </Tool>
-                    <button
-                      className="button outlined small"
-                      onClick={() => setSelectedImage(null)}
-                    >
-                      Done
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <Tool
-                      label="Highlight text"
-                      icon="edit"
-                      className={highlightMode ? "tool-active" : ""}
-                      aria-pressed={highlightMode}
-                      disabled={!!busy || !doc.can_annotate}
-                      onClick={() => {
-                        setSelectedImage(null);
-                        setHighlightMode((value) => !value);
-                      }}
-                    />
-                    <Tool
-                      label="Search PDF text"
-                      icon="search"
-                      className={searchVisible ? "tool-active" : ""}
-                      onClick={() => setSearchVisible(!searchVisible)}
-                    />
-                    <Tool
-                      label="Show selectable page text"
-                      icon="docs"
-                      className={textVisible ? "tool-active" : ""}
-                      onClick={() => setTextVisible(!textVisible)}
-                    />
-                  </>
-                )}
-                <span className="toolbar-divider" />
-                <button
-                  className="button outlined small"
-                  onClick={() => setModal("export")}
-                  disabled={!!busy}
+                    }}
+                  />
+                  <span>/ {doc.pages.length}</span>
+                </label>
+                <div
+                  className="workspace-reading-slot"
+                  ref={setWorkspaceControls}
+                />
+              </div>
+              <div className="toolbar-group workspace-actions">
+                <Tool
+                  label="Find"
+                  icon="search"
+                  aria-pressed={searchVisible}
+                  disabled={!doc.can_extract}
+                  onClick={() => {
+                    setTextVisible(false);
+                    setSearchVisible(!searchVisible);
+                  }}
+                />
+                <Tool
+                  label="Show selectable page text"
+                  icon="text"
+                  aria-pressed={textVisible}
+                  disabled={!doc.can_extract}
+                  onClick={() => {
+                    setSearchVisible(false);
+                    setTextVisible(!textVisible);
+                  }}
+                />
+                <Tool
+                  label="Ask PDF"
+                  icon="chat"
+                  aria-pressed={chatVisible}
+                  onClick={() => {
+                    setSearchVisible(false);
+                    setTextVisible(false);
+                    setChatVisible(!chatVisible);
+                  }}
                 >
-                  <Icon name="export" size={17} /> Export
-                </button>
-                <button
+                  <span className="toolbar-label">Ask PDF</span>
+                </Tool>
+                <Tool
+                  label="Pages only"
+                  icon="focus"
+                  onClick={() => setView("pages-only")}
+                />
+                <Tool
+                  label="Export Markdown"
+                  icon="export"
+                  onClick={() => setModal("export")}
+                  disabled={!!busy || !doc.can_extract}
+                />
+                <Tool
+                  label="Save as"
+                  icon="download"
                   className="button accent small"
                   onClick={() => void exportFile("pdf")}
                   disabled={!!busy || !doc.pages.length}
                 >
-                  <Icon name="download" size={17} /> Save as
-                </button>
+                  <span className="toolbar-label">Save as</span>
+                </Tool>
               </div>
+            </div>
+          )}
+          {!pagesOnly && selectedPlacement && selectedImage && (
+            <div className="annotation-toolbar">
+              <span>{selectedPlacement.name}</span>
+              <Tool
+                label="Remove selected image"
+                icon="delete"
+                disabled={!!busy}
+                onClick={() =>
+                  void removeImage(selectedImage.pageId, selectedImage.imageId)
+                }
+              >
+                Remove
+              </Tool>
+              <button
+                className="button outlined small"
+                onClick={() => setSelectedImage(null)}
+              >
+                Done
+              </button>
             </div>
           )}
           {!pagesOnly && highlightMode && doc.can_annotate && (
@@ -1763,6 +1811,8 @@ export default function App() {
                 panelRef={panelRef}
                 disabled={!!busy || !doc.can_edit}
                 showInsertion={clipboardCount > 0 || dragging}
+                clipboardCount={clipboardCount}
+                clipboardSource={clipboardSource}
                 imageDropAt={dragging ? imageDropAt : null}
               />
             )}
@@ -1779,6 +1829,7 @@ export default function App() {
               onVisible={(current) => updateSelection({ current })}
               onUndo={() => void edit("undo")}
               minimal={pagesOnly}
+              controlsHost={pagesOnly ? readingControls : workspaceControls}
               gesturesEnabled={!modal && !error && !passwordPath}
               selectedImage={selectedImage}
               imageBusy={!!busy}
@@ -1826,7 +1877,7 @@ export default function App() {
               <aside className="text-panel">
                 {searchVisible && (
                   <section>
-                    <h3>Find in document</h3>
+                    <h3>Find</h3>
                     <form
                       onSubmit={(event) => {
                         event.preventDefault();
@@ -1836,6 +1887,7 @@ export default function App() {
                             truncated: boolean;
                           }>("search", { document_id: doc.id, query });
                           setMatches(result.matches);
+                          setActiveHit(0);
                           setSearched(true);
                           setSearchTruncated(result.truncated);
                           const first = result.matches[0];
@@ -1863,6 +1915,12 @@ export default function App() {
                           }}
                           placeholder="Find text…"
                           autoFocus
+                          onKeyDown={(event) => {
+                            if (event.key === "Escape") {
+                              event.stopPropagation();
+                              setSearchVisible(false);
+                            }
+                          }}
                         />
                         <button
                           disabled={!!busy || !query.trim()}
@@ -1873,29 +1931,58 @@ export default function App() {
                       </div>
                     </form>
                     {searched && (
-                      <small className="search-summary">
-                        {matches.length} matching{" "}
-                        {matches.length === 1 ? "page" : "pages"}
-                        {searchTruncated && " · First 10,000 results"}
-                      </small>
+                      <div className="search-navigation">
+                        <small className="search-summary" role="status">
+                          {searchHits.length
+                            ? `${activeHit + 1} / ${searchHits.length}`
+                            : "No matches"}
+                          {searchTruncated && " · First 10,000 results"}
+                        </small>
+                        {searchHits.length > 1 && (
+                          <>
+                            <Tool
+                              label="Previous match"
+                              icon="chevron-up"
+                              onClick={() =>
+                                jumpToSearchHit(
+                                  (activeHit + searchHits.length - 1) %
+                                    searchHits.length,
+                                )
+                              }
+                            />
+                            <Tool
+                              label="Next match"
+                              icon="chevron-down"
+                              onClick={() =>
+                                jumpToSearchHit(
+                                  (activeHit + 1) % searchHits.length,
+                                )
+                              }
+                            />
+                          </>
+                        )}
+                      </div>
                     )}
                     <div className="search-results">
                       {matches.map((match) => (
                         <button
                           key={match.page_id}
-                          onClick={() => {
-                            const index = doc.pages.findIndex(
-                              (page) => page.id === match.page_id,
-                            );
-                            if (index >= 0) selectPage(index);
-                            if (match.rects[0])
-                              setSearchTarget({
-                                pageId: match.page_id,
-                                rect: match.rects[0],
-                              });
-                          }}
+                          onClick={() =>
+                            jumpToSearchHit(
+                              searchHits.findIndex(
+                                (hit) => hit.pageId === match.page_id,
+                              ),
+                            )
+                          }
                         >
-                          <strong>Page {match.index + 1}</strong>
+                          <strong>
+                            Page {match.index + 1}
+                            <small>
+                              {" "}
+                              · {match.count}{" "}
+                              {match.count === 1 ? "match" : "matches"}
+                            </small>
+                          </strong>
                           <span>
                             <SearchExcerpt text={match.excerpt} query={query} />
                           </span>
@@ -1927,7 +2014,8 @@ export default function App() {
               </>
             ) : (
               <>
-                <span className="status-dot" />
+                <span className={`status-dot ${doc?.dirty ? "unsaved" : ""}`} />
+                {doc?.dirty && <strong>Unsaved changes</strong>}
                 {doc
                   ? `${doc.pages.length} ${doc.pages.length === 1 ? "page" : "pages"}${selection.ids.length ? ` · ${selection.ids.length} selected` : ""}`
                   : "Ready when you are"}
@@ -1935,35 +2023,13 @@ export default function App() {
             )}
           </span>
           <div>
-            {doc && (
+            {doc && clipboardCount > 0 && (
               <>
-                <span title="Paste position">
-                  Insert at {selection.insertion + 1}
+                <span className="paste-status" title={clipboardSource}>
+                  {selection.insertion >= doc.pages.length
+                    ? "Paste lands at the end"
+                    : `Paste lands before page ${selection.insertion + 1}`}
                 </span>
-                <span className="status-divider" />
-                <label className="page-jump">
-                  Page{" "}
-                  <input
-                    key={`${doc.id}-${selection.current}-${doc.pages.length}`}
-                    type="number"
-                    min="1"
-                    max={doc.pages.length}
-                    defaultValue={doc.pages.length ? selection.current + 1 : 0}
-                    aria-label="Go to page"
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter") {
-                        const n = Number(event.currentTarget.value);
-                        if (
-                          Number.isInteger(n) &&
-                          n >= 1 &&
-                          n <= doc.pages.length
-                        )
-                          selectPage(n - 1);
-                      }
-                    }}
-                  />{" "}
-                  / {doc.pages.length}
-                </label>
                 <span className="status-divider" />
               </>
             )}
@@ -1988,21 +2054,36 @@ export default function App() {
           onColor={setHighlightColor}
           onUndo={() => void edit("undo")}
           onSave={() => void exportFile("pdf")}
-          layout={layout}
           thumbnails={thumbnailsVisible}
           onDocument={setActiveId}
           onNavigate={selectPage}
-          onLayout={setLayout}
+          controlsRef={setReadingControls}
           onThumbnails={toggleThumbnails}
           onWorkspace={() => setView("workspace")}
           onOpen={() => void openFiles()}
           onSettings={() => setModal("settings")}
         />
       )}
+      {pagesOnly && busy && (
+        <div className="reading-busy" role="status">
+          <span className="spinner tiny" />
+          {busy}…
+        </div>
+      )}
       {toast && (
         <div role="status" className="toast">
           <Icon name="check" size={18} />
           <span>{toast}</span>
+          {doc && notification?.undo === doc && doc.can_undo && (
+            <button
+              className="toast-undo"
+              disabled={!!busy}
+              onClick={() => void edit("undo")}
+              aria-label="Undo page edit"
+            >
+              Undo
+            </button>
+          )}
           <Tool
             label="Dismiss notification"
             icon="close"
@@ -2023,7 +2104,7 @@ export default function App() {
           </p>
         </div>
       )}
-      {error && (
+      {error && !passwordPath && (
         <Modal title="Action failed" onClose={() => setError(null)}>
           <div className="error-message">
             <Icon name="warning" size={24} />
@@ -2039,13 +2120,18 @@ export default function App() {
       )}
       {passwordPath && (
         <Modal
-          title="This PDF is protected"
+          title={`Unlock ${passwordPath.split(/[/\\]/).at(-1) || "PDF"}`}
           onClose={() => {
             setPasswordPath("");
             setPassword("");
           }}
         >
-          <p>Enter the password. It isn’t saved.</p>
+          <p>Enter the PDF password.</p>
+          {passwordRejected && (
+            <p className="ai-error" role="alert">
+              Incorrect password. Try again.
+            </p>
+          )}
           <form
             onSubmit={(event) => {
               event.preventDefault();
@@ -2062,7 +2148,17 @@ export default function App() {
               autoComplete="off"
             />
             <div className="modal-actions">
-              <button className="button ink" disabled={!!busy}>
+              <button
+                type="button"
+                className="button outlined"
+                onClick={() => {
+                  setPasswordPath("");
+                  setPassword("");
+                }}
+              >
+                Cancel
+              </button>
+              <button className="button accent" disabled={!!busy || !password}>
                 Unlock PDF
               </button>
             </div>
@@ -2070,8 +2166,7 @@ export default function App() {
         </Modal>
       )}
       {modal === "export" && !error && (
-        <Modal title="Export" onClose={() => setModal(null)}>
-          <p>Export {doc?.name}.</p>
+        <Modal title="Export Markdown" onClose={() => setModal(null)}>
           <label className="setting-row">
             <span>
               <strong>Markdown conversion</strong>
@@ -2086,19 +2181,6 @@ export default function App() {
               ]}
             />
           </label>
-          <button
-            className="export-option"
-            aria-label="Export PDF"
-            onClick={() => void exportFile("pdf")}
-            disabled={!!busy}
-          >
-            <Icon name="file" size={25} />
-            <span>
-              <strong>PDF document</strong>
-              <small>Save arranged pages.</small>
-            </span>
-            <Icon name="arrow-right" size={18} />
-          </button>
           <button
             className="export-option"
             aria-label="Export Markdown"
@@ -2358,7 +2440,10 @@ export default function App() {
             <div className="setting-row">
               <span>
                 <strong>Page clipboard</strong>
-                <small>{clipboardCount} pages copied.</small>
+                <small>
+                  {clipboardCount} {clipboardCount === 1 ? "page" : "pages"}{" "}
+                  copied.
+                </small>
               </span>
               <button
                 className="button outlined small"
