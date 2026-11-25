@@ -1,0 +1,12 @@
+{
+  "brand": "pagesplice",
+  "parent": "chartaab",
+  "files": {
+    "tokens.css": {
+      "sha256": "6ec15a5f7ba2848a04b4410e86a9176ed9b80c0090ef0f588ba91eb1ac4dc6b5"
+    },
+    "tokens.json": {
+      "sha256": "5e25c34accf994584c6ad63d1b95ec0a08b484bb044ee68f40f6c678682396be"
+    }
+  }
+}

@@ -1,0 +1,189 @@
+[
+ {
+  "collection": "motion",
+  "file": "motion/pagesplice-join.svg",
+  "slug": "pagesplice-join",
+  "name": "Logo, the cards join",
+  "description": "Animated SVG: Page arrives, Splice arrives level with it, then steps up. Plays in an <img>.",
+  "tags": [
+   "motion",
+   "logo"
+  ]
+ },
+ {
+  "collection": "motion",
+  "file": "motion/pagesplice-join-loop.svg",
+  "slug": "pagesplice-join-loop",
+  "name": "Logo, the cards join (loop)",
+  "description": "Animated SVG: Page arrives, Splice arrives level with it, then steps up. Plays in an <img>.",
+  "tags": [
+   "motion",
+   "logo"
+  ]
+ },
+ {
+  "collection": "motion",
+  "file": "motion/pagesplice-join-dark.svg",
+  "slug": "pagesplice-join-dark",
+  "name": "Logo, the cards join, on dark",
+  "description": "Animated SVG: Page arrives, Splice arrives level with it, then steps up. Plays in an <img>.",
+  "tags": [
+   "motion",
+   "logo"
+  ]
+ },
+ {
+  "collection": "motion",
+  "file": "motion/pagesplice-join-loop-dark.svg",
+  "slug": "pagesplice-join-loop-dark",
+  "name": "Logo, the cards join (loop), on dark",
+  "description": "Animated SVG: Page arrives, Splice arrives level with it, then steps up. Plays in an <img>.",
+  "tags": [
+   "motion",
+   "logo"
+  ]
+ },
+ {
+  "collection": "motion",
+  "file": "motion/symbol-join.svg",
+  "slug": "symbol-join",
+  "name": "Symbol, join and punch",
+  "description": "The two cards meet, the ink card steps up, then six holes punch through.",
+  "tags": [
+   "motion",
+   "symbol"
+  ]
+ },
+ {
+  "collection": "motion",
+  "file": "motion/symbol-join-loop.svg",
+  "slug": "symbol-join-loop",
+  "name": "Symbol, join and punch (loop)",
+  "description": "The two cards meet, the ink card steps up, then six holes punch through.",
+  "tags": [
+   "motion",
+   "symbol"
+  ]
+ },
+ {
+  "collection": "motion",
+  "file": "motion/loader.svg",
+  "slug": "loader",
+  "name": "Busy indicator",
+  "description": "Three holes punched in turn, 1.2 s loop. In CSS: .ps-busy.live.",
+  "tags": [
+   "motion",
+   "loader"
+  ]
+ },
+ {
+  "collection": "motion",
+  "file": "motion/paste.html",
+  "slug": "paste-demo",
+  "name": "The paste moment (HTML)",
+  "description": "Pages land in the slot: it opens, two pages drop in a step, their orange frames fade, a toast offers Undo.",
+  "tags": [
+   "motion",
+   "ui"
+  ]
+ },
+ {
+  "collection": "motion-video",
+  "file": "motion/pagesplice-join.mp4",
+  "slug": "pagesplice-join-mp4",
+  "name": "pagesplice-join (MP4)",
+  "description": "",
+  "tags": [
+   "motion",
+   "mp4"
+  ]
+ },
+ {
+  "collection": "motion-video",
+  "file": "motion/pagesplice-join.gif",
+  "slug": "pagesplice-join-gif",
+  "name": "pagesplice-join (GIF)",
+  "description": "",
+  "tags": [
+   "motion",
+   "gif"
+  ]
+ },
+ {
+  "collection": "motion-video",
+  "file": "motion/pagesplice-join-dark.mp4",
+  "slug": "pagesplice-join-dark-mp4",
+  "name": "pagesplice-join-dark (MP4)",
+  "description": "",
+  "tags": [
+   "motion",
+   "mp4"
+  ]
+ },
+ {
+  "collection": "motion-video",
+  "file": "motion/pagesplice-join-dark.gif",
+  "slug": "pagesplice-join-dark-gif",
+  "name": "pagesplice-join-dark (GIF)",
+  "description": "",
+  "tags": [
+   "motion",
+   "gif"
+  ]
+ },
+ {
+  "collection": "motion-video",
+  "file": "motion/symbol-join.mp4",
+  "slug": "symbol-join-mp4",
+  "name": "symbol-join (MP4)",
+  "description": "",
+  "tags": [
+   "motion",
+   "mp4"
+  ]
+ },
+ {
+  "collection": "motion-video",
+  "file": "motion/symbol-join.gif",
+  "slug": "symbol-join-gif",
+  "name": "symbol-join (GIF)",
+  "description": "",
+  "tags": [
+   "motion",
+   "gif"
+  ]
+ },
+ {
+  "collection": "motion-video",
+  "file": "motion/paste.mp4",
+  "slug": "paste-mp4",
+  "name": "paste (MP4)",
+  "description": "",
+  "tags": [
+   "motion",
+   "mp4"
+  ]
+ },
+ {
+  "collection": "motion-video",
+  "file": "motion/paste.gif",
+  "slug": "paste-gif",
+  "name": "paste (GIF)",
+  "description": "",
+  "tags": [
+   "motion",
+   "gif"
+  ]
+ },
+ {
+  "collection": "motion",
+  "file": "motion/motion-spec.json",
+  "slug": "motion-spec",
+  "name": "motion-spec.json",
+  "description": "Every timing, for the app's code.",
+  "tags": [
+   "motion",
+   "data"
+  ]
+ }
+]

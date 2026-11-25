@@ -1,0 +1,272 @@
+[
+{
+"svg": "logo/pagesplice-cards.svg",
+"png": "logo/pagesplice-cards.png",
+"width": 1600,
+"background": null
+},
+{
+"svg": "logo/pagesplice-cards-dark.svg",
+"png": "logo/pagesplice-cards-dark.png",
+"width": 1600,
+"background": "#121316"
+},
+{
+"svg": "logo/pagesplice-cards-mono.svg",
+"png": "logo/pagesplice-cards-mono.png",
+"width": 1600,
+"background": null
+},
+{
+"svg": "logo/pagesplice-cards-mono-white.svg",
+"png": "logo/pagesplice-cards-mono-white.png",
+"width": 1600,
+"background": "#121316"
+},
+{
+"svg": "logo/pagesplice-wordmark-ink.svg",
+"png": "logo/pagesplice-wordmark-ink.png",
+"width": 1600,
+"background": null
+},
+{
+"svg": "logo/pagesplice-wordmark-white.svg",
+"png": "logo/pagesplice-wordmark-white.png",
+"width": 1600,
+"background": "#121316"
+},
+{
+"svg": "logo/pagesplice-horizontal.svg",
+"png": "logo/pagesplice-horizontal.png",
+"width": 1600,
+"background": null
+},
+{
+"svg": "logo/pagesplice-horizontal-white.svg",
+"png": "logo/pagesplice-horizontal-white.png",
+"width": 1600,
+"background": "#121316"
+},
+{
+"svg": "logo/pagesplice-endorsed.svg",
+"png": "logo/pagesplice-endorsed.png",
+"width": 1600,
+"background": null
+},
+{
+"svg": "logo/pagesplice-endorsed-dark.svg",
+"png": "logo/pagesplice-endorsed-dark.png",
+"width": 1600,
+"background": "#121316"
+},
+{
+"svg": "logo/pagesplice-clear-space.svg",
+"png": "logo/pagesplice-clear-space.png",
+"width": 1600,
+"background": "#FFFFFF"
+},
+{
+"svg": "logo/pagesplice-anatomy.svg",
+"png": "logo/pagesplice-anatomy.png",
+"width": 1600,
+"background": "#FFFFFF"
+},
+{
+"svg": "logo/pagesplice-symbol.svg",
+"png": "logo/pagesplice-symbol.png",
+"width": 1024,
+"background": null
+},
+{
+"svg": "logo/pagesplice-symbol-dark.svg",
+"png": "logo/pagesplice-symbol-dark.png",
+"width": 1024,
+"background": null
+},
+{
+"svg": "logo/pagesplice-symbol-small.svg",
+"png": "logo/pagesplice-symbol-small.png",
+"width": 1024,
+"background": null
+},
+{
+"svg": "logo/pagesplice-symbol-flat.svg",
+"png": "logo/pagesplice-symbol-flat.png",
+"width": 1024,
+"background": null
+},
+{
+"svg": "logo/pagesplice-symbol-mono.svg",
+"png": "logo/pagesplice-symbol-mono.png",
+"width": 1024,
+"background": null
+},
+{
+"svg": "app-icon/src/macos-1024.svg",
+"png": "app-icon/src/macos-1024.png",
+"width": 1024,
+"background": null
+},
+{
+"svg": "app-icon/src/macos-1024.svg",
+"png": "app-icon/src/macos-512.png",
+"width": 512,
+"background": null
+},
+{
+"svg": "app-icon/src/macos-1024.svg",
+"png": "app-icon/src/macos-256.png",
+"width": 256,
+"background": null
+},
+{
+"svg": "app-icon/src/macos-1024.svg",
+"png": "app-icon/src/macos-128.png",
+"width": 128,
+"background": null
+},
+{
+"svg": "app-icon/src/macos-1024.svg",
+"png": "app-icon/src/macos-64.png",
+"width": 64,
+"background": null
+},
+{
+"svg": "app-icon/src/macos-small-1024.svg",
+"png": "app-icon/src/macos-32.png",
+"width": 32,
+"background": null
+},
+{
+"svg": "app-icon/src/macos-small-1024.svg",
+"png": "app-icon/src/macos-16.png",
+"width": 16,
+"background": null
+},
+{
+"svg": "app-icon/src/symbol-1024.svg",
+"png": "app-icon/src/symbol-1024.png",
+"width": 1024,
+"background": null
+},
+{
+"svg": "app-icon/src/symbol-1024.svg",
+"png": "app-icon/src/symbol-512.png",
+"width": 512,
+"background": null
+},
+{
+"svg": "app-icon/src/symbol-1024.svg",
+"png": "app-icon/src/symbol-310.png",
+"width": 310,
+"background": null
+},
+{
+"svg": "app-icon/src/symbol-1024.svg",
+"png": "app-icon/src/symbol-284.png",
+"width": 284,
+"background": null
+},
+{
+"svg": "app-icon/src/symbol-1024.svg",
+"png": "app-icon/src/symbol-256.png",
+"width": 256,
+"background": null
+},
+{
+"svg": "app-icon/src/symbol-1024.svg",
+"png": "app-icon/src/symbol-150.png",
+"width": 150,
+"background": null
+},
+{
+"svg": "app-icon/src/symbol-1024.svg",
+"png": "app-icon/src/symbol-142.png",
+"width": 142,
+"background": null
+},
+{
+"svg": "app-icon/src/symbol-1024.svg",
+"png": "app-icon/src/symbol-128.png",
+"width": 128,
+"background": null
+},
+{
+"svg": "app-icon/src/symbol-1024.svg",
+"png": "app-icon/src/symbol-107.png",
+"width": 107,
+"background": null
+},
+{
+"svg": "app-icon/src/symbol-1024.svg",
+"png": "app-icon/src/symbol-89.png",
+"width": 89,
+"background": null
+},
+{
+"svg": "app-icon/src/symbol-1024.svg",
+"png": "app-icon/src/symbol-71.png",
+"width": 71,
+"background": null
+},
+{
+"svg": "app-icon/src/symbol-1024.svg",
+"png": "app-icon/src/symbol-64.png",
+"width": 64,
+"background": null
+},
+{
+"svg": "app-icon/src/symbol-1024.svg",
+"png": "app-icon/src/symbol-50.png",
+"width": 50,
+"background": null
+},
+{
+"svg": "app-icon/src/symbol-1024.svg",
+"png": "app-icon/src/symbol-48.png",
+"width": 48,
+"background": null
+},
+{
+"svg": "app-icon/src/symbol-1024.svg",
+"png": "app-icon/src/symbol-44.png",
+"width": 44,
+"background": null
+},
+{
+"svg": "app-icon/src/symbol-small-1024.svg",
+"png": "app-icon/src/symbol-40.png",
+"width": 40,
+"background": null
+},
+{
+"svg": "app-icon/src/symbol-small-1024.svg",
+"png": "app-icon/src/symbol-32.png",
+"width": 32,
+"background": null
+},
+{
+"svg": "app-icon/src/symbol-small-1024.svg",
+"png": "app-icon/src/symbol-30.png",
+"width": 30,
+"background": null
+},
+{
+"svg": "app-icon/src/symbol-small-1024.svg",
+"png": "app-icon/src/symbol-24.png",
+"width": 24,
+"background": null
+},
+{
+"svg": "app-icon/src/symbol-small-1024.svg",
+"png": "app-icon/src/symbol-20.png",
+"width": 20,
+"background": null
+},
+{
+"svg": "app-icon/src/symbol-small-1024.svg",
+"png": "app-icon/src/symbol-16.png",
+"width": 16,
+"background": null
+}
+]

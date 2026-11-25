@@ -1,0 +1,38 @@
+[
+{
+"src": "motion/pagesplice-join.svg",
+"kind": "svg",
+"dur": 1.4,
+"fps": 60,
+"width": 1200,
+"out": "motion/pagesplice-join",
+"bg": "#FFFFFF"
+},
+{
+"src": "motion/pagesplice-join-dark.svg",
+"kind": "svg",
+"dur": 1.4,
+"fps": 60,
+"width": 1200,
+"out": "motion/pagesplice-join-dark",
+"bg": "#121316"
+},
+{
+"src": "motion/symbol-join.svg",
+"kind": "svg",
+"dur": 1.9,
+"fps": 60,
+"width": 640,
+"out": "motion/symbol-join",
+"bg": "#FFFFFF"
+},
+{
+"src": "motion/paste.html",
+"kind": "js",
+"dur": 2.3,
+"fps": 60,
+"width": 640,
+"out": "motion/paste",
+"sel": "#frame"
+}
+]

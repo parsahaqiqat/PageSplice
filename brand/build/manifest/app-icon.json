@@ -1,0 +1,91 @@
+[
+ {
+  "collection": "app-icon",
+  "file": "app-icon/macos/PageSplice.icns",
+  "slug": "macos-icns",
+  "name": "macOS icon (.icns)",
+  "description": "The paper tile with the two cards, 16 to 1024 px; 16 and 32 use the one-hole cards.",
+  "tags": [
+   "icon",
+   "macos"
+  ]
+ },
+ {
+  "collection": "app-icon",
+  "file": "app-icon/macos/PageSplice-1024.png",
+  "slug": "macos-1024",
+  "name": "macOS icon, 1024 px",
+  "description": "For the App Store and marketing.",
+  "tags": [
+   "icon",
+   "macos",
+   "png"
+  ]
+ },
+ {
+  "collection": "app-icon",
+  "file": "app-icon/windows/PageSplice.ico",
+  "slug": "windows-ico",
+  "name": "Windows icon (.ico)",
+  "description": "The free-standing two cards with a faint paper edge on the ink card, so it holds on a dark taskbar. 16 to 256 px.",
+  "tags": [
+   "icon",
+   "windows"
+  ]
+ },
+ {
+  "collection": "app-icon",
+  "file": "app-icon/linux/hicolor/scalable/apps/pagesplice.svg",
+  "slug": "linux-svg",
+  "name": "Linux icon, scalable",
+  "description": "For the hicolor theme; PNGs from 16 to 512 px sit beside it in the kit.",
+  "tags": [
+   "icon",
+   "linux"
+  ]
+ },
+ {
+  "collection": "app-icon",
+  "file": "app-icon/linux/hicolor/256x256/apps/pagesplice.png",
+  "slug": "linux-256",
+  "name": "Linux icon, 256 px",
+  "description": "hicolor/256x256/apps/pagesplice.png",
+  "tags": [
+   "icon",
+   "linux",
+   "png"
+  ]
+ },
+ {
+  "collection": "app-icon",
+  "file": "app-icon/web/favicon.svg",
+  "slug": "favicon-svg",
+  "name": "Favicon, SVG",
+  "description": "The one-hole cards, for the webview and the download page.",
+  "tags": [
+   "icon",
+   "favicon"
+  ]
+ },
+ {
+  "collection": "app-icon",
+  "file": "app-icon/web/favicon.ico",
+  "slug": "favicon-ico",
+  "name": "Favicon, ICO",
+  "description": "16, 32 and 48 px.",
+  "tags": [
+   "icon",
+   "favicon"
+  ]
+ },
+ {
+  "collection": "app-icon",
+  "file": "app-icon/web/app-icon.svg",
+  "slug": "in-app-icon",
+  "name": "In-app icon",
+  "description": "The symbol as the app shows it on its own home screen and About box.",
+  "tags": [
+   "icon"
+  ]
+ }
+]
