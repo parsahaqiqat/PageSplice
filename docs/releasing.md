@@ -1,5 +1,7 @@
 # Building and releasing PageSplice
 
+Find installers under **Assets** on the [Releases page](https://github.com/parsahaqiqat/PageSplice/releases).
+
 Push a version tag matching the version in `package.json`, `Cargo.toml` and
 `apps/desktop/src-tauri/tauri.conf.json`:
 
@@ -7,6 +9,9 @@ Push a version tag matching the version in `package.json`, `Cargo.toml` and
 git tag v0.1.0
 git push origin v0.1.0
 ```
+
+You can also run **Release builds** from the Actions tab on `main`. The workflow
+reads the version from the repository and creates the tag at publication.
 
 The **Release builds** workflow builds on native GitHub-hosted runners for six
 targets:
@@ -25,14 +30,12 @@ portable PageSplice agent skill. Native PDFium is staged from the pinned,
 architecture-specific artifact and the CLI package is checked by running its
 bundled engine before it is collected.
 
-After every matrix build succeeds, GitHub creates a **draft release** with all
-assets. Review the downloads before publishing. The current desktop packages use
-local development identifiers and are unsigned; macOS DMGs use ad-hoc signing
-and are not notarized. Add publisher signing and notarization credentials and
-release configuration before publishing production builds. CI package builds are
-not the same as manual installation testing on every operating system and CPU.
+After all six matrix builds succeed, GitHub uploads the assets to a draft and
+publishes it as a **prerelease**. Desktop packages use development identifiers.
+macOS DMGs are signed ad hoc and require notarization for production distribution.
+Windows installers are unsigned.
 
-The workflow requires no repository secrets to create draft releases. Its release
-job uses the built-in `GITHUB_TOKEN` with permission to create releases and upload
+The workflow requires no repository secrets. Its release job uses the built-in
+`GITHUB_TOKEN` with permission to create releases and upload
 assets. GitHub-hosted ARM runners are used for native ARM builds; Actions usage
 limits and billing apply to this private repository.

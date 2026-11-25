@@ -1,8 +1,4 @@
-import { readFile } from "node:fs/promises";
-
-const tag = process.argv[2];
-if (!tag?.startsWith("v"))
-  throw new Error("Release tags must use the vMAJOR.MINOR.PATCH form");
+import { appendFile, readFile } from "node:fs/promises";
 
 const packageConfig = JSON.parse(await readFile("package.json", "utf8"));
 const tauriConfig = JSON.parse(
@@ -11,6 +7,9 @@ const tauriConfig = JSON.parse(
 const cargoConfig = await readFile("Cargo.toml", "utf8");
 const cargoVersion = cargoConfig.match(/^version\s*=\s*"([^"]+)"/m)?.[1];
 const expected = `v${packageConfig.version}`;
+const tag =
+  process.argv[2] ??
+  (process.env.GITHUB_REF_TYPE === "tag" ? process.env.GITHUB_REF_NAME : expected);
 
 if (
   tag !== expected ||
@@ -22,3 +21,5 @@ if (
   );
 
 console.log(`Validated release version ${packageConfig.version} (${tag}).`);
+if (process.env.GITHUB_OUTPUT)
+  await appendFile(process.env.GITHUB_OUTPUT, `tag=${tag}\n`);

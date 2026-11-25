@@ -73,8 +73,7 @@ if (target.startsWith("macos-")) {
       throw new Error(
         `Expected one ${format} installer for ${target}; found ${candidates.length}`,
       );
-    const extension = format === "setup.exe" ? "setup.exe" : format;
-    const name = `PageSplice-${version}-${target}.${extension}`;
+    const name = `PageSplice-${version}-${target}.${format}`;
     await add(candidates[0], name);
   }
 }
@@ -87,10 +86,6 @@ if (target === "macos-arm64") {
   );
 }
 
-await writeFile(
-  path.join(output, "release-manifest.json"),
-  `${JSON.stringify({ version, tag, target, artifacts: collected }, null, 2)}\n`,
-);
 console.log(JSON.stringify({ target, output, artifacts: collected }, null, 2));
 
 async function listFiles(directory) {
