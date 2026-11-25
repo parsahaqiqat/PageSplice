@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 — 25 November 2026
 
 - Apply the PageSplice sub-brand across Home, document tabs, the workspace,
   Pages only, and Windows installer artwork.

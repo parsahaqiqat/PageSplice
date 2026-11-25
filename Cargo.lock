@@ -3307,7 +3307,7 @@ dependencies = [
 
 [[package]]
 name = "pagesplice-cli"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "clap",
  "pagesplice-core",
@@ -3322,7 +3322,7 @@ dependencies = [
 
 [[package]]
 name = "pagesplice-core"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "proptest",
  "serde",
@@ -3332,7 +3332,7 @@ dependencies = [
 
 [[package]]
 name = "pagesplice-desktop"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "block2",
  "futures-util",
@@ -3358,7 +3358,7 @@ dependencies = [
 
 [[package]]
 name = "pagesplice-markdown"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "pdf_oxide",
  "pulldown-cmark",
@@ -3368,7 +3368,7 @@ dependencies = [
 
 [[package]]
 name = "pagesplice-mcp"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "pagesplice-core",
  "pagesplice-markdown",
@@ -3382,7 +3382,7 @@ dependencies = [
 
 [[package]]
 name = "pagesplice-pdf"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "base64 0.22.1",
  "image",
