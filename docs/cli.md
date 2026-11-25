@@ -1,8 +1,8 @@
-# CLI 0.1.0
+# PageSplice CLI
 
 Download the package for your OS/CPU and extract it. On macOS/Linux, run
 `./install.sh` from the extracted folder. This installs the CLI, native engine
-and guides under `~/.local/share/pagesplice/0.1.0`, with a command link in
+and guides under `~/.local/share/pagesplice/<version>`, with a command link in
 `~/.local/bin`. No administrator access or developer tools are needed. If PATH
 needs updating, follow the printed instruction and open a new terminal.
 Use `./pagesplice` directly for portable use; keep the library beside it.
@@ -67,7 +67,7 @@ No operation silently overwrites an existing output.
 
 Exit codes: 0 success; 2 arguments/ranges; 3 input/native read; 4 protected or
 unsupported PDF; 5 output; 6 engine unavailable; 7 conversion; 8 fidelity/source
-safety. `--version` prints the shared 0.1.0 version; `doctor --json` gives PDFium
+safety. `--version` prints the installed version; `doctor --json` gives PDFium
 metadata as well.
 
 `open` checks that the input is a regular `.pdf` file before launching the installed
