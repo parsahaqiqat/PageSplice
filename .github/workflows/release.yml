@@ -119,6 +119,15 @@ jobs:
 
           This is a development prerelease. macOS packages use ad-hoc signing and are not notarized. Windows installers are unsigned.
           NOTES
+          awk -v version="${RELEASE_TAG#v}" '
+            /^## / {
+              if (section) exit
+              section = ($2 == version)
+              if (section) print "\n## What’s new"
+              next
+            }
+            section { print }
+          ' CHANGELOG.md >> release-notes.md
           build_commit=$(git rev-parse HEAD)
           tag_commit=$(git ls-remote --tags origin "refs/tags/$RELEASE_TAG" "refs/tags/$RELEASE_TAG^{}" | tail -n 1 | cut -f 1)
           if [[ -n "$tag_commit" && "$tag_commit" != "$build_commit" ]]; then

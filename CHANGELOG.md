@@ -1,9 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — 25 November 2026
 
 - Ask PDF can propose new pages. Review the draft and insertion position, then
   add the pages to the workspace as one undoable edit.
+- PageSplice bundles its Chartaab design assets. The project links to the
+  [Chartaab website](https://chartaab.ir).
 
 ## 0.1.0 — development, 19 November 2026
 

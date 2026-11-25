@@ -11,6 +11,7 @@ import { open, save, confirm } from "@tauri-apps/plugin-dialog";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
+import { version } from "../package.json";
 import {
   native,
   request,
@@ -1504,7 +1505,7 @@ export default function App() {
               <div className="sidebar-version">
                 <span>PageSplice</span>
                 <span>
-                  0.1.0 <span className="dev-label">DEV</span>
+                  {version} <span className="dev-label">DEV</span>
                 </span>
               </div>
             </div>

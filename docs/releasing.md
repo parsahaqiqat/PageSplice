@@ -2,12 +2,13 @@
 
 Find installers under **Assets** on the [Releases page](https://github.com/parsahaqiqat/PageSplice/releases).
 
-Push a version tag matching the version in `package.json`, `Cargo.toml` and
-`apps/desktop/src-tauri/tauri.conf.json`:
+Update the version in both package manifests, `Cargo.toml`, `Cargo.lock`, and
+`apps/desktop/src-tauri/tauri.conf.json`. Commit those changes, then push the
+matching version tag. For example:
 
 ```sh
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.2.0
+git push origin v0.2.0
 ```
 
 You can also run **Release builds** from the Actions tab on `main`. The workflow

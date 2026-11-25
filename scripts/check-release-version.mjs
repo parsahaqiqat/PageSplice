@@ -1,6 +1,9 @@
 import { appendFile, readFile } from "node:fs/promises";
 
 const packageConfig = JSON.parse(await readFile("package.json", "utf8"));
+const desktopConfig = JSON.parse(
+  await readFile("apps/desktop/package.json", "utf8"),
+);
 const tauriConfig = JSON.parse(
   await readFile("apps/desktop/src-tauri/tauri.conf.json", "utf8"),
 );
@@ -13,11 +16,12 @@ const tag =
 
 if (
   tag !== expected ||
+  desktopConfig.version !== packageConfig.version ||
   tauriConfig.version !== packageConfig.version ||
   cargoVersion !== packageConfig.version
 )
   throw new Error(
-    `Tag, package, Tauri, and Cargo versions must match: tag=${tag}, package=${packageConfig.version}, Tauri=${tauriConfig.version}, Cargo=${cargoVersion}`,
+    `Tag, workspace, desktop, Tauri, and Cargo versions must match: tag=${tag}, workspace=${packageConfig.version}, desktop=${desktopConfig.version}, Tauri=${tauriConfig.version}, Cargo=${cargoVersion}`,
   );
 
 console.log(`Validated release version ${packageConfig.version} (${tag}).`);
