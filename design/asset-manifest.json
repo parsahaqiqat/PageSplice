@@ -1,25 +1,26 @@
 {
-  "brand": "chartaab",
+  "brand": "pagesplice",
+  "parent": "chartaab",
   "assets": [
     {
       "file": "app-icon.svg",
-      "sha256": "fc6f0d96ab29e735a56e85a49ce12b014f7e06f0ad210a0eb0a21add61c6f827",
-      "version": 1
+      "sha256": "b880382be2583a2dba2d5de1d1eeacf4d899230dd305e3c7a8ef4c4a558bd9b0",
+      "version": 2
     },
     {
       "file": "app-icon.png",
-      "sha256": "2210a76b65b4225444698a847a282e1da07b1a94ed3a99d21a92e557215dc142",
-      "version": 1
+      "sha256": "91bce55893b0ed753c88d7344f0745046c82ea797344257dd605ae96a0a7f914",
+      "version": 2
     },
     {
       "file": "favicon.svg",
-      "sha256": "cb2e918a09f3fc812266661d0616e9446370de207c1369b0e3d8815d4d333605",
-      "version": 1
+      "sha256": "43bc574b8f0fb0cf8949779f702e76b605800d5a393f4c00e89a3f288e9c4967",
+      "version": 2
     },
     {
       "file": "icons.svg",
-      "sha256": "00f3784678b3e8509997ba1b28c8da8f0c6056f5e83cf4c3d20d5c4289694435",
-      "version": 1
+      "sha256": "0c2f5df375baa6771fa73baef635a0b23c9e871562bd06d28637e5c1780f9adc",
+      "version": 2
     }
   ]
 }

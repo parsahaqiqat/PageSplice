@@ -1,0 +1,55 @@
+{
+ "join": {
+  "page_in": [
+   0,
+   0.45
+  ],
+  "splice_in": [
+   0.15,
+   0.6
+  ],
+  "step_up": [
+   0.6,
+   0.85
+  ],
+  "punch_first": 0.9,
+  "punch_gap": 0.12,
+  "punch_dur": 0.26,
+  "ease": [
+   0.2,
+   0.8,
+   0.2,
+   1
+  ]
+ },
+ "paste": {
+  "slot_out": [
+   0.2,
+   0.5
+  ],
+  "open": [
+   0.35,
+   0.77
+  ],
+  "drop": [
+   0.55,
+   0.85
+  ],
+  "drop_stagger": 0.12,
+  "frames_fade": [
+   1.7,
+   2.1
+  ],
+  "toast_in": [
+   1.15,
+   1.47
+  ],
+  "ease_drop": [
+   0.3,
+   1.6,
+   0.5,
+   1
+  ]
+ },
+ "reduced_motion": "Show the end state at once: no slide, no step, no punch. Keep the toast."
+}

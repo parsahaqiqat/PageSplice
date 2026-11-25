@@ -1,0 +1,487 @@
+{
+ "$description": "PageSplice, light mode.",
+ "color": {
+  "bg": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "hex": "#ffffff"
+   },
+   "$description": "The window."
+  },
+  "surface": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "hex": "#ffffff"
+   },
+   "$description": "Panels, dialogs."
+  },
+  "raised": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.9569,
+     0.9569,
+     0.9647
+    ],
+    "hex": "#f4f4f6"
+   }
+  },
+  "sunken": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.9255,
+     0.9255,
+     0.9373
+    ],
+    "hex": "#ececef"
+   },
+   "$description": "Wells: code, the thumbnail column."
+  },
+  "line": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.8941,
+     0.8941,
+     0.9098
+    ],
+    "hex": "#e4e4e8"
+   }
+  },
+  "text": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.0863,
+     0.0902,
+     0.1059
+    ],
+    "hex": "#16171b"
+   }
+  },
+  "muted": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.3843,
+     0.3922,
+     0.4235
+    ],
+    "hex": "#62646c"
+   }
+  },
+  "faint": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.7216,
+     0.7294,
+     0.7569
+    ],
+    "hex": "#b8bac1"
+   },
+   "$description": "Not for text."
+  },
+  "accent": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     1.0,
+     0.3569,
+     0.1373
+    ],
+    "hex": "#ff5b23"
+   },
+   "$description": "The orange card, the same in both modes. Ink on it."
+  },
+  "on-accent": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.0863,
+     0.0902,
+     0.1059
+    ],
+    "hex": "#16171b"
+   }
+  },
+  "accent-soft": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     1.0,
+     0.902,
+     0.8627
+    ],
+    "hex": "#ffe6dc"
+   }
+  },
+  "link": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.7216,
+     0.2275,
+     0.0471
+    ],
+    "hex": "#b83a0c"
+   }
+  },
+  "focus": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.7216,
+     0.2275,
+     0.0471
+    ],
+    "hex": "#b83a0c"
+   },
+   "$description": "2 px ring, 2 px offset."
+  },
+  "hole": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.1804,
+     0.1882,
+     0.2118
+    ],
+    "hex": "#2e3036"
+   },
+   "$description": "A punched hole, on screen."
+  },
+  "chad": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     1.0,
+     0.3569,
+     0.1373
+    ],
+    "hex": "#ff5b23"
+   }
+  },
+  "card-ink": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.0863,
+     0.0902,
+     0.1059
+    ],
+    "hex": "#16171b"
+   },
+   "$description": "The Splice card: ink in light mode, steel in dark."
+  },
+  "on-card-ink": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "hex": "#ffffff"
+   }
+  },
+  "desk": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.902,
+     0.9059,
+     0.9176
+    ],
+    "hex": "#e6e7ea"
+   },
+   "$description": "Under the PDF pages. Never the page itself."
+  },
+  "page-edge": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hex": "#00000024"
+   },
+   "$description": "The hairline round a PDF page."
+  },
+  "chrome": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.9569,
+     0.9569,
+     0.9647
+    ],
+    "hex": "#f4f4f6"
+   },
+   "$description": "Title bar, tabs, toolbar."
+  },
+  "selection": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     1.0,
+     0.3569,
+     0.1373
+    ],
+    "hex": "#ff5b23"
+   },
+   "$description": "Selected pages: an orange frame with the clipped corner. The thumbnail column is bg in light mode so the frame reaches 3:1."
+  },
+  "selection-soft": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     1.0,
+     0.902,
+     0.8627
+    ],
+    "hex": "#ffe6dc"
+   }
+  },
+  "insertion": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     1.0,
+     0.3569,
+     0.1373
+    ],
+    "hex": "#ff5b23"
+   },
+   "$description": "The paste slot between thumbnails."
+  },
+  "find": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.1843,
+     0.4353,
+     0.8588
+    ],
+    "hex": "#2f6fdb"
+   },
+   "$description": "Search matches on the page: outline."
+  },
+  "find-fill": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.1843,
+     0.4353,
+     0.8588
+    ],
+    "hex": "#2f6fdb33"
+   },
+   "$description": "Search matches: fill."
+  },
+  "text-select": {
+   "$type": "color",
+   "$value": {
+    "colorSpace": "srgb",
+    "components": [
+     0.3529,
+     0.6824,
+     1.0
+    ],
+    "hex": "#5aaeff59"
+   },
+   "$description": "Selected PDF text."
+  },
+  "status": {
+   "ok": {
+    "bg": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.8824,
+       0.9608,
+       0.9176
+      ],
+      "hex": "#e1f5ea"
+     }
+    },
+    "mark": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.1176,
+       0.6196,
+       0.3529
+      ],
+      "hex": "#1e9e5a"
+     }
+    },
+    "text": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.0745,
+       0.4392,
+       0.2471
+      ],
+      "hex": "#13703f"
+     }
+    }
+   },
+   "wait": {
+    "bg": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       1.0,
+       0.9529,
+       0.8392
+      ],
+      "hex": "#fff3d6"
+     }
+    },
+    "mark": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.949,
+       0.6314,
+       0.0
+      ],
+      "hex": "#f2a100"
+     }
+    },
+    "text": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.5216,
+       0.3412,
+       0.0
+      ],
+      "hex": "#855700"
+     }
+    }
+   },
+   "bad": {
+    "bg": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.9882,
+       0.898,
+       0.9059
+      ],
+      "hex": "#fce5e7"
+     }
+    },
+    "mark": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.851,
+       0.1765,
+       0.2275
+      ],
+      "hex": "#d92d3a"
+     }
+    },
+    "text": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.6627,
+       0.1176,
+       0.1647
+      ],
+      "hex": "#a91e2a"
+     }
+    }
+   },
+   "info": {
+    "bg": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.8941,
+       0.9294,
+       0.9882
+      ],
+      "hex": "#e4edfc"
+     }
+    },
+    "mark": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.1843,
+       0.4353,
+       0.8588
+      ],
+      "hex": "#2f6fdb"
+     }
+    },
+    "text": {
+     "$type": "color",
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.1216,
+       0.3333,
+       0.7098
+      ],
+      "hex": "#1f55b5"
+     }
+    }
+   }
+  }
+ }
+}

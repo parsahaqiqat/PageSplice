@@ -1,0 +1,228 @@
+/*
+ * PageSplice interface, version 1: the components the redesigned screens are built from.
+ * Needs tokens.css (the design/ drop-in) loaded first. Plain CSS, no framework: lift whole rules into app.css.
+ *
+ * The brand in the interface:
+ *   - Orange is the Page card. It marks what the user acts on: the primary button, selected pages, the paste slot.
+ *   - Ink (steel in dark mode) is the Splice card: toasts and the paste count's shadow.
+ *   - Chartaab's clipped corner appears only on the brand's own surfaces: the primary button, the active tab,
+ *     the selection frame, toasts, the paste count. Inputs and menus keep plain small radii.
+ *   - Holes: the busy indicator and the ends of the paste slot.
+ * Text never goes below 11 px. Controls are 28 px in toolbars, 32 px elsewhere.
+ */
+
+/* ---------------------------------------------------------------- base */
+.ps-app {
+  font-family: var(--font-ui);
+  font-size: var(--text-ui);
+  line-height: var(--leading-control);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  height: 100%;
+  overflow: hidden;
+}
+.ps-app *, .ps-app *::before, .ps-app *::after { box-sizing: border-box; }
+.ps-i { width: 18px; height: 18px; flex: none; }
+.ps-i.sm { width: 16px; height: 16px; }
+.ps-i.lg { width: 20px; height: 20px; }
+.ps-mono { font-family: var(--font-mono); font-size: var(--text-mono); }
+.ps-muted { color: var(--color-muted); }
+.ps-title { font-family: var(--font-display); font-weight: 600; letter-spacing: -.005em; }
+kbd, .ps-kbd {
+  font: 600 11px/1 var(--font-ui); color: var(--color-muted); background: var(--color-raised);
+  border: 1px solid var(--color-line); border-bottom-width: 2px; border-radius: 4px; padding: 2px 5px;
+}
+
+/* ---------------------------------------------------------------- the window (for mockups only) */
+.ps-window { font-family: var(--font-ui); color: var(--color-text); border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0,0,0,.18), 0 30px 70px -30px rgba(0,0,0,.5); background: var(--color-bg); display: grid; grid-template-rows: 28px minmax(0, 1fr); }
+.ps-os { display: flex; align-items: center; gap: 8px; padding: 0 12px; background: var(--color-chrome); font-size: 12px; font-weight: 500; color: var(--color-muted); }
+.ps-os .lights { display: flex; gap: 8px; }
+.ps-os .lights i { width: 12px; height: 12px; border-radius: 50%; background: #FF5F57; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.2); }
+.ps-os .lights i:nth-child(2) { background: #FEBC2E; } .ps-os .lights i:nth-child(3) { background: #28C840; }
+.ps-os .t { flex: 1; text-align: center; margin-right: 52px; }
+
+/* ---------------------------------------------------------------- buttons */
+.ps-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: var(--chrome-target); padding: 0 9px;
+  border: 0; border-radius: var(--radius-small); background: transparent; color: var(--color-text);
+  font: 500 var(--text-ui)/1 var(--font-ui); white-space: nowrap; cursor: default;
+}
+.ps-btn:hover { background: var(--color-raised); }
+.ps-btn.icon { width: var(--chrome-target); padding: 0; }
+.ps-btn[aria-pressed="true"], .ps-btn.on { background: var(--color-accent-soft); color: var(--color-text); }
+.ps-btn[disabled], .ps-btn.off { color: var(--color-faint); }
+.ps-btn.lg { height: var(--chrome-control); padding: 0 14px; font-size: var(--text-body); }
+.ps-btn.outline { box-shadow: inset 0 0 0 1px var(--color-line); background: var(--color-bg); }
+/* the primary action is an orange card: ink on it, the corner clipped */
+.ps-btn.primary {
+  background: var(--color-accent); color: var(--color-on-accent); font-weight: 600; padding: 0 12px 0 10px;
+  clip-path: polygon(0 0, calc(100% - var(--cut-small)) 0, 100% var(--cut-small), 100% 100%, 0 100%);
+  border-radius: 0; border-bottom-left-radius: var(--radius-small);
+}
+.ps-btn.primary:hover { background: #FF6E3C; }
+.ps-btn.quiet-ink { background: var(--color-card-ink); color: var(--color-on-card-ink); }
+.ps-btn:focus-visible, .ps-field:focus-visible, .ps-tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.ps-count { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--color-accent); color: var(--color-on-accent); font: 600 11px/18px var(--font-ui); text-align: center; }
+.ps-sep { width: 1px; height: 20px; background: var(--color-line); margin: 0 6px; flex: none; }
+
+/* ---------------------------------------------------------------- tabs: documents are cards */
+.ps-tabs { display: flex; align-items: flex-end; gap: 2px; height: var(--chrome-tabs); padding: 0 8px; background: var(--color-chrome); border-bottom: 1px solid var(--color-line); }
+.ps-home { width: 32px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 6px 6px 0 0; margin-right: 4px; align-self: flex-end; }
+.ps-home.on { background: var(--color-bg); }
+.ps-home svg { width: 20px; height: 20px; }
+.ps-tab {
+  display: flex; align-items: center; gap: 7px; height: 30px; max-width: 240px; padding: 0 6px 0 11px; color: var(--color-muted);
+  font-weight: 500; white-space: nowrap; border-radius: 6px 6px 0 0; position: relative;
+}
+.ps-tab .name { overflow: hidden; text-overflow: ellipsis; }
+.ps-tab .x { width: 20px; height: 20px; border-radius: 4px; display: flex; align-items: center; justify-content: center; opacity: .65; }
+.ps-tab .x svg { width: 14px; height: 14px; }
+.ps-tab.on {
+  background: var(--color-bg); color: var(--color-text); margin-bottom: -1px; height: 31px;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); border-radius: 0;
+}
+.ps-tab.on::before { content: ""; position: absolute; left: 0; top: 0; width: calc(100% - 8px); height: 2px; background: var(--color-accent); }
+.ps-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent); flex: none; }
+.ps-tabs .end { margin-left: auto; display: flex; gap: 2px; align-self: center; }
+
+/* ---------------------------------------------------------------- toolbar */
+.ps-toolbar { display: flex; align-items: center; gap: 2px; height: var(--chrome-toolbar); padding: 0 8px; background: var(--color-bg); border-bottom: 1px solid var(--color-line); min-width: 0; }
+.ps-toolbar .grow { flex: 1; min-width: 8px; }
+.ps-pager { display: flex; align-items: center; gap: 2px; font-variant-numeric: tabular-nums; }
+.ps-pager .num { display: inline-flex; align-items: center; height: 26px; padding: 0 8px; border-radius: 6px; background: var(--color-raised); box-shadow: inset 0 0 0 1px var(--color-line); font-weight: 500; }
+.ps-pager .of { color: var(--color-muted); padding: 0 4px; white-space: nowrap; }
+.ps-zoom { display: flex; align-items: center; gap: 0; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--color-line); height: var(--chrome-target); }
+.ps-zoom .ps-btn { height: 28px; }
+.ps-zoom .v { min-width: 50px; text-align: center; font-weight: 500; font-variant-numeric: tabular-nums; }
+.ps-swatches { display: flex; gap: 5px; padding: 0 4px; }
+.ps-swatches i { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
+.ps-swatches i.on { box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-text); }
+
+/* ---------------------------------------------------------------- the workspace */
+.ps-body { display: grid; grid-template-columns: var(--chrome-thumbnails) minmax(0, 1fr); min-height: 0; }
+.ps-body.panel { grid-template-columns: var(--chrome-thumbnails) minmax(0, 1fr) var(--chrome-panel); }
+.ps-body.nothumbs { grid-template-columns: minmax(0, 1fr); }
+.ps-body.nothumbs.panel { grid-template-columns: minmax(0, 1fr) var(--chrome-panel); }
+
+/* thumbnails: white in light mode so the orange selection frame reaches 3:1 */
+.ps-thumbs { background: var(--color-bg); border-right: 1px solid var(--color-line); display: flex; flex-direction: column; min-height: 0; }
+[data-theme="dark"] .ps-thumbs { background: var(--color-surface); }
+.ps-thumbs-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 6px 14px; font-size: var(--text-small); color: var(--color-muted); font-weight: 500; }
+.ps-thumbs-list { flex: 1; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: 6px 0 16px; }
+.ps-th { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 0; position: relative; }
+.ps-th .paper { width: var(--chrome-thumb); aspect-ratio: 1 / 1.4142; background: #fff; box-shadow: 0 0 0 1px var(--color-page-edge), 0 1px 3px rgba(0,0,0,.08); position: relative; overflow: hidden; }
+.ps-th .n { font-size: var(--text-small); color: var(--color-muted); font-variant-numeric: tabular-nums; min-width: 24px; height: 18px; display: flex; align-items: center; justify-content: center; }
+.ps-th.current .n { color: var(--color-text); font-weight: 600; }
+/* selected: the Page card. An orange frame with the clipped corner, the number on an orange chip, lifted one step */
+.ps-th.sel .paper { transform: translateY(calc(-1 * var(--step-small))); }
+.ps-th.sel .frame { position: absolute; left: 50%; top: 0; transform: translate(-50%, calc(-1 * var(--step-small))); pointer-events: none; }
+.ps-th.sel .n { background: var(--color-accent); color: var(--color-on-accent); font-weight: 700; padding: 0 7px;
+  clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 0 100%); }
+.ps-th.drag .paper { opacity: .35; }
+/* the paste slot: always visible while pages are on the clipboard */
+.ps-slot { width: 148px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 6px; padding: 4px 0 6px; }
+.ps-slot .bar { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: var(--color-insertion); position: relative; }
+.ps-slot .bar::before, .ps-slot .bar::after { content: ""; position: absolute; top: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--color-insertion); box-shadow: inset 0 0 0 3px var(--color-insertion), inset 0 0 0 5px var(--color-bg); }
+.ps-slot .bar::before { left: -5px; } .ps-slot .bar::after { right: -5px; }
+.ps-slot .chip { height: 20px; padding: 0 6px 0 5px; background: var(--color-accent); color: var(--color-on-accent); font: 700 11px/20px var(--font-ui);
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%); box-shadow: 0 0 0 0 transparent; position: relative; }
+.ps-slot .lab { font-size: 11px; color: var(--color-link); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ps-slot.idle .bar { background: transparent; border-top: 2px dashed var(--color-line); height: 0; }
+.ps-slot.idle .bar::before, .ps-slot.idle .bar::after { display: none; }
+
+/* the desk and the page */
+.ps-desk { background: var(--color-desk); overflow: hidden; display: flex; justify-content: center; align-items: flex-start; padding: 24px 24px 0; gap: 20px; min-width: 0; position: relative; }
+.ps-page { background: #fff; color: #23262B; box-shadow: 0 0 0 1px var(--color-page-edge), 0 2px 8px rgba(0,0,0,.16); flex: none; position: relative; overflow: hidden; }
+
+/* side panel (Find, Page text, Ask PDF) */
+.ps-panel { background: var(--color-surface); border-left: 1px solid var(--color-line); display: flex; flex-direction: column; min-height: 0; }
+.ps-panel-head { display: flex; align-items: center; gap: 4px; height: 44px; padding: 0 8px 0 14px; border-bottom: 1px solid var(--color-line); }
+.ps-panel-head h2 { margin: 0 auto 0 0; font: 600 var(--text-body)/1 var(--font-ui); display: flex; gap: 8px; align-items: center; }
+.ps-panel-body { flex: 1; overflow: hidden; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+
+/* status bar */
+.ps-status { display: flex; align-items: center; height: var(--chrome-status); padding: 0 6px; background: var(--color-chrome); border-top: 1px solid var(--color-line); font-size: var(--text-caption); color: var(--color-muted); white-space: nowrap; overflow: hidden; }
+.ps-status > span { display: flex; align-items: center; gap: 6px; padding: 0 8px; }
+.ps-status > span + span { border-left: 1px solid var(--color-line); }
+.ps-status .grow { flex: 1; border: 0 !important; }
+.ps-status b { color: var(--color-text); font-weight: 600; }
+.ps-status .ps-i { width: 14px; height: 14px; }
+
+/* ---------------------------------------------------------------- fields */
+.ps-field { display: flex; align-items: center; gap: 8px; height: var(--chrome-control); padding: 0 10px; background: var(--color-bg); border: 1px solid var(--color-line); border-radius: var(--radius-small); color: var(--color-text); font: 400 var(--text-ui)/1 var(--font-ui); }
+.ps-field.focus { border-color: var(--color-focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 22%, transparent); }
+.ps-field .ph { color: var(--color-muted); }
+.ps-field.err { border-color: var(--color-status-bad-mark); }
+.ps-select { justify-content: space-between; }
+.ps-label { font-size: var(--text-small); font-weight: 600; color: var(--color-text); display: block; margin-bottom: 6px; }
+.ps-help { font-size: var(--text-small); color: var(--color-muted); margin: 6px 0 0; }
+.ps-error-text { font-size: var(--text-small); color: var(--color-status-bad-text); margin: 6px 0 0; display: flex; gap: 6px; align-items: center; }
+.ps-switch { width: 30px; height: 18px; border-radius: 9px; background: var(--color-faint); position: relative; flex: none; }
+.ps-switch::after { content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.ps-switch.on { background: var(--color-accent); } .ps-switch.on::after { left: 14px; }
+.ps-seg { display: inline-flex; padding: 2px; gap: 2px; background: var(--color-raised); border-radius: 7px; box-shadow: inset 0 0 0 1px var(--color-line); }
+.ps-seg span { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 5px; font-weight: 500; color: var(--color-muted); }
+.ps-seg span.on { background: var(--color-bg); color: var(--color-text); box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 0 0 1px var(--color-line); }
+
+/* ---------------------------------------------------------------- dialogs */
+.ps-scrim { position: absolute; inset: 0; background: rgba(13, 14, 16, .38); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.ps-dialog { width: 460px; max-width: calc(100% - 48px); background: var(--color-surface); border-radius: 12px; box-shadow: 0 20px 48px rgba(0,0,0,.28), 0 0 0 1px var(--color-line); overflow: hidden; }
+.ps-dialog.wide { width: 760px; }
+.ps-dialog-head { display: flex; align-items: flex-start; gap: 12px; padding: 20px 20px 4px 22px; }
+.ps-dialog-head h2 { margin: 0; font: 600 var(--text-title)/1.3 var(--font-display); flex: 1; }
+.ps-dialog-body { padding: 8px 22px 20px; font-size: var(--text-body); line-height: var(--leading-long); }
+.ps-dialog-body p { margin: 0 0 12px; }
+.ps-dialog-foot { display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--color-line); background: var(--color-bg); }
+.ps-dialog-foot .left { margin-right: auto; }
+.ps-dialog-foot .ps-btn { height: var(--chrome-control); padding: 0 14px; }
+.ps-callout { display: flex; gap: 10px; padding: 10px 12px; border-radius: 8px; font-size: var(--text-small); line-height: 1.45; }
+.ps-callout.wait { background: var(--color-status-wait-bg); color: var(--color-status-wait-text); }
+.ps-callout.bad { background: var(--color-status-bad-bg); color: var(--color-status-bad-text); }
+.ps-callout.info { background: var(--color-status-info-bg); color: var(--color-status-info-text); }
+.ps-callout .ps-i { width: 16px; height: 16px; margin-top: 1px; }
+.ps-code { font: 500 11.5px/1 var(--font-mono); color: var(--color-muted); }
+
+/* ---------------------------------------------------------------- toasts: the ink card */
+.ps-toast {
+  display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 8px 8px 12px; background: var(--color-card-ink); color: var(--color-on-card-ink);
+  font-size: var(--text-ui); box-shadow: 0 12px 28px -8px rgba(0,0,0,.45);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); border-radius: 0 0 0 8px;
+}
+.ps-toast .ps-i { width: 16px; height: 16px; }
+.ps-toast .ok { color: #3DBE76; } .ps-toast .warn { color: #FFCF66; } .ps-toast .bad { color: #FF9AA1; }
+.ps-toast .act { color: var(--palette-orange-light); font-weight: 600; padding: 0 8px; height: 26px; display: inline-flex; align-items: center; border-radius: 5px; }
+.ps-toast .x { opacity: .6; display: flex; }
+.ps-toasts { position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; align-items: center; z-index: 60; }
+
+/* busy: three holes punched in turn */
+.ps-busy { display: inline-flex; gap: 3px; align-items: center; }
+.ps-busy i { width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); box-shadow: inset 0 0 0 1.5px var(--color-accent); }
+.ps-busy i:nth-child(2) { background: transparent; } .ps-busy i:nth-child(3) { background: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  .ps-busy.live i { animation: ps-punch 1.2s var(--motion-ease-punch) infinite both; }
+  .ps-busy.live i:nth-child(2) { animation-delay: .2s; } .ps-busy.live i:nth-child(3) { animation-delay: .4s; }
+}
+@keyframes ps-punch { 0%, 20% { background: transparent; transform: scale(.7); } 35%, 80% { background: var(--color-accent); transform: scale(1); } 100% { background: transparent; } }
+
+/* ---------------------------------------------------------------- menus */
+.ps-menu { background: var(--color-surface); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.16), 0 0 0 1px var(--color-line); padding: 4px; min-width: 220px; }
+.ps-menu .it { display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 10px; border-radius: 5px; }
+.ps-menu .it.on { background: var(--color-accent-soft); }
+.ps-menu .it .k { margin-left: auto; color: var(--color-muted); font-size: 11.5px; font-family: var(--font-mono); }
+.ps-menu hr { border: 0; border-top: 1px solid var(--color-line); margin: 4px 6px; }
+.ps-menu .lbl { font-size: 11px; font-weight: 600; color: var(--color-muted); padding: 6px 10px 4px; }
+
+/* ---------------------------------------------------------------- the drop overlay: an orange-edged card */
+.ps-drop { position: absolute; inset: 12px; border: 2px dashed var(--color-accent); border-radius: 12px; background: color-mix(in srgb, var(--color-bg) 86%, transparent);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; z-index: 40; text-align: center; }
+.ps-drop h2 { margin: 10px 0 0; font: 600 var(--text-heading)/1.2 var(--font-display); }
+.ps-drop p { margin: 0; color: var(--color-muted); font-size: var(--text-body); }
+
+/* ---------------------------------------------------------------- pages only: one floating bar */
+.ps-float { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 10px;
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent); backdrop-filter: blur(12px); box-shadow: 0 8px 24px rgba(0,0,0,.18), 0 0 0 1px var(--color-line); z-index: 20; }
+.ps-chip-busy { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 999px;
+  background: var(--color-surface); box-shadow: 0 6px 20px rgba(0,0,0,.18), 0 0 0 1px var(--color-line); font-size: var(--text-small); font-weight: 500; }
