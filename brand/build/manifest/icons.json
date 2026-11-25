@@ -1,0 +1,916 @@
+[
+ {
+  "collection": "icons",
+  "file": "icons/svg/page.svg",
+  "slug": "page",
+  "name": "Page",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/pages.svg",
+  "slug": "pages",
+  "name": "Pages",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/copy.svg",
+  "slug": "copy",
+  "name": "Copy pages",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/paste.svg",
+  "slug": "paste",
+  "name": "Paste pages",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/insert.svg",
+  "slug": "insert",
+  "name": "Insert here",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/move.svg",
+  "slug": "move",
+  "name": "Move pages",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/extract.svg",
+  "slug": "extract",
+  "name": "Extract pages",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/delete.svg",
+  "slug": "delete",
+  "name": "Delete",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/splice.svg",
+  "slug": "splice",
+  "name": "PageSplice",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/file.svg",
+  "slug": "file",
+  "name": "PDF",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/markdown.svg",
+  "slug": "markdown",
+  "name": "Markdown",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/convert.svg",
+  "slug": "convert",
+  "name": "Convert",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/folder.svg",
+  "slug": "folder",
+  "name": "Folder",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/open.svg",
+  "slug": "open",
+  "name": "Open PDF",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/download.svg",
+  "slug": "download",
+  "name": "Save as",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/export.svg",
+  "slug": "export",
+  "name": "Export",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/upload.svg",
+  "slug": "upload",
+  "name": "Drop files",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/image.svg",
+  "slug": "image",
+  "name": "Image",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/text.svg",
+  "slug": "text",
+  "name": "Page text",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/lock.svg",
+  "slug": "lock",
+  "name": "Protected",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/unlock.svg",
+  "slug": "unlock",
+  "name": "Unlocked",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/signature.svg",
+  "slug": "signature",
+  "name": "Signed",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/scan.svg",
+  "slug": "scan",
+  "name": "Scanned page",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/undo.svg",
+  "slug": "undo",
+  "name": "Undo",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/redo.svg",
+  "slug": "redo",
+  "name": "Redo",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/highlight.svg",
+  "slug": "highlight",
+  "name": "Highlight",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/edit.svg",
+  "slug": "edit",
+  "name": "Rename",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/add.svg",
+  "slug": "add",
+  "name": "Add",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/close.svg",
+  "slug": "close",
+  "name": "Close",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/check.svg",
+  "slug": "check",
+  "name": "Done",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/search.svg",
+  "slug": "search",
+  "name": "Find",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/sort.svg",
+  "slug": "sort",
+  "name": "Sort",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/grip.svg",
+  "slug": "grip",
+  "name": "Drag",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/sidebar-left.svg",
+  "slug": "sidebar-left",
+  "name": "Thumbnails",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/sidebar-right.svg",
+  "slug": "sidebar-right",
+  "name": "Side panel",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/focus.svg",
+  "slug": "focus",
+  "name": "Pages only",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/grid.svg",
+  "slug": "grid",
+  "name": "Workspace",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/layout-one.svg",
+  "slug": "layout-one",
+  "name": "One page",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/layout-one-scroll.svg",
+  "slug": "layout-one-scroll",
+  "name": "One page continuous",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/layout-two.svg",
+  "slug": "layout-two",
+  "name": "Two pages",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/layout-two-scroll.svg",
+  "slug": "layout-two-scroll",
+  "name": "Two pages continuous",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/zoom-in.svg",
+  "slug": "zoom-in",
+  "name": "Zoom in",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/zoom-out.svg",
+  "slug": "zoom-out",
+  "name": "Zoom out",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/fit-width.svg",
+  "slug": "fit-width",
+  "name": "Fit width",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/fit-page.svg",
+  "slug": "fit-page",
+  "name": "Fit page",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/actual-size.svg",
+  "slug": "actual-size",
+  "name": "Actual size",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/first-page.svg",
+  "slug": "first-page",
+  "name": "First page",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/last-page.svg",
+  "slug": "last-page",
+  "name": "Last page",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/chevron-left.svg",
+  "slug": "chevron-left",
+  "name": "Previous page",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/chevron-right.svg",
+  "slug": "chevron-right",
+  "name": "Next page",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/chevron-up.svg",
+  "slug": "chevron-up",
+  "name": "Up",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/chevron-down.svg",
+  "slug": "chevron-down",
+  "name": "Down",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/arrow-left.svg",
+  "slug": "arrow-left",
+  "name": "Back",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/arrow-right.svg",
+  "slug": "arrow-right",
+  "name": "Go",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/arrow-up.svg",
+  "slug": "arrow-up",
+  "name": "Up",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/arrow-down.svg",
+  "slug": "arrow-down",
+  "name": "Down",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/chat.svg",
+  "slug": "chat",
+  "name": "Ask PDF",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/chat-new.svg",
+  "slug": "chat-new",
+  "name": "New chat",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/send.svg",
+  "slug": "send",
+  "name": "Send",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/stop.svg",
+  "slug": "stop",
+  "name": "Stop",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/cite.svg",
+  "slug": "cite",
+  "name": "Page reference",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/key.svg",
+  "slug": "key",
+  "name": "Provider token",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/server.svg",
+  "slug": "server",
+  "name": "Endpoint",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/link.svg",
+  "slug": "link",
+  "name": "Link",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/external.svg",
+  "slug": "external",
+  "name": "Opens your browser",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/home.svg",
+  "slug": "home",
+  "name": "Home",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/settings.svg",
+  "slug": "settings",
+  "name": "Settings",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/help.svg",
+  "slug": "help",
+  "name": "Help",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/keyboard.svg",
+  "slug": "keyboard",
+  "name": "Shortcuts",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/terminal.svg",
+  "slug": "terminal",
+  "name": "Command line",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/code.svg",
+  "slug": "code",
+  "name": "Code",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/plug.svg",
+  "slug": "plug",
+  "name": "Agent tools",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/clock.svg",
+  "slug": "clock",
+  "name": "Recent",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/docs.svg",
+  "slug": "docs",
+  "name": "Guide",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/layers.svg",
+  "slug": "layers",
+  "name": "Library",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/list.svg",
+  "slug": "list",
+  "name": "List",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/more.svg",
+  "slug": "more",
+  "name": "More",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/sun.svg",
+  "slug": "sun",
+  "name": "Light",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/moon.svg",
+  "slug": "moon",
+  "name": "Dark",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/monitor.svg",
+  "slug": "monitor",
+  "name": "System",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/info.svg",
+  "slug": "info",
+  "name": "Note",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/warning.svg",
+  "slug": "warning",
+  "name": "Warning",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/error.svg",
+  "slug": "error",
+  "name": "Error",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/success.svg",
+  "slug": "success",
+  "name": "Saved",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/shield.svg",
+  "slug": "shield",
+  "name": "On your device",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/eye.svg",
+  "slug": "eye",
+  "name": "Show",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icons",
+  "file": "icons/svg/eye-off.svg",
+  "slug": "eye-off",
+  "name": "Hide",
+  "description": "",
+  "tags": [
+   "icon"
+  ]
+ },
+ {
+  "collection": "icon-files",
+  "file": "icons/pagesplice-icons.svg",
+  "slug": "sprite",
+  "name": "pagesplice-icons.svg (sprite)",
+  "description": "Every icon as <symbol id=\"ps-name\">: <svg><use href=\"#ps-page\"/></svg>. It follows the text colour.",
+  "tags": [
+   "icon",
+   "sprite"
+  ]
+ },
+ {
+  "collection": "icon-files",
+  "file": "icons/icons.svg",
+  "slug": "sprite-app",
+  "name": "icons.svg (drop-in for the app)",
+  "description": "The same glyphs under the cb- ids the desktop app asks for today, so it can replace apps/desktop/public/icons.svg as is.",
+  "tags": [
+   "icon",
+   "sprite"
+  ]
+ },
+ {
+  "collection": "icon-files",
+  "file": "icons/icons.json",
+  "slug": "names",
+  "name": "icons.json",
+  "description": "Names and labels, by group.",
+  "tags": [
+   "icon",
+   "data"
+  ]
+ },
+ {
+  "collection": "icon-files",
+  "file": "icons/overview.png",
+  "slug": "overview",
+  "name": "All icons",
+  "description": "87 icons, by group, with their names.",
+  "tags": [
+   "icon",
+   "sheet"
+  ]
+ }
+]

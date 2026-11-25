@@ -1,0 +1,107 @@
+[
+{
+"html": "screens/html/workspace-light.html",
+"png": "screens/workspace-light.png",
+"sel": "#frame"
+},
+{
+"html": "screens/html/workspace-dark.html",
+"png": "screens/workspace-dark.png",
+"sel": "#frame"
+},
+{
+"html": "screens/html/workspace-drag.html",
+"png": "screens/workspace-drag.png",
+"sel": "#frame"
+},
+{
+"html": "screens/html/workspace-ask.html",
+"png": "screens/workspace-ask.png",
+"sel": "#frame"
+},
+{
+"html": "screens/html/workspace-find.html",
+"png": "screens/workspace-find.png",
+"sel": "#frame"
+},
+{
+"html": "screens/html/workspace-highlight.html",
+"png": "screens/workspace-highlight.png",
+"sel": "#frame"
+},
+{
+"html": "screens/html/home-light.html",
+"png": "screens/home-light.png",
+"sel": "#frame"
+},
+{
+"html": "screens/html/home-dark.html",
+"png": "screens/home-dark.png",
+"sel": "#frame"
+},
+{
+"html": "screens/html/pages-only-light.html",
+"png": "screens/pages-only-light.png",
+"sel": "#frame"
+},
+{
+"html": "screens/html/pages-only-dark.html",
+"png": "screens/pages-only-dark.png",
+"sel": "#frame"
+},
+{
+"html": "screens/html/dialog-unsaved.html",
+"png": "screens/dialog-unsaved.png",
+"sel": "#frame"
+},
+{
+"html": "screens/html/dialog-password.html",
+"png": "screens/dialog-password.png",
+"sel": "#frame"
+},
+{
+"html": "screens/html/dialog-error.html",
+"png": "screens/dialog-error.png",
+"sel": "#frame"
+},
+{
+"html": "screens/html/dialog-convert.html",
+"png": "screens/dialog-convert.png",
+"sel": "#frame"
+},
+{
+"html": "screens/html/dialog-convert-done.html",
+"png": "screens/dialog-convert-done.png",
+"sel": "#frame"
+},
+{
+"html": "screens/html/dialog-move.html",
+"png": "screens/dialog-move.png",
+"sel": "#frame"
+},
+{
+"html": "screens/html/dialog-settings-general.html",
+"png": "screens/dialog-settings-general.png",
+"sel": "#frame"
+},
+{
+"html": "screens/html/dialog-settings-ai.html",
+"png": "screens/dialog-settings-ai.png",
+"sel": "#frame"
+},
+{
+"html": "screens/html/workspace-drop.html",
+"png": "screens/workspace-drop.png",
+"sel": "#frame"
+},
+{
+"html": "screens/html/workspace-empty.html",
+"png": "screens/workspace-empty.png",
+"sel": "#frame"
+},
+{
+"html": "screens/html/workspace-narrow.html",
+"png": "screens/workspace-narrow.png",
+"sel": "#frame"
+}
+]

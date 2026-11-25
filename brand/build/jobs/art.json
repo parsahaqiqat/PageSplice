@@ -1,0 +1,68 @@
+[
+{
+"html": "print/markdown-print-sample.html",
+"png": "print/markdown-print-sample.png",
+"sel": "#frame",
+"scale": 1.5
+},
+{
+"html": "art/html/dmg-background.html",
+"png": "installer/macos/dmg-background.png",
+"sel": "#frame",
+"scale": 1
+},
+{
+"html": "art/html/dmg-background.html",
+"png": "installer/macos/dmg-background@2x.png",
+"sel": "#frame",
+"scale": 2
+},
+{
+"html": "art/html/nsis-header.html",
+"png": "installer/windows/nsis-header.png",
+"sel": "#frame",
+"scale": 1
+},
+{
+"html": "art/html/nsis-sidebar.html",
+"png": "installer/windows/nsis-sidebar.png",
+"sel": "#frame",
+"scale": 1
+},
+{
+"html": "art/html/wix-banner.html",
+"png": "installer/windows/wix-banner.png",
+"sel": "#frame",
+"scale": 1
+},
+{
+"html": "art/html/wix-dialog.html",
+"png": "installer/windows/wix-dialog.png",
+"sel": "#frame",
+"scale": 1
+},
+{
+"html": "art/html/github-social.html",
+"png": "github/social-preview.png",
+"sel": "#frame",
+"scale": 1
+},
+{
+"html": "art/html/readme-light.html",
+"png": "github/readme-header-light.png",
+"sel": "#frame",
+"scale": 1
+},
+{
+"html": "art/html/readme-dark.html",
+"png": "github/readme-header-dark.png",
+"sel": "#frame",
+"scale": 1
+},
+{
+"html": "art/html/terminal.html",
+"png": "cli/terminal.png",
+"sel": "#frame",
+"scale": 2
+}
+]

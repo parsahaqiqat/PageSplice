@@ -165,9 +165,9 @@ desktop app. The welcome screen includes a bundled five-page sample document.
 
 - Set light, dark or system appearance in **Settings → Appearance**. Theme controls
   are kept out of the document toolbar and preview pages.
-- The desktop interface uses the supplied Chartaab design tokens, Chartaab app icon
-  and bundled Alexandria variable typeface. Markdown-to-PDF exports use the same
-  print palette and font family.
+- The desktop interface uses PageSplice's design tokens and app icon (a Chartaab
+  product; the kit is in `brand/`) and the bundled Alexandria variable typeface.
+  Markdown-to-PDF exports use the same print palette and font family.
 
 Source PDFs are held as immutable in-memory snapshots. Page copying retains source
 data when its tab closes. A changed source file blocks export rather than silently

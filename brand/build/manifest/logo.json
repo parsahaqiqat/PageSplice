@@ -1,0 +1,407 @@
+[
+ {
+  "collection": "logo",
+  "file": "logo/pagesplice-cards.svg",
+  "slug": "cards",
+  "name": "Two cards",
+  "description": "The logo. Page on Chartaab's orange card, Splice on an ink card one step higher, joined where the words meet.",
+  "tags": [
+   "logo",
+   "cards",
+   "color"
+  ]
+ },
+ {
+  "collection": "logo-png",
+  "file": "logo/pagesplice-cards.png",
+  "slug": "cards-png",
+  "name": "Two cards, PNG",
+  "description": "1600 px wide, transparent.",
+  "tags": [
+   "logo",
+   "cards",
+   "color"
+  ]
+ },
+ {
+  "collection": "logo",
+  "file": "logo/pagesplice-cards-dark.svg",
+  "slug": "cards-dark",
+  "name": "Two cards, on dark",
+  "description": "For dark grounds and photos: the ink card turns steel so it stays visible; the orange card does not change.",
+  "tags": [
+   "logo",
+   "cards",
+   "dark"
+  ]
+ },
+ {
+  "collection": "logo-png",
+  "file": "logo/pagesplice-cards-dark.png",
+  "slug": "cards-dark-png",
+  "name": "Two cards, on dark, PNG",
+  "description": "1600 px wide.",
+  "tags": [
+   "logo",
+   "cards",
+   "dark"
+  ]
+ },
+ {
+  "collection": "logo",
+  "file": "logo/pagesplice-cards-mono.svg",
+  "slug": "cards-mono",
+  "name": "Two cards, one colour",
+  "description": "One colour, for stamps, embossing and engraving: both cards in ink with the letters cut out. The step still shows the join.",
+  "tags": [
+   "logo",
+   "cards",
+   "mono"
+  ]
+ },
+ {
+  "collection": "logo-png",
+  "file": "logo/pagesplice-cards-mono.png",
+  "slug": "cards-mono-png",
+  "name": "Two cards, one colour, PNG",
+  "description": "1600 px wide, transparent.",
+  "tags": [
+   "logo",
+   "cards",
+   "mono"
+  ]
+ },
+ {
+  "collection": "logo",
+  "file": "logo/pagesplice-cards-mono-white.svg",
+  "slug": "cards-mono-white",
+  "name": "Two cards, one colour white",
+  "description": "One colour reversed, on dark or coloured grounds.",
+  "tags": [
+   "logo",
+   "cards",
+   "mono-white"
+  ]
+ },
+ {
+  "collection": "logo-png",
+  "file": "logo/pagesplice-cards-mono-white.png",
+  "slug": "cards-mono-white-png",
+  "name": "Two cards, one colour white, PNG",
+  "description": "1600 px wide.",
+  "tags": [
+   "logo",
+   "cards",
+   "mono-white"
+  ]
+ },
+ {
+  "collection": "logo",
+  "file": "logo/pagesplice-wordmark-ink.svg",
+  "slug": "wordmark-ink",
+  "name": "Wordmark, ink",
+  "description": "The word alone, in ink: for running text in documents, the About box, a README heading.",
+  "tags": [
+   "logo",
+   "wordmark"
+  ]
+ },
+ {
+  "collection": "logo-png",
+  "file": "logo/pagesplice-wordmark-ink.png",
+  "slug": "wordmark-ink-png",
+  "name": "Wordmark, ink, PNG",
+  "description": "1600 px wide, transparent.",
+  "tags": [
+   "logo",
+   "wordmark"
+  ]
+ },
+ {
+  "collection": "logo",
+  "file": "logo/pagesplice-wordmark-white.svg",
+  "slug": "wordmark-white",
+  "name": "Wordmark, white",
+  "description": "The word alone, in white, on dark grounds.",
+  "tags": [
+   "logo",
+   "wordmark"
+  ]
+ },
+ {
+  "collection": "logo-png",
+  "file": "logo/pagesplice-wordmark-white.png",
+  "slug": "wordmark-white-png",
+  "name": "Wordmark, white, PNG",
+  "description": "1600 px wide.",
+  "tags": [
+   "logo",
+   "wordmark"
+  ]
+ },
+ {
+  "collection": "logo",
+  "file": "logo/pagesplice-horizontal.svg",
+  "slug": "horizontal",
+  "name": "Symbol and word",
+  "description": "The symbol beside the word, for narrow headers and toolbars where the two cards would be too wide.",
+  "tags": [
+   "logo",
+   "horizontal"
+  ]
+ },
+ {
+  "collection": "logo-png",
+  "file": "logo/pagesplice-horizontal.png",
+  "slug": "horizontal-png",
+  "name": "Symbol and word, PNG",
+  "description": "1600 px wide, transparent.",
+  "tags": [
+   "logo",
+   "horizontal"
+  ]
+ },
+ {
+  "collection": "logo",
+  "file": "logo/pagesplice-horizontal-white.svg",
+  "slug": "horizontal-white",
+  "name": "Symbol and word, white",
+  "description": "The symbol (steel card) beside a white word, on dark grounds.",
+  "tags": [
+   "logo",
+   "horizontal"
+  ]
+ },
+ {
+  "collection": "logo-png",
+  "file": "logo/pagesplice-horizontal-white.png",
+  "slug": "horizontal-white-png",
+  "name": "Symbol and word, white, PNG",
+  "description": "1600 px wide.",
+  "tags": [
+   "logo",
+   "horizontal"
+  ]
+ },
+ {
+  "collection": "logo",
+  "file": "logo/pagesplice-endorsed.svg",
+  "slug": "endorsed",
+  "name": "With the Chartaab line",
+  "description": "The two cards with 'A Chartaab product' and Chartaab's symbol underneath: for the About box, the download page, the installer and the README.",
+  "tags": [
+   "logo",
+   "endorsed"
+  ]
+ },
+ {
+  "collection": "logo-png",
+  "file": "logo/pagesplice-endorsed.png",
+  "slug": "endorsed-png",
+  "name": "With the Chartaab line, PNG",
+  "description": "1600 px wide, transparent.",
+  "tags": [
+   "logo",
+   "endorsed"
+  ]
+ },
+ {
+  "collection": "logo",
+  "file": "logo/pagesplice-endorsed-dark.svg",
+  "slug": "endorsed-dark",
+  "name": "With the Chartaab line, on dark",
+  "description": "The two cards with 'A Chartaab product' and Chartaab's symbol underneath: for the About box, the download page, the installer and the README.",
+  "tags": [
+   "logo",
+   "endorsed"
+  ]
+ },
+ {
+  "collection": "logo-png",
+  "file": "logo/pagesplice-endorsed-dark.png",
+  "slug": "endorsed-dark-png",
+  "name": "With the Chartaab line, on dark, PNG",
+  "description": "1600 px wide.",
+  "tags": [
+   "logo",
+   "endorsed"
+  ]
+ },
+ {
+  "collection": "logo",
+  "file": "logo/pagesplice-clear-space.svg",
+  "slug": "clear-space",
+  "name": "Clear space",
+  "description": "Keep the size of the ink card's clipped corner clear on every side.",
+  "tags": [
+   "logo",
+   "rules"
+  ]
+ },
+ {
+  "collection": "logo-png",
+  "file": "logo/pagesplice-clear-space.png",
+  "slug": "clear-space-png",
+  "name": "Clear space, PNG",
+  "description": "1600 px wide.",
+  "tags": [
+   "logo",
+   "rules"
+  ]
+ },
+ {
+  "collection": "logo",
+  "file": "logo/pagesplice-anatomy.svg",
+  "slug": "anatomy",
+  "name": "Anatomy",
+  "description": "The join falls in the air between Page and Splice; the ink card and its word sit one step higher.",
+  "tags": [
+   "logo",
+   "rules"
+  ]
+ },
+ {
+  "collection": "logo-png",
+  "file": "logo/pagesplice-anatomy.png",
+  "slug": "anatomy-png",
+  "name": "Anatomy, PNG",
+  "description": "1600 px wide.",
+  "tags": [
+   "logo",
+   "rules"
+  ]
+ },
+ {
+  "collection": "logo",
+  "file": "logo/pagesplice-symbol.svg",
+  "slug": "symbol",
+  "name": "Symbol",
+  "description": "Two cards made into one, each with its own row of punched holes. For avatars, toolbars and anywhere the name is already known.",
+  "tags": [
+   "logo",
+   "symbol"
+  ]
+ },
+ {
+  "collection": "logo-png",
+  "file": "logo/pagesplice-symbol.png",
+  "slug": "symbol-png",
+  "name": "Symbol, PNG",
+  "description": "1024 px wide, transparent.",
+  "tags": [
+   "logo",
+   "symbol"
+  ]
+ },
+ {
+  "collection": "logo",
+  "file": "logo/pagesplice-symbol-dark.svg",
+  "slug": "symbol-dark",
+  "name": "Symbol, on dark",
+  "description": "The ink card turns steel on dark grounds.",
+  "tags": [
+   "logo",
+   "symbol"
+  ]
+ },
+ {
+  "collection": "logo-png",
+  "file": "logo/pagesplice-symbol-dark.png",
+  "slug": "symbol-dark-png",
+  "name": "Symbol, on dark, PNG",
+  "description": "1024 px wide, transparent.",
+  "tags": [
+   "logo",
+   "symbol"
+  ]
+ },
+ {
+  "collection": "logo",
+  "file": "logo/pagesplice-symbol-small.svg",
+  "slug": "symbol-small",
+  "name": "Symbol, small",
+  "description": "For 24 px and under: one hole on each card.",
+  "tags": [
+   "logo",
+   "symbol"
+  ]
+ },
+ {
+  "collection": "logo-png",
+  "file": "logo/pagesplice-symbol-small.png",
+  "slug": "symbol-small-png",
+  "name": "Symbol, small, PNG",
+  "description": "1024 px wide, transparent.",
+  "tags": [
+   "logo",
+   "symbol"
+  ]
+ },
+ {
+  "collection": "logo",
+  "file": "logo/pagesplice-symbol-flat.svg",
+  "slug": "symbol-flat",
+  "name": "Symbol, print",
+  "description": "Flat, with no shadow inside the holes: for print, where the holes are die-cut.",
+  "tags": [
+   "logo",
+   "symbol"
+  ]
+ },
+ {
+  "collection": "logo-png",
+  "file": "logo/pagesplice-symbol-flat.png",
+  "slug": "symbol-flat-png",
+  "name": "Symbol, print, PNG",
+  "description": "1024 px wide, transparent.",
+  "tags": [
+   "logo",
+   "symbol"
+  ]
+ },
+ {
+  "collection": "logo",
+  "file": "logo/pagesplice-symbol-mono.svg",
+  "slug": "symbol-mono",
+  "name": "Symbol, one colour",
+  "description": "One colour: the step is all that shows the join.",
+  "tags": [
+   "logo",
+   "symbol"
+  ]
+ },
+ {
+  "collection": "logo-png",
+  "file": "logo/pagesplice-symbol-mono.png",
+  "slug": "symbol-mono-png",
+  "name": "Symbol, one colour, PNG",
+  "description": "1024 px wide, transparent.",
+  "tags": [
+   "logo",
+   "symbol"
+  ]
+ },
+ {
+  "collection": "app-icon",
+  "file": "app-icon/src/macos-1024.svg",
+  "slug": "macos-icon-svg",
+  "name": "macOS icon, source",
+  "description": "Apple's grid: an 824 px paper tile in a 1024 canvas, the two cards standing on it with a soft shadow.",
+  "tags": [
+   "icon",
+   "macos"
+  ]
+ },
+ {
+  "collection": "app-icon",
+  "file": "app-icon/src/symbol-1024.svg",
+  "slug": "symbol-icon-svg",
+  "name": "Windows and Linux icon, source",
+  "description": "The symbol itself, free-standing: Windows and Linux icons keep their own shape.",
+  "tags": [
+   "icon",
+   "windows",
+   "linux"
+  ]
+ }
+]

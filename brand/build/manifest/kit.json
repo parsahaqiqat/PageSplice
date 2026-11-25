@@ -1,0 +1,314 @@
+[
+ {
+  "collection": "screens",
+  "file": "screens/workspace-light.png",
+  "slug": "workspace-light",
+  "name": "Workspace",
+  "description": "Two pages selected (orange cards), two pages copied from Appendix B waiting in the paste slot, one primary action.",
+  "tags": [
+   "screen",
+   "light"
+  ]
+ },
+ {
+  "collection": "screens",
+  "file": "screens/workspace-dark.png",
+  "slug": "workspace-dark",
+  "name": "Workspace, dark",
+  "description": "The same moment in dark mode: the desk goes near-black, the PDF page stays white, the ink card turns steel.",
+  "tags": [
+   "screen",
+   "dark"
+  ]
+ },
+ {
+  "collection": "screens",
+  "file": "screens/workspace-drag.png",
+  "slug": "workspace-drag",
+  "name": "Dragging pages",
+  "description": "Moving two pages: they fade in place, a stacked card follows the pointer, the slot shows where they land.",
+  "tags": [
+   "screen",
+   "light"
+  ]
+ },
+ {
+  "collection": "screens",
+  "file": "screens/workspace-ask.png",
+  "slug": "workspace-ask",
+  "name": "Ask PDF",
+  "description": "An answer with page references, then a proposed summary page to review before it is added.",
+  "tags": [
+   "screen",
+   "light"
+  ]
+ },
+ {
+  "collection": "screens",
+  "file": "screens/workspace-find.png",
+  "slug": "workspace-find",
+  "name": "Find",
+  "description": "Matches by page, with a count per page, the current match in orange and the rest in blue.",
+  "tags": [
+   "screen",
+   "light"
+  ]
+ },
+ {
+  "collection": "screens",
+  "file": "screens/workspace-highlight.png",
+  "slug": "workspace-highlight",
+  "name": "Highlighting",
+  "description": "The highlight bar: one instruction, five printable colours, Done.",
+  "tags": [
+   "screen",
+   "light"
+  ]
+ },
+ {
+  "collection": "screens",
+  "file": "screens/home-light.png",
+  "slug": "home-light",
+  "name": "Home",
+  "description": "Recent PDFs with their first page, one primary action, the two conversions, the sample, and the command line.",
+  "tags": [
+   "screen",
+   "light"
+  ]
+ },
+ {
+  "collection": "screens",
+  "file": "screens/home-dark.png",
+  "slug": "home-dark",
+  "name": "Home, dark",
+  "description": "Home in dark mode.",
+  "tags": [
+   "screen",
+   "dark"
+  ]
+ },
+ {
+  "collection": "screens",
+  "file": "screens/pages-only-light.png",
+  "slug": "pages-only-light",
+  "name": "Pages only",
+  "description": "Two pages side by side, one floating bar with page, zoom and layout, and a busy chip while saving.",
+  "tags": [
+   "screen",
+   "light"
+  ]
+ },
+ {
+  "collection": "screens",
+  "file": "screens/pages-only-dark.png",
+  "slug": "pages-only-dark",
+  "name": "Pages only, dark",
+  "description": "Pages only in dark mode.",
+  "tags": [
+   "screen",
+   "dark"
+  ]
+ },
+ {
+  "collection": "screens",
+  "file": "screens/dialog-unsaved.png",
+  "slug": "dialog-unsaved",
+  "name": "Unsaved changes",
+  "description": "Says what will be lost, offers Save as as the main action.",
+  "tags": [
+   "screen",
+   "light"
+  ]
+ },
+ {
+  "collection": "screens",
+  "file": "screens/dialog-password.png",
+  "slug": "dialog-password",
+  "name": "Wrong password",
+  "description": "Names the file, says the password didn't work, keeps Cancel.",
+  "tags": [
+   "screen",
+   "light"
+  ]
+ },
+ {
+  "collection": "screens",
+  "file": "screens/dialog-error.png",
+  "slug": "dialog-error",
+  "name": "An error",
+  "description": "A title that names what failed, what happened, what to do next; the code in small type.",
+  "tags": [
+   "screen",
+   "light"
+  ]
+ },
+ {
+  "collection": "screens",
+  "file": "screens/dialog-convert.png",
+  "slug": "dialog-convert",
+  "name": "Convert a file",
+  "description": "The two directions as cards, the file, and where the new file goes.",
+  "tags": [
+   "screen",
+   "light"
+  ]
+ },
+ {
+  "collection": "screens",
+  "file": "screens/dialog-convert-done.png",
+  "slug": "dialog-convert-done",
+  "name": "Converted",
+  "description": "The new file, where it is, and a warning for scanned pages.",
+  "tags": [
+   "screen",
+   "light"
+  ]
+ },
+ {
+  "collection": "screens",
+  "file": "screens/dialog-move.png",
+  "slug": "dialog-move",
+  "name": "Move pages",
+  "description": "One number, Start and End shortcuts, and how positions are counted.",
+  "tags": [
+   "screen",
+   "light"
+  ]
+ },
+ {
+  "collection": "screens",
+  "file": "screens/dialog-settings-general.png",
+  "slug": "dialog-settings-general",
+  "name": "Settings, general",
+  "description": "Appearance (System by default), how PDFs open, reading layout, default PDF app.",
+  "tags": [
+   "screen",
+   "light"
+  ]
+ },
+ {
+  "collection": "screens",
+  "file": "screens/dialog-settings-ai.png",
+  "slug": "dialog-settings-ai",
+  "name": "Settings, Ask PDF",
+  "description": "The one place to choose a provider, model and key.",
+  "tags": [
+   "screen",
+   "light"
+  ]
+ },
+ {
+  "collection": "screens",
+  "file": "screens/workspace-drop.png",
+  "slug": "workspace-drop",
+  "name": "Dropping images",
+  "description": "Dropped images: what will happen, where they go, and that Undo takes them out.",
+  "tags": [
+   "screen",
+   "light"
+  ]
+ },
+ {
+  "collection": "screens",
+  "file": "screens/workspace-empty.png",
+  "slug": "workspace-empty",
+  "name": "No pages left",
+  "description": "After deleting every page: Undo and Paste, and a toast with Undo.",
+  "tags": [
+   "screen",
+   "light"
+  ]
+ },
+ {
+  "collection": "screens",
+  "file": "screens/workspace-narrow.png",
+  "slug": "workspace-narrow",
+  "name": "The smallest window",
+  "description": "880 x 620: labels fold into icons, nothing wraps.",
+  "tags": [
+   "screen",
+   "light"
+  ]
+ },
+ {
+  "collection": "ui-kit",
+  "file": "ui/pagesplice.css",
+  "slug": "pagesplice-css",
+  "name": "pagesplice.css",
+  "description": "The interface components the screens are built from, on tokens.css. Plain CSS: lift rules into app.css.",
+  "tags": [
+   "css",
+   "ui"
+  ]
+ },
+ {
+  "collection": "fonts",
+  "file": "fonts-src/Alexandria[wght].ttf",
+  "slug": "alexandria-wght",
+  "name": "Alexandria, variable",
+  "description": "Titles. As in Chartaab. SIL Open Font License.",
+  "tags": [
+   "font"
+  ]
+ },
+ {
+  "collection": "fonts",
+  "file": "fonts-src/IBMPlexSans[wdth,wght].ttf",
+  "slug": "ibmplexsans-wdth-wght",
+  "name": "IBM Plex Sans, variable",
+  "description": "The interface. Width and weight axes. SIL Open Font License.",
+  "tags": [
+   "font"
+  ]
+ },
+ {
+  "collection": "fonts",
+  "file": "fonts-src/IBMPlexSans-Italic[wdth,wght].ttf",
+  "slug": "ibmplexsans-italic-wdth-wght",
+  "name": "IBM Plex Sans Italic, variable",
+  "description": "Italic for the interface and print. SIL Open Font License.",
+  "tags": [
+   "font"
+  ]
+ },
+ {
+  "collection": "fonts",
+  "file": "fonts-src/IBMPlexMono-Regular.ttf",
+  "slug": "ibmplexmono-regular",
+  "name": "IBM Plex Mono Regular",
+  "description": "Paths, commands, page ranges, code. SIL Open Font License.",
+  "tags": [
+   "font"
+  ]
+ },
+ {
+  "collection": "fonts",
+  "file": "fonts-src/IBMPlexMono-Medium.ttf",
+  "slug": "ibmplexmono-medium",
+  "name": "IBM Plex Mono Medium",
+  "description": " SIL Open Font License.",
+  "tags": [
+   "font"
+  ]
+ },
+ {
+  "collection": "fonts",
+  "file": "fonts-src/IBMPlexMono-SemiBold.ttf",
+  "slug": "ibmplexmono-semibold",
+  "name": "IBM Plex Mono SemiBold",
+  "description": " SIL Open Font License.",
+  "tags": [
+   "font"
+  ]
+ },
+ {
+  "collection": "fonts",
+  "file": "fonts-src/IBMPlexMono-Italic.ttf",
+  "slug": "ibmplexmono-italic",
+  "name": "IBM Plex Mono Italic",
+  "description": " SIL Open Font License.",
+  "tags": [
+   "font"
+  ]
+ }
+]

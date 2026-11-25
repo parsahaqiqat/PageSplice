@@ -1,11 +1,12 @@
 {
-  "brand": "chartaab",
+  "brand": "pagesplice",
+  "parent": "chartaab",
   "files": {
     "tokens.css": {
-      "sha256": "b06c290a91af5961a8b96287c1fd3bc2e1cd1a7df463916dfc09244f81b52def"
+      "sha256": "6ec15a5f7ba2848a04b4410e86a9176ed9b80c0090ef0f588ba91eb1ac4dc6b5"
     },
     "tokens.json": {
-      "sha256": "5c9495c601114297e37a42630327b1f17eec6360acd5412362a04b03da3034f1"
+      "sha256": "268bcfaae731fa7708ce02050c4299cdf014c309be57c30fce5e39660531dc8e"
     }
   }
 }

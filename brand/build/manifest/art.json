@@ -1,0 +1,118 @@
+[
+ {
+  "collection": "print",
+  "file": "print/markdown-print-sample.png",
+  "slug": "print-sample",
+  "name": "Markdown to PDF, the print style",
+  "description": "Two A4 pages: Alexandria headings, IBM Plex Sans text, Plex Mono code, orange list marks and quote rule, a footer with the title and page count.",
+  "tags": [
+   "print"
+  ]
+ },
+ {
+  "collection": "print",
+  "file": "print/markdown-print-sample.pdf",
+  "slug": "print-sample-pdf",
+  "name": "Markdown to PDF, sample PDF",
+  "description": "The same two pages as a real A4 PDF, printed by Chrome.",
+  "tags": [
+   "print",
+   "pdf"
+  ]
+ },
+ {
+  "collection": "installer",
+  "file": "installer/macos/dmg-background@2x.png",
+  "slug": "dmg-background",
+  "name": "macOS disk image background",
+  "description": "660 x 400 (and @2x). App icon at x 180, y 198; Applications at x 480, y 198: the orange slot runs between them.",
+  "tags": [
+   "installer",
+   "macos"
+  ]
+ },
+ {
+  "collection": "installer",
+  "file": "installer/windows/nsis-header.bmp",
+  "slug": "nsis-header",
+  "name": "NSIS header",
+  "description": "150 x 57 BMP, the size the installer expects.",
+  "tags": [
+   "installer",
+   "windows"
+  ]
+ },
+ {
+  "collection": "installer",
+  "file": "installer/windows/nsis-sidebar.bmp",
+  "slug": "nsis-sidebar",
+  "name": "NSIS sidebar",
+  "description": "164 x 314 BMP, the size the installer expects.",
+  "tags": [
+   "installer",
+   "windows"
+  ]
+ },
+ {
+  "collection": "installer",
+  "file": "installer/windows/wix-banner.bmp",
+  "slug": "wix-banner",
+  "name": "WiX banner",
+  "description": "493 x 58 BMP, the size the installer expects.",
+  "tags": [
+   "installer",
+   "windows"
+  ]
+ },
+ {
+  "collection": "installer",
+  "file": "installer/windows/wix-dialog.bmp",
+  "slug": "wix-dialog",
+  "name": "WiX dialog",
+  "description": "493 x 312 BMP, the size the installer expects.",
+  "tags": [
+   "installer",
+   "windows"
+  ]
+ },
+ {
+  "collection": "github",
+  "file": "github/social-preview.png",
+  "slug": "social-preview",
+  "name": "GitHub social preview",
+  "description": "1280 x 640: Settings, Social preview. The lockup, one line on what it does, and the paste slot.",
+  "tags": [
+   "github"
+  ]
+ },
+ {
+  "collection": "github",
+  "file": "github/readme-header-light.png",
+  "slug": "readme-light",
+  "name": "README header, light",
+  "description": "1600 x 300. Use both in a <picture> with prefers-color-scheme.",
+  "tags": [
+   "github"
+  ]
+ },
+ {
+  "collection": "github",
+  "file": "github/readme-header-dark.png",
+  "slug": "readme-dark",
+  "name": "README header, dark",
+  "description": "1600 x 300. Use both in a <picture> with prefers-color-scheme.",
+  "tags": [
+   "github"
+  ]
+ },
+ {
+  "collection": "cli",
+  "file": "cli/terminal.png",
+  "slug": "terminal",
+  "name": "The command line",
+  "description": "Proposed output colours: green for saved, yellow 'Note:', red for the error code, the rest in the terminal's own colours.",
+  "tags": [
+   "cli"
+  ]
+ }
+]
