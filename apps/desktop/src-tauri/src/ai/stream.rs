@@ -98,12 +98,12 @@ impl Collector {
                 if text.is_empty() {
                     return Ok(json!({}));
                 }
-                if text.len() > 4096 {
+                if text.len() > 32 * 1024 {
                     return Err("PDF tool arguments exceed the limit".into());
                 }
                 serde_json::from_str(text)
                     .map_err(|_| "The model returned invalid PDF tool arguments".into())
-            } else if raw.is_object() && raw.to_string().len() <= 4096 {
+            } else if raw.is_object() && raw.to_string().len() <= 32 * 1024 {
                 Ok(raw.clone())
             } else {
                 Err("The model returned invalid PDF tool arguments".into())

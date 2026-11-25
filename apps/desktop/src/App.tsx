@@ -28,7 +28,7 @@ import { Reader, readingLayouts, type ReadingLayout } from "./Reader";
 import { ReadingControls } from "./ReadingControls";
 import { ThumbnailPanel } from "./ThumbnailPanel";
 
-import { pruneChats } from "./aiClient";
+import { pruneChats, type InsertPosition } from "./aiClient";
 const AiPanel = lazy(() => import("./AiPanel"));
 const AiSettings = lazy(() => import("./AiSettings"));
 
@@ -773,6 +773,38 @@ export default function App() {
       setToast(
         `${paths.length === 1 ? "Image added as a new page." : `${paths.length} images added as new pages.`}`,
       );
+    });
+  }
+  async function insertAiPages(
+    pages: string[],
+    position: InsertPosition,
+  ): Promise<number | undefined> {
+    if (!doc?.can_edit || busy) return;
+    return perform("Adding pages", async () => {
+      const updated = await request<DocumentView>("insert_markdown_pages", {
+        document_id: doc.id,
+        pages,
+        position,
+      });
+      const previousIds = new Set(doc.pages.map((page) => page.id));
+      const inserted = updated.pages.filter(
+        (page) => !previousIds.has(page.id),
+      );
+      const at = updated.pages.findIndex((page) => page.id === inserted[0]?.id);
+      updateDocument(updated);
+      if (at >= 0) {
+        setSelections((old) => ({
+          ...old,
+          [doc.id]: {
+            ids: inserted.map((page) => page.id),
+            current: at,
+            anchor: at,
+            insertion: at + inserted.length,
+          },
+        }));
+        setNavigation((value) => value + 1);
+      }
+      return inserted.length;
     });
   }
   async function addImage() {
@@ -1780,6 +1812,8 @@ export default function App() {
                   selection={selection.ids}
                   onClose={() => setChatVisible(false)}
                   onSettings={() => setModal("settings")}
+                  canInsert={doc.can_edit && !busy}
+                  onInsert={insertAiPages}
                   onPage={(id) => {
                     const index = doc.pages.findIndex((p) => p.id === id);
                     if (index >= 0) selectPage(index);

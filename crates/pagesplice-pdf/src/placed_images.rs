@@ -199,52 +199,7 @@ impl Service<'_> {
         self.image_assets.remove(&asset_id);
         let bytes = generated?;
         drop(document);
-        let size = bytes.len() as u64 * 2; // PDFium owns one copy; keep another for provenance/export.
-        let used: u64 = self.sources.values().map(|source| source.size).sum();
-        if used.saturating_add(size) > SOURCE_BUDGET {
-            return Err(Error::new(
-                "IMAGE_BUDGET",
-                "Document memory is full. Close another PDF or drop fewer images.",
-                3,
-            ));
-        }
-        let document = self
-            .pdfium
-            .load_pdf_from_byte_vec(bytes.clone(), None)
-            .map_err(native)?;
-        let source_id = Id::new_v4();
-        let pages: Vec<PageRef> = document
-            .pages()
-            .iter()
-            .enumerate()
-            .map(|(index, page)| {
-                PageRef::new(
-                    source_id,
-                    index as u16,
-                    page.width().value,
-                    page.height().value,
-                )
-            })
-            .collect();
-        self.sources.insert(
-            source_id,
-            Source {
-                document,
-                path: PathBuf::new(),
-                sha256: digest(&bytes),
-                size,
-                generated: Some(bytes),
-                signed: false,
-                can_edit: true,
-                can_extract: true,
-                can_annotate: true,
-                can_modify: true,
-                encrypted: false,
-            },
-        );
-        self.workspace_mut(document_id)?.insert(at, &pages)?;
-        self.collect_sources();
-        self.view(document_id)
+        self.insert_generated_pages(document_id, at, bytes, "Imported image pages")
     }
     pub(super) fn add_image(&mut self, document_id: Id, page_id: Id, path: &Path) -> Result<Value> {
         let page = self.image_editable(document_id, page_id)?;

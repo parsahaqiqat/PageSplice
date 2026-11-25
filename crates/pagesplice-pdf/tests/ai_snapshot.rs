@@ -1,8 +1,113 @@
 use base64::{Engine as _, engine::general_purpose::STANDARD};
 use pagesplice_core::HighlightColor;
-use pagesplice_pdf::{Request, Service, load_pdfium};
+use pagesplice_pdf::{InsertPosition, Request, Service, load_pdfium};
 use pdfium_render::prelude::*;
 use std::{fs, path::Path};
+
+#[test]
+fn proposed_pages_are_inserted_saved_and_undone_as_one_edit() {
+    let (pdfium, library) = load_pdfium(None).unwrap();
+    let mut service = Service::new(&pdfium, library);
+    let fixtures = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures");
+    let temp = tempfile::tempdir().unwrap();
+    let input = temp.path().join("original.pdf");
+    let output = temp.path().join("edited.pdf");
+    fs::copy(fixtures.join("A.pdf"), &input).unwrap();
+    let original = fs::read(&input).unwrap();
+    let id = service.open(&input, None).unwrap();
+    let before = service.workspace(id).unwrap().pages.clone();
+    let request = |position, pages: &[&str]| Request::InsertMarkdownPages {
+        document_id: id,
+        pages: pages.iter().map(|page| (*page).to_owned()).collect(),
+        position,
+    };
+    assert!(
+        service
+            .dispatch(request(
+                InsertPosition::After {
+                    page_id: uuid::Uuid::new_v4()
+                },
+                &["# Summary"],
+            ))
+            .is_err()
+    );
+    assert!(
+        service
+            .dispatch(request(InsertPosition::End, &["---"]))
+            .is_err()
+    );
+    assert!(!service.workspace(id).unwrap().is_dirty());
+
+    let result = service
+        .dispatch(request(
+            InsertPosition::After {
+                page_id: before[0].id,
+            },
+            &[
+                "# Summary\n\nThe original report contains three pages.",
+                "# Appendix\n\n| Subject | Notes |\n| --- | --- |\n| Pages | Review complete |",
+            ],
+        ))
+        .unwrap();
+    assert_eq!(result["dirty"], true);
+    let after = service.workspace(id).unwrap().pages.clone();
+    assert_eq!(after.len(), 5);
+    assert_eq!(after[0].id, before[0].id);
+    assert_eq!(after[3].id, before[1].id);
+    assert!(service.text(&after[1]).unwrap().contains("original report"));
+    assert!(service.text(&after[2]).unwrap().contains("Review complete"));
+    let rendered = service
+        .dispatch(Request::Render {
+            document_id: id,
+            page_id: after[1].id,
+            width: 640,
+        })
+        .unwrap();
+    assert!(
+        rendered["data_url"]
+            .as_str()
+            .unwrap()
+            .starts_with("data:image/")
+    );
+
+    service.dispatch(Request::Undo { document_id: id }).unwrap();
+    assert!(!service.workspace(id).unwrap().is_dirty());
+    assert_eq!(service.workspace(id).unwrap().pages.len(), 3);
+    service.dispatch(Request::Redo { document_id: id }).unwrap();
+    assert_eq!(service.workspace(id).unwrap().pages[1].id, after[1].id);
+    service
+        .dispatch(Request::Save {
+            document_id: id,
+            output: output.clone(),
+            overwrite: false,
+            acknowledge_signatures: false,
+        })
+        .unwrap();
+    assert_eq!(fs::read(&input).unwrap(), original);
+    let saved = service.open(&output, None).unwrap();
+    let saved_pages = &service.workspace(saved).unwrap().pages;
+    for (page, expected) in saved_pages
+        .iter()
+        .zip(["A1", "Summary", "Appendix", "A2", "A3"])
+    {
+        assert!(service.text(page).unwrap().contains(expected));
+    }
+
+    let restricted = service
+        .open(&fixtures.join("restricted.pdf"), Some("test-password"))
+        .unwrap();
+    assert_eq!(
+        service
+            .dispatch(Request::InsertMarkdownPages {
+                document_id: restricted,
+                pages: vec!["# Summary".into()],
+                position: InsertPosition::End,
+            })
+            .unwrap_err()
+            .code,
+        "PROTECTED_PDF"
+    );
+}
 
 #[test]
 fn ai_snapshot_preserves_current_pages_edits_and_permissions_without_saving() {

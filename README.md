@@ -48,6 +48,11 @@ other files. Vision is required for page images. Unsaved page order, highlights,
 and added images are included. Choose **Selected pages** to limit sharing. The
 snapshot stays fixed during each answer and is limited to 100 pages / 12 MiB.
 
+Ask the model to draft new pages, for example, “Add a summary after page 2.”
+Open **Review proposed pages**, check the content and position, then choose
+**Add pages**. The new pages are editable in the workspace. Use **Undo** to remove
+them or **Save As** to write the updated PDF.
+
 **New chat** adds an independent conversation for this PDF. Use the chat dropdown
 to switch, rename, or delete chats; deletion has Undo. Each open PDF has its own
 chat list, drafts, provider/model, and page scope. Up to 20 chats and 100 messages

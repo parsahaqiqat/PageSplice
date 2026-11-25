@@ -22,6 +22,14 @@ use std::{
 pub const PDFIUM_VERSION: &str = "8125";
 const SOURCE_BUDGET: u64 = 512 * 1024 * 1024;
 const CACHE_BUDGET: usize = 48 * 1024 * 1024;
+pub const MAX_PROPOSED_SECTIONS: usize = 5;
+pub const MAX_PROPOSED_MARKDOWN_BYTES: usize = 12 * 1024;
+
+pub fn valid_page_proposal(pages: &[String]) -> bool {
+    (1..=MAX_PROPOSED_SECTIONS).contains(&pages.len())
+        && pages.iter().all(|page| !page.trim().is_empty())
+        && pages.iter().map(String::len).sum::<usize>() <= MAX_PROPOSED_MARKDOWN_BYTES
+}
 
 fn native(error: PdfiumError) -> Error {
     let detail = format!("{error:?}");
@@ -150,6 +158,15 @@ pub fn load_pdfium(resource_directory: Option<&Path>) -> Result<(Pdfium, PathBuf
     ))
 }
 
+#[derive(Clone, Copy, Debug, Deserialize, Serialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum InsertPosition {
+    Start,
+    End,
+    Before { page_id: Id },
+    After { page_id: Id },
+}
+
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(tag = "operation", rename_all = "snake_case")]
 pub enum Request {
@@ -236,6 +253,11 @@ pub enum Request {
         document_id: Id,
         paths: Vec<PathBuf>,
         at: usize,
+    },
+    InsertMarkdownPages {
+        document_id: Id,
+        pages: Vec<String>,
+        position: InsertPosition,
     },
     AddImage {
         document_id: Id,
@@ -360,7 +382,7 @@ pub fn insertion_boundary(
 
 struct Source<'a> {
     document: PdfDocument<'a>,
-    /// Generated pages have immutable in-memory bytes, independent of the dropped image.
+    /// Generated pages have immutable in-memory bytes and a display name in `path`.
     generated: Option<Vec<u8>>,
     path: PathBuf,
     sha256: String,
@@ -721,6 +743,98 @@ impl<'a> Service<'a> {
         }
         Ok(())
     }
+    fn insert_markdown_pages(
+        &mut self,
+        document_id: Id,
+        pages: &[String],
+        position: InsertPosition,
+    ) -> Result<Value> {
+        self.editable(document_id)?;
+        if !valid_page_proposal(pages) {
+            return Err(Error::argument(
+                "Provide 1–5 sections of Markdown, up to 12 KiB in total",
+            ));
+        }
+        let current = &self.workspace(document_id)?.pages;
+        let at = match position {
+            InsertPosition::Start => 0,
+            InsertPosition::End => current.len(),
+            InsertPosition::Before { page_id } | InsertPosition::After { page_id } => {
+                let index = current
+                    .iter()
+                    .position(|page| page.id == page_id)
+                    .ok_or_else(|| {
+                        Error::argument(
+                            "The destination page was removed. Choose another position.",
+                        )
+                    })?;
+                index + usize::from(matches!(position, InsertPosition::After { .. }))
+            }
+        };
+        let rendered = pagesplice_markdown::sections_to_pdf(pages)
+            .map_err(|error| Error::new("MARKDOWN_RENDER_FAILED", error, 7))?;
+        if rendered.page_count > 25 || current.len() + rendered.page_count > 10_000 {
+            return Err(Error::argument(
+                "The proposed content exceeds the page limit",
+            ));
+        }
+        self.insert_generated_pages(document_id, at, rendered.bytes, "AI-generated pages")
+    }
+
+    fn insert_generated_pages(
+        &mut self,
+        document_id: Id,
+        at: usize,
+        bytes: Vec<u8>,
+        name: &str,
+    ) -> Result<Value> {
+        let size = bytes.len() as u64 * 2; // PDFium owns one copy and export needs another.
+        let used: u64 = self.sources.values().map(|source| source.size).sum();
+        if used.saturating_add(size) > SOURCE_BUDGET {
+            return Err(Error::new(
+                "SOURCE_BUDGET",
+                "Document memory is full. Close another PDF or insert fewer pages.",
+                3,
+            ));
+        }
+        let document = self
+            .pdfium
+            .load_pdf_from_byte_vec(bytes.clone(), None)
+            .map_err(native)?;
+        let source_id = Id::new_v4();
+        let pages: Vec<_> = document
+            .pages()
+            .iter()
+            .enumerate()
+            .map(|(index, page)| {
+                PageRef::new(
+                    source_id,
+                    index as u16,
+                    page.width().value,
+                    page.height().value,
+                )
+            })
+            .collect();
+        self.workspace_mut(document_id)?.insert(at, &pages)?;
+        self.sources.insert(
+            source_id,
+            Source {
+                document,
+                path: PathBuf::from(name),
+                sha256: digest(&bytes),
+                size,
+                generated: Some(bytes),
+                signed: false,
+                can_edit: true,
+                can_extract: true,
+                can_annotate: true,
+                can_modify: true,
+                encrypted: false,
+            },
+        );
+        self.collect_sources();
+        self.view(document_id)
+    }
     fn render_image(&self, page: &PageRef, width: i32) -> Result<DynamicImage> {
         if !(64..=2400).contains(&width) {
             return Err(Error::argument("Render width must be 64–2400 pixels"));
@@ -932,7 +1046,7 @@ impl<'a> Service<'a> {
         self.validate_sources(&plan)?;
         // This value stays inside the native AI service, never in browser state or on disk.
         Ok(
-            json!({"data":STANDARD.encode(&bytes), "page_ids":plan.iter().map(|p|p.id).collect::<Vec<_>>(), "bytes":bytes.len(), "name":workspace.name}),
+            json!({"data":STANDARD.encode(&bytes), "page_ids":plan.iter().map(|p|p.id).collect::<Vec<_>>(), "bytes":bytes.len(), "name":workspace.name, "can_edit":self.editable(document_id).is_ok()}),
         )
     }
 
@@ -1270,16 +1384,12 @@ impl<'a> Service<'a> {
             .map(|page| {
                 let source = &self.sources[&page.source_id];
                 (
-                    if source.generated.is_some() {
-                        "Imported image pages".to_owned()
-                    } else {
-                        source
-                            .path
-                            .file_name()
-                            .unwrap_or_default()
-                            .to_string_lossy()
-                            .into_owned()
-                    },
+                    source
+                        .path
+                        .file_name()
+                        .unwrap_or_default()
+                        .to_string_lossy()
+                        .into_owned(),
                     page.source_index as usize + 1,
                 )
             })
@@ -1324,6 +1434,11 @@ impl<'a> Service<'a> {
                 paths,
                 at,
             } => self.insert_image_pages(document_id, &paths, at),
+            Request::InsertMarkdownPages {
+                document_id,
+                pages,
+                position,
+            } => self.insert_markdown_pages(document_id, &pages, position),
             Request::AddImage {
                 document_id,
                 page_id,

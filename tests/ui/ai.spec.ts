@@ -90,6 +90,30 @@ test("PDF chat has explicit sharing, private keys, provider models, context and 
             "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==",
         };
       if (args.request.operation === "get") return document;
+      if (args.request.operation === "insert_markdown_pages") {
+        expect(args.request).toMatchObject({
+          document_id: document.id,
+          position: { kind: "after", page_id: document.pages[0].id },
+          pages: ["# Summary\n\nResults", "# Appendix\n\nNotes"],
+        });
+        return {
+          ...document,
+          dirty: true,
+          can_undo: true,
+          pages: [
+            ...document.pages,
+            {
+              ...document.pages[0],
+              id: "60000000-0000-4000-8000-000000000000",
+            },
+            {
+              ...document.pages[0],
+              id: "70000000-0000-4000-8000-000000000000",
+            },
+          ],
+        };
+      }
+      if (args.request.operation === "undo") return document;
     }
     if (cmd === "ai_connection") return connection(args.provider);
     if (cmd === "ai_set_connection") {
@@ -130,6 +154,19 @@ test("PDF chat has explicit sharing, private keys, provider models, context and 
         return new Promise((_, reject) => {
           pendingReject = reject;
         });
+      if (
+        args.request.messages.at(-1).text ===
+        "Add a summary and appendix after page 1"
+      ) {
+        return {
+          text: "Review the proposed pages.",
+          page_ids: document.pages.map((page) => page.id),
+          proposal: {
+            pages: ["# Summary\n\nResults", "# Appendix\n\nNotes"],
+            position: { kind: "after", page_id: document.pages[0].id },
+          },
+        };
+      }
       await page.evaluate(
         (requestId) =>
           (window as any).emitTestEvent("ai-delta", {
@@ -566,6 +603,32 @@ test("PDF chat has explicit sharing, private keys, provider models, context and 
       .filter((c) => c.cmd === "ai_chat")
       .every((c) => c.args.request.document_id === document.id),
   ).toBe(true);
+  await panel
+    .getByRole("textbox", { name: "Ask about this PDF", exact: true })
+    .fill("Add a summary and appendix after page 1");
+  await panel.getByRole("button", { name: "Send", exact: true }).click();
+  const proposal = panel.getByRole("region", { name: "Proposed PDF pages" });
+  await expect(
+    proposal.getByRole("combobox", { name: "Insert position" }),
+  ).toHaveText("After page 1");
+  const insertCalls = () =>
+    calls.filter(
+      ({ cmd, args }) =>
+        cmd === "pdf_request" &&
+        args.request.operation === "insert_markdown_pages",
+    );
+  expect(insertCalls()).toHaveLength(0);
+  await proposal.getByText("Review proposed pages").click();
+  await expect(
+    proposal.getByRole("heading", { name: "Appendix" }),
+  ).toBeVisible();
+  await proposal.getByRole("button", { name: "Add pages" }).click();
+  await expect(proposal.getByRole("status")).toHaveText("2 pages added");
+  expect(insertCalls()).toHaveLength(1);
+  await page.getByRole("button", { name: "Undo", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Undo", exact: true }),
+  ).toBeDisabled();
   await panel.getByRole("button", { name: "Close chat" }).click();
   await page
     .getByRole("button", { name: "Pages only view", exact: true })

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Ask PDF can propose new pages. Review the draft and insertion position, then
+  add the pages to the workspace as one undoable edit.
+
 ## 0.1.0 — development, 19 November 2026
 
 - Removed the Ask PDF welcome heading, description, and suggested prompts. Opening
