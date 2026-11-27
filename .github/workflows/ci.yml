@@ -19,6 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - run: node scripts/check-secrets.mjs
       - uses: pnpm/action-setup@v4
         with:
           version: 11.25.0
@@ -30,7 +31,6 @@ jobs:
       - run: pnpm test
       - run: pnpm audit --audit-level=moderate
       - run: pnpm build
-      - run: node scripts/check-secrets.mjs
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --exclude pagesplice-desktop --all-targets --locked -- -D warnings
       - run: cargo test --workspace --exclude pagesplice-desktop --locked

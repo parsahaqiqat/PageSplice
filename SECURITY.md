@@ -1,9 +1,11 @@
 # Security policy (development)
 
 Do not put API tokens, PDF passwords or document contents in issue reports.
-Design credentials belong only in ignored local files or CI secrets; never use
-`VITE_` variables for secrets. `scripts/check-secrets.mjs` checks source files for
-credential patterns before CI succeeds.
+The app and its builds use bundled design assets. The frontend does not load
+local environment files or expose user-defined build environment variables.
+Run `pnpm check:secrets` from a Git checkout before pushing. The check covers the
+Git index and tracked working files, including common credential patterns and
+private configuration filenames. GitHub Actions runs it before packaging.
 
 The app uses local immutable source snapshots, source fingerprint verification,
 strict output extensions, symlink-output rejection and no-clobber saves by default.
