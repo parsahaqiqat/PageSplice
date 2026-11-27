@@ -1,5 +1,6 @@
 import {
   cp,
+  copyFile,
   mkdir,
   mkdtemp,
   readdir,
@@ -31,6 +32,9 @@ try {
   await cp("skills/pagesplice", path.join(staging, "pagesplice"), {
     recursive: true,
   });
+  for (const license of ["LICENSE-MIT", "LICENSE-APACHE"]) {
+    await copyFile(license, path.join(staging, "pagesplice", license));
+  }
   const temporary = path.join(staging, "skill.zip");
   const packed =
     process.platform === "win32"

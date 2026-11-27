@@ -2,7 +2,8 @@
 
 Read the specification, `docs/IMPLEMENTATION_PLAN.md` and `docs/architecture.md`.
 Keep document semantics in Rust and use the shared service from all interfaces.
-Use `pnpm install --frozen-lockfile`, stage PDFium, then run the checks in README.
+Follow the [source setup guide](docs/getting-started.md), then run the
+[repository checks](README.md#verify).
 Do not claim platform support based only on compilation. Record native validation
 evidence in `docs/VALIDATION.md`.
 

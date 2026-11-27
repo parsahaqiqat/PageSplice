@@ -11,6 +11,8 @@ use std::{
 
 const MARKER: &str = ".pagesplice-skill.json";
 const FILES: &[(&str, &str)] = &[
+    ("LICENSE-MIT", include_str!("../../../LICENSE-MIT")),
+    ("LICENSE-APACHE", include_str!("../../../LICENSE-APACHE")),
     (
         "SKILL.md",
         include_str!("../../../skills/pagesplice/SKILL.md"),

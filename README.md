@@ -13,16 +13,11 @@ React, Rust, and PDFium, it keeps reading, editing, conversion, and file operati
 on the user's device. Optional AI chat sends a selected PDF only when the user asks
 a question.
 
-**[Download PageSplice](https://github.com/parsahaqiqat/PageSplice/releases)**.
-Open **Assets** in the newest prerelease and choose your operating system and CPU.
-Use `.dmg` for macOS, `.setup.exe` or `.msi` for Windows, and `.deb` or
-`.AppImage` for Linux. Choose `arm64` for Apple silicon or another ARM64 CPU,
-and `x64` for a 64-bit Intel or AMD CPU. The changelog and validation record
-cover platform support. [Changelog](CHANGELOG.md) · [Validation](docs/VALIDATION.md)
+## Install PageSplice
 
-The GUI supports five-colour highlights in both workspace and Pages only views.
-Drop supported raster images into an open PDF to add them as new pages; drop
-between thumbnails to choose the position. Undo/redo and Save as include them.
+Choose your operating system and CPU under **Assets** on GitHub Releases.
+Use `arm64` for Apple silicon and other ARM64 systems, or `x64` for 64-bit Intel and AMD systems.
+[Downloads](https://github.com/parsahaqiqat/PageSplice/releases) · [Install and verify](docs/getting-started.md#install-a-github-release)
 
 ## Ask PDF
 
@@ -65,7 +60,7 @@ CLI and MCP server remain offline.
 
 ## Run locally
 
-Install Node 24+, pnpm 11.25.0, stable Rust with rustfmt/clippy, and the
+Install Node 24, pnpm 11.25.0, stable Rust with rustfmt/clippy, and the
 [Tauri platform prerequisites](https://v2.tauri.app/start/prerequisites/).
 On macOS, Xcode Command Line Tools are required.
 
@@ -75,11 +70,9 @@ pnpm pdfium:stage
 pnpm desktop
 ```
 
-On this workspace's macOS host, `./dev.sh` also reuses the available Codex Node
-runtime and local Rust toolchain when they are not on the shell PATH.
-
 `pnpm dev` previews the frontend in a browser. PDF operations run in the native
 desktop app. The welcome screen includes a bundled five-page sample document.
+[Full source setup and packaging commands](docs/getting-started.md)
 
 ## Current functionality
 
@@ -255,6 +248,8 @@ See [design integration](docs/design-system.md).
 
 ## Build and release
 
+For a local installer, use the [build commands for your platform](docs/getting-started.md#build-an-installable-package).
+
 Push a `vMAJOR.MINOR.PATCH` tag matching the package, Cargo and Tauri versions to
 build native desktop installers and CLI packages for macOS, Linux and Windows on
 ARM64 and x64. GitHub publishes a development prerelease with checksum sidecars
@@ -296,10 +291,9 @@ compilation or the pinned download matrix as verified platform support.
 
 ## Licensing
 
-Original PageSplice code is offered under MIT OR Apache-2.0. Alexandria and
-PDFium retain their own licenses. The supplied Chartaab brand assets are used at
-the project owner's request; public redistribution permission must be confirmed
-before a public release. See [third-party notices](THIRD_PARTY_NOTICES.md).
+Original PageSplice code is dual licensed. Choose [MIT](LICENSE-MIT) or
+[Apache 2.0](LICENSE-APACHE). Fonts and dependencies retain their own licenses.
+Chartaab branding has separate terms. [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## Company
 

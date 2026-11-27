@@ -7,3 +7,6 @@ brand/**/*.svg text eol=lf
 brand/fonts-src/*-OFL.txt text eol=lf
 brand/tokens/tokens.css text eol=lf
 brand/tokens/tokens.json text eol=lf
+
+# Keep upstream license files as distributed.
+licenses/clap-4.6.8/LICENSE-APACHE whitespace=-blank-at-eof

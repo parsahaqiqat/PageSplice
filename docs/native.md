@@ -1,5 +1,7 @@
 # Native PDFium setup and packaging
 
+For setup, build commands, and installation, see [Install, run, or build PageSplice](getting-started.md).
+
 `design/pdfium-manifest.json` pins chromium/8125 from
 `bblanchon/pdfium-binaries`, with upstream SHA-256 archive digests for six targets.
 The non-V8 variants are used. The staging script never resolves a floating release.

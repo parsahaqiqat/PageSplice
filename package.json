@@ -2,6 +2,7 @@
   "name": "pagesplice",
   "version": "0.3.0",
   "homepage": "https://chartaab.ir",
+  "license": "MIT OR Apache-2.0",
   "private": true,
   "packageManager": "pnpm@11.25.0",
   "devDependencies": {

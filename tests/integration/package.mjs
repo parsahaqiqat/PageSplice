@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {
+  access,
   mkdtemp,
   readFile,
   readdir,
@@ -88,6 +89,12 @@ try {
     "docs/cli.md",
     "docs/mcp.md",
     "docs/agents.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE",
+    "LICENSE-PDFIUM",
+    "THIRD_PARTY_NOTICES.md",
+    "skills/pagesplice/LICENSE-MIT",
+    "skills/pagesplice/LICENSE-APACHE",
     "pagesplice-skill.zip",
     "skills/pagesplice/agents/openai.yaml",
     "skills/pagesplice/references/mcp.md",
@@ -157,6 +164,8 @@ try {
     .trim()
     .split(/\r?\n/);
   assert.ok(zipFiles.includes("pagesplice/SKILL.md"));
+  assert.ok(zipFiles.includes("pagesplice/LICENSE-MIT"));
+  assert.ok(zipFiles.includes("pagesplice/LICENSE-APACHE"));
   assert.ok(zipFiles.includes("pagesplice/references/cli.md"));
   assert.ok(
     zipFiles.every(
@@ -168,6 +177,8 @@ try {
   for (const client of ["chatgpt", "codex", "claude-code"]) {
     const args = ["agent", "install", client, "--project", project, "--json"];
     const installed = JSON.parse(run(command, args, temp));
+    await access(path.join(installed.path, "LICENSE-MIT"));
+    await access(path.join(installed.path, "LICENSE-APACHE"));
     assert.equal(
       await readFile(path.join(installed.path, "SKILL.md"), "utf8"),
       await readFile(

@@ -70,6 +70,9 @@ await cp("licenses", path.join(staging, "licenses"), { recursive: true });
 await cp("skills/pagesplice", path.join(staging, "skills/pagesplice"), {
   recursive: true,
 });
+for (const license of ["LICENSE-MIT", "LICENSE-APACHE"]) {
+  await copyFile(license, path.join(staging, "skills/pagesplice", license));
+}
 await mkdir(path.join(staging, "docs"), { recursive: true });
 for (const name of ["cli.md", "conversion.md", "mcp.md", "agents.md"])
   await copyFile(path.join("docs", name), path.join(staging, "docs", name));

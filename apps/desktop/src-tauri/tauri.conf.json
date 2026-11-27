@@ -19,7 +19,15 @@
     "active": true,
     "targets": "all",
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
-    "resources": { "resources/pdfium/": "pdfium/", "resources/examples/": "examples/", "../../../licenses/": "licenses/" },
+    "license": "MIT OR Apache-2.0",
+    "resources": {
+      "resources/pdfium/": "pdfium/",
+      "resources/examples/": "examples/",
+      "../../../licenses/": "licenses/",
+      "../../../LICENSE-MIT": "licenses/LICENSE-MIT",
+      "../../../LICENSE-APACHE": "licenses/LICENSE-APACHE",
+      "../../../THIRD_PARTY_NOTICES.md": "licenses/THIRD_PARTY_NOTICES.md"
+    },
     "category": "Productivity",
     "macOS": { "minimumSystemVersion": "12.0" },
     "windows": {

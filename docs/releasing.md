@@ -1,6 +1,7 @@
 # Building and releasing PageSplice
 
 Find installers under **Assets** on the [Releases page](https://github.com/parsahaqiqat/PageSplice/releases).
+For local builds and installation, follow the [setup guide](getting-started.md).
 
 Update the version in both package manifests, `Cargo.toml`, `Cargo.lock`, and
 `apps/desktop/src-tauri/tauri.conf.json`. Commit those changes, then push the
