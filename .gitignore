@@ -27,6 +27,10 @@ playwright-report/
 test-results/
 coverage/
 
+# Internal design previews
+/brand/**/*.html
+/brand/**/*.htm
+
 # Local editor/OS files and logs
 .DS_Store
 Thumbs.db
