@@ -10,3 +10,6 @@ brand/tokens/tokens.json text eol=lf
 
 # Keep upstream license files as distributed.
 licenses/clap-4.6.8/LICENSE-APACHE whitespace=-blank-at-eof
+
+# Exclude the desktop bootstrap document from GitHub language statistics.
+apps/desktop/index.html linguist-detectable=false
