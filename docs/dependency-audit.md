@@ -1,5 +1,15 @@
 # Dependency audit — 21 November 2026
 
+## Release check — 12 December 2026
+
+The fresh CI audit identified RUSTSEC-2026-0649, RUSTSEC-2026-0650, and
+RUSTSEC-2026-0659 in serde_json 1.0.154. Updated to patched serde_json 1.0.157.
+Also replaced yanked serde/serde_core/serde_derive 1.0.229 with 1.0.230 and
+pin-project-lite 0.2.17 with 0.2.19. The local follow-up reports zero
+vulnerability-class entries. A dedicated release validation job runs the current
+RustSec and JavaScript audits before starting any installer builds. The upstream
+maintenance and Linux GLib warnings below remain disclosed in release notes.
+
 ## Follow-up — 2 December 2026
 
 The updated RustSec audit found two vulnerability-class entries in the previous
