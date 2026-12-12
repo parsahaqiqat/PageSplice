@@ -12,7 +12,9 @@ const cargoVersion = cargoConfig.match(/^version\s*=\s*"([^"]+)"/m)?.[1];
 const expected = `v${packageConfig.version}`;
 const tag =
   process.argv[2] ??
-  (process.env.GITHUB_REF_TYPE === "tag" ? process.env.GITHUB_REF_NAME : expected);
+  (process.env.GITHUB_REF_TYPE === "tag"
+    ? process.env.GITHUB_REF_NAME
+    : expected);
 
 if (
   tag !== expected ||

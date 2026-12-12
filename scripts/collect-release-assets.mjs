@@ -43,10 +43,7 @@ async function add(source, name) {
 
 const cliExtension = target.startsWith("windows-") ? "zip" : "tar.gz";
 const cliName = `pagesplice-${version}-${target}.${cliExtension}`;
-await add(
-  path.resolve("artifacts", cliName),
-  cliName,
-);
+await add(path.resolve("artifacts", cliName), cliName);
 
 if (target.startsWith("macos-")) {
   const arch = target.slice("macos-".length);

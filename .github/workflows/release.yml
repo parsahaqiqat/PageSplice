@@ -9,8 +9,13 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -60,10 +65,14 @@ jobs:
         id: version
         run: node scripts/check-release-version.mjs
       - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm audit --audit-level=moderate
       - name: Stage native PDFium for this architecture
         run: node scripts/stage-pdfium.mjs "${{ matrix.rust_target }}"
       - name: Package portable CLI
         run: pnpm package:cli
+      - name: Verify installed CLI and agent tools
+        run: node tests/integration/package.mjs
       - name: Build macOS app and disk image
         if: startsWith(matrix.target, 'macos-')
         run: pnpm package:desktop
@@ -86,6 +95,7 @@ jobs:
   publish:
     needs: build
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     permissions:
       contents: write
     steps:
@@ -97,7 +107,12 @@ jobs:
         with:
           pattern: release-*
           path: release-assets
-      - name: Publish GitHub prerelease
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify complete download matrix and checksums
+        run: node scripts/verify-release-assets.mjs release-assets
+      - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -119,7 +134,9 @@ jobs:
 
           Portable CLI packages and the PageSplice agent skill are also under **Assets**. Use the matching `.sha256` file to verify each download.
 
-          This is a development prerelease. macOS packages use ad-hoc signing and are not notarized. Windows installers are unsigned.
+          Created by [CharTaab](https://chartaab.ir).
+
+          macOS packages use ad-hoc signing and are not notarized. Windows installers are unsigned. The Linux desktop dependencies include the known upstream GLib soundness advisory RUSTSEC-2024-0429; see the repository's dependency audit for details. Native Windows/Linux acceptance testing and live AI-provider testing remain limited.
           NOTES
           awk -v version="${RELEASE_TAG#v}" '
             /^## / {
@@ -138,12 +155,25 @@ jobs:
           fi
           if ! draft=$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft); then
             gh release create "$RELEASE_TAG" --target "$build_commit" \
-              --draft --prerelease --title "PageSplice $RELEASE_TAG" \
+              --draft --title "PageSplice $RELEASE_TAG" \
               --notes-file release-notes.md
           elif [[ "$draft" != true ]]; then
             echo "$RELEASE_TAG has already been published" >&2
             exit 1
           fi
           gh release upload "$RELEASE_TAG" "${assets[@]}" --clobber
-          gh release edit "$RELEASE_TAG" --draft=false --prerelease --target "$build_commit"
+          gh api "repos/$GH_REPO/releases/tags/$RELEASE_TAG" > uploaded-release.json
+          node scripts/verify-uploaded-release.mjs uploaded-release.json release-assets
+          gh release edit "$RELEASE_TAG" --draft=false --prerelease=false --latest --target "$build_commit" --notes-file release-notes.md
+        shell: bash
+      - name: Remove superseded releases after successful publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for old_tag in v0.1.0 v0.2.0 v0.3.0; do
+            if gh release view "$old_tag" >/dev/null 2>&1; then
+              gh release delete "$old_tag" --yes
+            fi
+          done
         shell: bash

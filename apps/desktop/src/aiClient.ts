@@ -97,6 +97,7 @@ export function pruneChats(ids: string[]) {
 export function preferences(): {
   provider: Provider;
   models: Partial<Record<Provider, string>>;
+  savedModels: Partial<Record<Provider, string[]>>;
 } {
   try {
     const value = JSON.parse(localStorage.getItem("pagesplice.ai") ?? "{}");
@@ -112,19 +113,56 @@ export function preferences(): {
             : [],
         ),
       ),
+      savedModels: Object.fromEntries(
+        providers.map(({ value: id }) => {
+          const stored: unknown = value.savedModels?.[id];
+          const previous: unknown = value.models?.[id];
+          return [
+            id,
+            [
+              ...new Set(
+                [previous, ...(Array.isArray(stored) ? stored : [])].filter(
+                  validModelId,
+                ),
+              ),
+            ],
+          ];
+        }),
+      ),
     };
   } catch {
-    return { provider: "openai", models: {} };
+    return { provider: "openai", models: {}, savedModels: {} };
   }
 }
-export function saveModel(provider: Provider, model: string) {
+export function validModelId(value: unknown): value is string {
+  return (
+    typeof value === "string" &&
+    /^[a-zA-Z0-9_.:/@-]{1,150}$/.test(value) &&
+    !value.includes("..")
+  );
+}
+export function saveModel(provider: Provider, model?: string) {
   const settings = preferences();
+  const id = model?.trim();
+  if (id !== undefined && !validModelId(id)) return;
   // Only provider/model identifiers are persisted. Never keys, messages, or files.
   localStorage.setItem(
     "pagesplice.ai",
     JSON.stringify({
+      ...settings,
       provider,
-      models: { ...settings.models, [provider]: model },
+      ...(id && {
+        models: { ...settings.models, [provider]: id },
+        savedModels: {
+          ...settings.savedModels,
+          [provider]: [
+            id,
+            ...(settings.savedModels[provider] ?? []).filter(
+              (saved) => saved !== id,
+            ),
+          ],
+        },
+      }),
     }),
   );
 }

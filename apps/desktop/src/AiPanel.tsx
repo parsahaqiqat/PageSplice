@@ -22,6 +22,7 @@ import {
   preferences,
   providers,
   saveModel,
+  validModelId,
   type ChatMessage,
   type ChatSession,
   type Model,
@@ -229,6 +230,10 @@ function ChatSessionPanel({
     initial.current.model ?? preferences().models[provider] ?? "",
   );
   const [models, setModels] = useState<Model[]>([]);
+  const [savedModels, setSavedModels] = useState(
+    () => preferences().savedModels[provider] ?? [],
+  );
+  const [editingModel, setEditingModel] = useState(false);
   const [scope, setScope] = useState<"all" | "selected">(
     initial.current.scope ?? "all",
   );
@@ -253,6 +258,18 @@ function ChatSessionPanel({
   const context = useRef(initial.current.context);
   const [sentRevision, setSentRevision] = useState(initial.current.revision);
   const stale = !!sentRevision && sentRevision !== revision;
+  const modelOptions = new Map(savedModels.map((id) => [id, id]));
+  for (const item of models) modelOptions.set(item.id, item.name);
+  if (model && !modelOptions.has(model)) modelOptions.set(model, model);
+  const showModelPicker =
+    !editingModel && (models.length > 0 || savedModels.length > 0);
+
+  function chooseModel(id: string) {
+    saveModel(provider, id);
+    setSavedModels(preferences().savedModels[provider] ?? []);
+    setModel(id.trim());
+    setEditingModel(false);
+  }
   useEffect(() => {
     const saved = {
       ...session,
@@ -334,6 +351,7 @@ function ChatSessionPanel({
       const available = await modelsFor(provider, connection?.base_url);
       if (!live.current || lookup !== modelLookup.current) return;
       setModels(available);
+      if (available.length) setEditingModel(false);
       if (!available.length)
         setError(
           provider === "compatible"
@@ -359,7 +377,12 @@ function ChatSessionPanel({
       );
       return;
     }
-    if (active.current || !question.trim() || !configured || !model.trim())
+    if (
+      active.current ||
+      !question.trim() ||
+      !configured ||
+      !validModelId(model.trim())
+    )
       return;
     const pageIds =
       scope === "selected"
@@ -493,6 +516,7 @@ function ChatSessionPanel({
         );
         context.current = contextKey;
         setSentRevision(revision);
+        chooseModel(model);
       }
     } catch (e) {
       if (live.current) {
@@ -545,8 +569,12 @@ function ChatSessionPanel({
           onChange={(value) => {
             const next = value as Provider;
             setProvider(next);
-            saveModel(next, preferences().models[next] ?? "");
-            setModel(preferences().models[next] ?? "");
+            saveModel(next);
+            const settings = preferences();
+            setModel(settings.models[next] ?? "");
+            setSavedModels(settings.savedModels[next] ?? []);
+            setModels([]);
+            setEditingModel(false);
           }}
         />
         <button
@@ -558,7 +586,7 @@ function ChatSessionPanel({
         >
           {loadingModels ? "Loading…" : "Load models"}
         </button>
-        {models.length > 0 ? (
+        {showModelPicker ? (
           <SelectField
             label="AI model"
             compact
@@ -577,35 +605,49 @@ function ChatSessionPanel({
                     },
                   ]
                 : []),
-              ...(!models.some((m) => m.id === model) && model
-                ? [{ value: model, label: model }]
-                : []),
-              ...models.map((m) => ({ value: m.id, label: m.name })),
-              { value: "__custom", label: "Enter model ID…" },
+              ...Array.from(modelOptions, ([value, label]) => ({
+                value,
+                label,
+              })),
+              { value: "?manual", label: "Enter model ID…" },
             ]}
             onChange={(value) => {
-              setModel(value === "__custom" ? "" : value);
-              if (value === "__custom") setModels([]);
-              else saveModel(provider, value);
+              if (value === "?manual") {
+                setEditingModel(true);
+                setModel("");
+              } else chooseModel(value);
             }}
           />
         ) : (
-          <input
-            aria-label="AI model ID"
-            placeholder={
-              provider === "compatible"
-                ? "Model ID (tool calling)"
-                : "Model ID (PDF tools / vision)"
-            }
-            value={model}
-            disabled={pending}
-            maxLength={150}
-            spellCheck={false}
-            onChange={(event) => {
-              setModel(event.target.value);
-              saveModel(provider, event.target.value);
+          <form
+            className="ai-model-entry"
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (validModelId(model.trim())) chooseModel(model);
             }}
-          />
+          >
+            <input
+              aria-label="AI model ID"
+              autoFocus={editingModel}
+              placeholder={
+                provider === "compatible"
+                  ? "Model ID (tool calling)"
+                  : "Model ID (PDF tools / vision)"
+              }
+              value={model}
+              disabled={pending}
+              maxLength={150}
+              spellCheck={false}
+              onChange={(event) => setModel(event.target.value)}
+            />
+            <button
+              className="button outlined small"
+              type="submit"
+              disabled={pending || !validModelId(model.trim())}
+            >
+              Save model
+            </button>
+          </form>
         )}
       </div>
       <div
@@ -800,7 +842,7 @@ function ChatSessionPanel({
                   !draft.trim() ||
                   !canContinue ||
                   !configured ||
-                  !model.trim() ||
+                  !validModelId(model.trim()) ||
                   checking ||
                   !document.can_extract
                 }

@@ -4,7 +4,9 @@ members = ["crates/pagesplice-core", "crates/pagesplice-pdf", "crates/pagesplice
 default-members = ["crates/pagesplice-cli"]
 
 [workspace.package]
-version = "0.3.0"
+authors = ["CharTaab"]
+homepage = "https://chartaab.ir"
+version = "1.0.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.88"

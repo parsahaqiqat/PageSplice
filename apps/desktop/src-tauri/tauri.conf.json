@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "PageSplice",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "identifier": "local.pagesplice.development",
   "build": {
     "beforeDevCommand": "pnpm dev",
@@ -28,6 +28,9 @@
       "../../../LICENSE-APACHE": "licenses/LICENSE-APACHE",
       "../../../THIRD_PARTY_NOTICES.md": "licenses/THIRD_PARTY_NOTICES.md"
     },
+    "publisher": "CharTaab",
+    "homepage": "https://chartaab.ir",
+    "longDescription": "PageSplice is a local-first PDF workspace created by CharTaab (https://chartaab.ir), with tools for reading, organizing, editing, and converting documents.",
     "category": "Productivity",
     "macOS": { "minimumSystemVersion": "12.0" },
     "windows": {
@@ -41,6 +44,6 @@
       }
     },
     "fileAssociations": [{ "ext": ["pdf"], "contentTypes": ["com.adobe.pdf"], "mimeType": "application/pdf", "name": "PDF document", "role": "Editor", "rank": "Alternate" }],
-    "shortDescription": "A local-first PDF viewer and page organizer"
+    "shortDescription": "A local-first PDF workspace by CharTaab"
   }
 }

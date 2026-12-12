@@ -1575,6 +1575,36 @@ test("cross-tab keyboard editing, undo identity, native export and reopen", asyn
     await expect(page.getByLabel("Go to page")).toHaveAttribute("max", "1");
     await expect(page.getByLabel("Go to page")).toHaveValue("1");
     await expect(page.locator(".viewer-page .pdf-image > img")).toBeVisible();
+
+    // Large-format pages still fit below the manual 10% zoom minimum.
+    const largeFormat = path.join(temporary, "large-format.pdf");
+    await writeFile(
+      largeFormat,
+      pdf([
+        {
+          title: "Large format",
+          subtitle: "Automatic fitting",
+          width: 12000,
+          height: 14400,
+        },
+      ]),
+    );
+    nextOpen = largeFormat;
+    await page.setViewportSize({ width: 1320, height: 860 });
+    await page.getByRole("button", { name: "Open PDF", exact: true }).click();
+    await expect(
+      page.getByRole("button", { name: "large-format.pdf", exact: true }),
+    ).toBeVisible();
+    await selectValue(page, "Reading layout", "single-continuous");
+    await page.getByRole("button", { name: "Fit width", exact: true }).click();
+    await expect(page.getByTitle("Actual size", { exact: true })).toHaveText(
+      "7%",
+    );
+    await page.getByRole("button", { name: "Fit page", exact: true }).click();
+    await expect(page.getByTitle("Actual size", { exact: true })).toHaveText(
+      "5%",
+    );
+    await expect(page.locator(".viewer-page .pdf-image > img")).toBeVisible();
   } finally {
     bridge.kill();
     await rm(temporary, { recursive: true, force: true });

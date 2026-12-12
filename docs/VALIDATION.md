@@ -436,3 +436,59 @@ physical-coordinate drop tests remain the evidence for image-page insertion.
 - Adapted the existing conversation scenario to type its first question. Strict
   TypeScript and the Chromium/WebKit chat scenarios pass, including provider/model
   setup, typed questions, conversation switching, and keyboard focus handling.
+
+## Repository audit — 2 December 2026
+
+Reviewed the current working tree on macOS ARM64, preserving the existing AI
+provider/model changes and CharTaab attribution. Fixed a reproduced manual-zoom
+regression: the fit-width refactor had lowered the shared clamp to 5%, violating
+the documented 10–250% manual range and failing the browser suite. Manual zoom
+now retains 10–250%; automatic fit-width/page retains its 5% minimum. The browser
+workflow also covers a 12,000 × 14,400-point page to protect that distinction.
+
+Updated the Rust lockfile from cookie 0.18.2 to 0.18.3 and url 2.5.8 to 2.5.9
+(with form_urlencoded 1.2.3) for RUSTSEC-2026-0594 and RUSTSEC-2026-0592. Added a
+Rust dependency audit CI job. Fixed the development launcher to select the
+standalone Node runtime when an app-signed Node cannot load Rollup's native
+module; checked its shell syntax and runtime selection without starting the app.
+Formatted two release scripts and checked workflow YAML and local README/docs
+links.
+
+Validation performed:
+
+- Production frontend build and strict TypeScript; Prettier and rustfmt; strict
+  Clippy for the entire workspace and all targets on this host.
+- All 48 Rust tests passed, including native PDF editing/export safety, images,
+  Markdown pagination/conversion, AI snapshots/proposed pages, mock HTTP provider
+  protocols, endpoint credential isolation, cancellation, CLI, and agent setup.
+- Four browser scenarios passed in Chromium and four in WebKit. They cover
+  workspace and Pages only reading, zoom, themes, dropdown keyboard controls,
+  accessibility, virtualized 1,000-page documents, cross-document editing,
+  undo/redo, search, highlights, image placement/page drops, save/reopen,
+  conversions, PDF chat/provider/model selection, saved models and restart.
+  AI endpoints and native dialogs remain simulated in browser tests; PDF
+  operations use the real Rust/PDFium bridge.
+- Standalone MCP integration passed: all seven tools, schema/allowed-root
+  validation, symlinks, dry runs, and no-overwrite checks.
+- Rebuilt the optimized macOS ARM64 CLI and portable skill archive. Installed
+  package checks passed for checksums, install/reinstall, native PDF engine,
+  conversions, agent install/remove/config, every MCP tool, conflicts, corruption
+  rejection, and uninstall, using temporary locations.
+- Built the updated macOS debug `.app` bundle with Tauri and bundled PDFium.
+  This verifies packaging, not notarization or an interactive native smoke test.
+- JavaScript audit: no known vulnerabilities. Updated RustSec audit: zero
+  vulnerability-class entries; six upstream maintenance warnings and the known
+  GLib soundness warning remain. Registry yanked-version queries timed out;
+  the final RustSec check used `cargo audit --no-fetch --no-yanked` after the
+  advisory database refresh. Raw report: `artifacts/cargo-audit.json`.
+- Tracked source credential scan, release-version consistency, workflow YAML,
+  local documentation links, and `git diff --check` passed.
+
+Remaining acceptance work: native Windows/Linux runs and credential vaults,
+physical trackpad gestures, live provider authentication/answer quality, native
+file-dialog interactions, and production signing/notarization. The Linux GLib
+advisory remains a release gate; see [dependency audit](dependency-audit.md).
+This audit does not establish that arbitrary PDFs are safe or that every feature
+works on every platform. OCR and previously documented conversion-fidelity and
+crash-recovery limitations remain. No external provider calls were made and no
+installed/running desktop app was replaced.

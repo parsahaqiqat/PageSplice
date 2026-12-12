@@ -409,9 +409,9 @@ test("PDF chat has explicit sharing, private keys, provider models, context and 
     .getByRole("combobox", { name: "AI provider", exact: true })
     .click();
   await page.getByRole("option", { name: "OpenAI", exact: true }).click();
-  await expect(panel.getByRole("textbox", { name: "AI model ID" })).toHaveValue(
-    "pdf-model",
-  );
+  await expect(
+    panel.getByRole("combobox", { name: "AI model", exact: true }),
+  ).toHaveText("pdf-model");
   waitForStop = true;
   await panel
     .getByRole("textbox", { name: "Ask about this PDF" })
@@ -588,6 +588,7 @@ test("PDF chat has explicit sharing, private keys, provider models, context and 
   await panel
     .getByRole("textbox", { name: "AI model ID", exact: true })
     .fill("@vendor/manual-model:free");
+  await panel.getByRole("button", { name: "Save model", exact: true }).click();
   await panel
     .getByRole("textbox", { name: "Ask about this PDF", exact: true })
     .fill("Read page one with this other model");
@@ -639,4 +640,53 @@ test("PDF chat has explicit sharing, private keys, provider models, context and 
   await expect(
     page.getByRole("button", { name: "Ask PDF", exact: true }),
   ).toHaveCount(0);
+
+  // Simulate an app restart with only the mock keychain entries carried over.
+  for (const [id, remembered] of keys) if (!remembered) keys.delete(id);
+  await page.reload();
+  await page.getByRole("button", { name: "Ask PDF", exact: true }).click();
+  await page.getByRole("button", { name: "Other.pdf", exact: true }).click();
+  const modelPicker = panel.getByRole("combobox", {
+    name: "AI model",
+    exact: true,
+  });
+  await expect(modelPicker).toHaveText("@vendor/manual-model:free");
+  await modelPicker.click();
+  await page
+    .getByRole("option", { name: "models/vendor/tool-model:free", exact: true })
+    .click();
+  await panel
+    .getByRole("textbox", { name: "Ask about this PDF" })
+    .fill("Summarize the other PDF");
+  await expect(
+    panel.getByRole("button", { name: "Send", exact: true }),
+  ).toBeDisabled();
+  await panel
+    .getByRole("combobox", { name: "AI provider", exact: true })
+    .click();
+  await page.getByRole("option", { name: "OpenAI", exact: true }).click();
+  await expect(modelPicker).toHaveText("pdf-model");
+  await panel.getByRole("button", { name: "AI settings", exact: true }).click();
+  await settings
+    .getByRole("button", { name: "Default URL", exact: true })
+    .click();
+  await settings
+    .getByRole("button", { name: "Save endpoint", exact: true })
+    .click();
+  await expect(
+    settings.getByText("Saved securely", { exact: true }),
+  ).toBeVisible();
+  await settings
+    .getByRole("button", { name: "Close dialog", exact: true })
+    .click();
+  await panel.getByRole("button", { name: "Send", exact: true }).click();
+  await expect(panel.locator("article.assistant")).toHaveCount(1);
+  expect(
+    calls.filter((c) => c.cmd === "ai_chat").at(-1)!.args.request,
+  ).toMatchObject({
+    provider: "openai",
+    model: "pdf-model",
+    document_id: otherDocument.id,
+  });
+  expect(calls.filter((c) => c.cmd === "ai_set_key")).toHaveLength(2);
 });

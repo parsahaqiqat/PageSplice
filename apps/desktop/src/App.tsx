@@ -1523,7 +1523,7 @@ export default function App() {
                 role="img"
                 aria-label="PageSplice"
               />
-              <span>A Chartaab product</span>
+              <span>A CharTaab product</span>
             </div>
             <section className="welcome-hero">
               <div className="hero-copy">

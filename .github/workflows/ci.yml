@@ -6,6 +6,13 @@ on:
 permissions:
   contents: read
 jobs:
+  rust-dependency-audit:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo install cargo-audit --locked --version 0.23.0
+      - run: cargo audit
   shared-core:
     strategy:
       fail-fast: false

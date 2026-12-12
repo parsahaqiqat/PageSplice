@@ -1,5 +1,22 @@
 # Dependency audit — 21 November 2026
 
+## Follow-up — 2 December 2026
+
+The updated RustSec audit found two vulnerability-class entries in the previous
+lockfile: cookie 0.18.2 (RUSTSEC-2026-0594, private-cookie nonce reuse after fork)
+and url 2.5.8 (RUSTSEC-2026-0592, nested blob URL origin stack overflow). Updated
+to cookie 0.18.3 and url 2.5.9, including form_urlencoded 1.2.3. The follow-up
+audit reports zero vulnerability-class entries against 1,594 advisories. The
+maintenance and GLib soundness warnings below remain; none were suppressed.
+Registry yanked-version queries timed out, so the follow-up used
+`cargo audit --no-fetch --no-yanked` after refreshing the advisory database.
+`pnpm audit --audit-level=moderate` also reports no known vulnerabilities.
+
+CI now audits the Rust lockfile on pushes and pull requests. This does not replace
+the Linux release gate or the platform and native-parser checks described below.
+
+## Previous audit
+
 `pnpm audit` initially found four PostCSS build-time advisories. Root PostCSS and
 all transitive consumers are now pinned/overridden to **8.5.33**. The audit then
 reported zero known advisories, including development dependencies. Token exports

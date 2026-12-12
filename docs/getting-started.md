@@ -18,8 +18,7 @@ Windows, run `Get-FileHash -Algorithm SHA256 -Path $download` with `$download`
 set to the downloaded file's path. Compare its hash with the first value in the
 checksum file.
 
-Current GitHub packages are development prereleases. macOS builds use ad hoc
-signing and lack notarization. Windows installers are unsigned. If a release
+macOS builds use ad hoc signing and lack notarization. Windows installers are unsigned. If a release
 is missing your platform, build from source below.
 
 After installing, open the sample PDF from the desktop home screen or run

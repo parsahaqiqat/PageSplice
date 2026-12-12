@@ -31,8 +31,9 @@ export const readingLayouts: { value: ReadingLayout; label: string }[] = [
 
 export const FIT_WIDTH = 0;
 export const FIT_PAGE = -1;
-export const clampZoom = (value: number) =>
-  Math.max(0.05, Math.min(2.5, value));
+export const clampZoom = (value: number) => Math.max(0.1, Math.min(2.5, value));
+// Automatic fitting may need a smaller scale for unusually large PDF pages.
+const clampFitScale = (value: number) => Math.max(0.05, Math.min(2.5, value));
 
 type PinchEvent = Event & {
   scale: number;
@@ -122,14 +123,14 @@ export function Reader({
       ),
     [doc.pages],
   );
-  const fitScale = clampZoom(
+  const fitScale = clampFitScale(
     (fitWidth - (columns - 1) * 24) / (widest * columns),
   );
   const scale =
     zoom === FIT_WIDTH
       ? fitScale
       : zoom === FIT_PAGE
-        ? clampZoom(Math.min(fitScale, (size.height - 48) / tallest))
+        ? clampFitScale(Math.min(fitScale, (size.height - 48) / tallest))
         : zoom;
   const rows = useMemo(() => {
     const result = [];

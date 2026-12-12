@@ -1,6 +1,9 @@
 {
   "name": "@pagesplice/desktop",
-  "version": "0.3.0",
+  "version": "1.0.0",
+  "description": "A local-first PDF workspace by CharTaab, with desktop, CLI, and AI agent tools.",
+  "author": { "name": "CharTaab", "url": "https://chartaab.ir" },
+  "homepage": "https://chartaab.ir",
   "license": "MIT OR Apache-2.0",
   "private": true,
   "type": "module",

@@ -2228,7 +2228,13 @@ pre {
   min-width: 0;
   width: 100%;
 }
-.ai-config input {
+.ai-model-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+.ai-model-entry input {
+  min-width: 0;
   height: 36px;
   font-size: 12px;
 }

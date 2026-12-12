@@ -5,7 +5,7 @@
   <img alt="PageSplice" src="brand/github/readme-header-light.png">
 </picture>
 
-**A [Chartaab](https://chartaab.ir) product**
+**A [CharTaab](https://chartaab.ir) product**
 
 PageSplice is a local-first PDF workspace for macOS, Windows, and Linux, with a
 standalone command-line interface and local tools for AI agents. Built with Tauri 2,
@@ -17,9 +17,22 @@ a question.
 
 Choose your operating system and CPU under **Assets** on GitHub Releases.
 Use `arm64` for Apple silicon and other ARM64 systems, or `x64` for 64-bit Intel and AMD systems.
-[Downloads](https://github.com/parsahaqiqat/PageSplice/releases) · [Install and verify](docs/getting-started.md#install-a-github-release)
+[Download v1.0.0](https://github.com/parsahaqiqat/PageSplice/releases/tag/v1.0.0) · [Install and verify](docs/getting-started.md#install-a-github-release)
+
+| Operating system | ARM64 | x64 (Intel / AMD) |
+| --- | --- | --- |
+| macOS | [DMG](https://github.com/parsahaqiqat/PageSplice/releases/download/v1.0.0/PageSplice-1.0.0-macos-arm64.dmg) | [DMG](https://github.com/parsahaqiqat/PageSplice/releases/download/v1.0.0/PageSplice-1.0.0-macos-x64.dmg) |
+| Windows | [Setup](https://github.com/parsahaqiqat/PageSplice/releases/download/v1.0.0/PageSplice-1.0.0-windows-arm64.setup.exe) | [Setup](https://github.com/parsahaqiqat/PageSplice/releases/download/v1.0.0/PageSplice-1.0.0-windows-x64.setup.exe) |
+| Linux | [DEB](https://github.com/parsahaqiqat/PageSplice/releases/download/v1.0.0/PageSplice-1.0.0-linux-arm64.deb) · [AppImage](https://github.com/parsahaqiqat/PageSplice/releases/download/v1.0.0/PageSplice-1.0.0-linux-arm64.AppImage) | [DEB](https://github.com/parsahaqiqat/PageSplice/releases/download/v1.0.0/PageSplice-1.0.0-linux-x64.deb) · [AppImage](https://github.com/parsahaqiqat/PageSplice/releases/download/v1.0.0/PageSplice-1.0.0-linux-x64.AppImage) |
+
+Windows MSI installers, standalone CLI packages, the agent skill, and SHA-256
+checksums are also included under **Assets**. Downloads become available after
+all six GitHub Actions builds and upload checks succeed.
 
 ## Ask PDF
+
+Connect your own AI provider and ask questions about any PDF open in PageSplice.
+Save several models and switch between them in **Ask PDF**.
 
 In **Workspace**, open a PDF and choose **Ask PDF** in the toolbar. The sidebar
 is hidden in **Pages only**. In **Settings → AI providers**, choose OpenAI,
@@ -30,12 +43,15 @@ and local servers.
 The selected model must support tool calling; vision is needed only for page images.
 HTTP is supported for loopback local servers; remote endpoints require HTTPS.
 
-Provider credentials are scoped to each endpoint. You can use session access
-or save credentials in the system credential store. Local custom endpoints
-can run without authentication.
+Connect once in **Settings → AI providers** and leave **Remember token in system
+keychain** checked to reuse the connection across PDFs and app restarts.
+Credentials are scoped to each provider endpoint. Local custom endpoints can
+run without authentication.
 
-Choose **Load models**, select a model, or enter its model ID. Use a PDF/vision
-model for the built-in providers, or a tool-capable model for Custom provider.
+Choose **Load models** and select a model, or enter a model ID and choose **Save
+model**. Saved models appear in the picker across PDFs and app restarts. Use a
+PDF/vision model for the built-in providers, or a tool-capable model for Custom
+provider.
 Each Send gives the model the current PDF snapshot and relevant recent chat turns.
 The native PDF APIs attach the PDF directly; compatible models access the same
 snapshot through four read-only tools: PDF info, page text, phrase search, and page
@@ -122,7 +138,7 @@ desktop app. The welcome screen includes a bundled five-page sample document.
   The fast default engine is bundled PDF Oxide; a lightweight PDFium text engine
   is also available. Both engines run offline. Scanned-only PDFs are reported
   when no text layer is present.
-- Convert Markdown to a clean, selectable-text A4 PDF using Chartaab print tokens
+- Convert Markdown to a clean, selectable-text A4 PDF using CharTaab print tokens
   and the Alexandria typeface. Pagination keeps paragraphs, code, lists, quotes,
   headings and tables together where they fit, and repeats table headers across
   pages.
@@ -163,7 +179,7 @@ desktop app. The welcome screen includes a bundled five-page sample document.
 
 - Set light, dark or system appearance in **Settings → Appearance**. Theme controls
   are kept out of the document toolbar and preview pages.
-- The desktop interface uses PageSplice's design tokens and app icon (a Chartaab
+- The desktop interface uses PageSplice's design tokens and app icon (a CharTaab
   product; the kit is in `brand/`) and the bundled Alexandria variable typeface.
   Markdown-to-PDF exports use the same print palette and font family.
 
@@ -241,7 +257,7 @@ Place the architecture-matched PDFium library beside the executable, or set
 
 ## Design system
 
-PageSplice bundles Chartaab design tokens and icons alongside Alexandria, which
+PageSplice bundles CharTaab design tokens and icons alongside Alexandria, which
 is licensed under the SIL Open Font License. The desktop themes and PDF print
 styles use these local files.
 See [design integration](docs/design-system.md).
@@ -252,7 +268,7 @@ For a local installer, use the [build commands for your platform](docs/getting-s
 
 Push a `vMAJOR.MINOR.PATCH` tag matching the package, Cargo and Tauri versions to
 build native desktop installers and CLI packages for macOS, Linux and Windows on
-ARM64 and x64. GitHub publishes a development prerelease with checksum sidecars
+ARM64 and x64. GitHub publishes a release with checksum sidecars
 after all six targets build successfully. You can also dispatch the workflow
 from GitHub Actions. [Release targets and publishing steps](docs/releasing.md)
 
@@ -269,6 +285,7 @@ pnpm exec playwright install chromium
 pnpm exec playwright test
 pnpm test:mcp
 pnpm audit
+cargo audit
 node scripts/check-secrets.mjs
 ```
 
@@ -293,10 +310,10 @@ compilation or the pinned download matrix as verified platform support.
 
 Original PageSplice code is dual licensed. Choose [MIT](LICENSE-MIT) or
 [Apache 2.0](LICENSE-APACHE). Fonts and dependencies retain their own licenses.
-Chartaab branding has separate terms. [Third-party notices](THIRD_PARTY_NOTICES.md)
+CharTaab branding has separate terms. [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## Company
 
-PageSplice is developed by **Chartaab**. The desktop app uses the PageSplice design
-kit, Alexandria for titles, and IBM Plex for the interface. See
+PageSplice is created and maintained by **[CharTaab](https://chartaab.ir)**.
+Visit [chartaab.ir](https://chartaab.ir) to learn more about the company. See
 [third-party notices](THIRD_PARTY_NOTICES.md) for dependency and asset notices.

@@ -1,8 +1,17 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 — 12 December 2026
+
+- Publish downloadable installers for macOS, Windows, and Linux on ARM64 and x64.
+- Include portable CLI packages, the agent skill, and SHA-256 checksums.
+- Save multiple AI models and reuse provider connections across app restarts.
+- Credit CharTaab in the application and package metadata.
 
 - Open PDFs at Fit width for easier reading. Each open tab keeps its own zoom.
+- Restore the 10–250% manual zoom range while allowing automatic fitting down to 5%.
+- Update cookie and url to patched versions and audit Rust dependencies in CI.
+- Use the standalone Node runtime for local development when the shell resolves
+  to an app runtime that cannot load third-party native modules.
 
 ## 0.3.0 — 25 November 2026
 
