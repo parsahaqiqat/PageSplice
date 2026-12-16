@@ -9,7 +9,7 @@ The recorded macOS ARM64 run is committed at `docs/benchmark-macos-arm64.json`:
 
 The same run typeset 1,000 synthetic Markdown sections (149,912 bytes) into a
 134-page, 335,911-byte PDF in 124ms engine time / 131ms whole CLI invocation.
-The print renderer uses embedded Alexandria subsets and the Chartaab print theme.
+The print renderer uses embedded Estedad subsets and the Chartaab print theme.
 
 After keep-together pagination, the same synthetic Markdown fixture produced
 143 pages / 345,723 bytes in 126ms engine time / 134ms CLI wall time on this host.

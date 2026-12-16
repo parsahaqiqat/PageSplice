@@ -16,7 +16,7 @@ What's in the repository's `brand-kit` branch, and what's left for the code.
 
 ## For the code
 
-1. **Fonts.** Bundle IBM Plex Sans and IBM Plex Mono from `brand/fonts-src` in `public/fonts`. Set `font-family: var(--font-ui)` on the app root in place of Alexandria. Keep Alexandria for titles.
+1. **Fonts.** Bundle IBM Plex Sans and IBM Plex Mono from `brand/fonts-src` in `public/fonts`. Set `font-family: var(--font-ui)` on the app root in place of Estedad. Keep Estedad for titles.
 2. **Type scale.** Move text onto `--text-*`, with 11 px as the floor.
 3. **Chrome.** Merge the document header and reader toolbar into the tab bar and toolbar (Interface).
 4. **Selection, paste slot, toasts, busy.** As in `brand/ui/pagesplice.css`.

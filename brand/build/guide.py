@@ -19,7 +19,7 @@ PageSplice is made of two Chartaab cards. **Page** is Chartaab's orange card and
 
 - **The pen.** The word is drawn with the stroke, corner radius and x-height of Chartaab's own letters, so the two names sit together.
 - **The card.** The clipped top-right corner, the orange, the ink, the punched holes.
-- **Alexandria** for titles.
+- **Estedad** for titles.
 
 ## What is its own
 
@@ -152,7 +152,7 @@ Every promised colour pair is measured in `contrast.txt`, and all of them pass:
 ("Type", "Foundations", f"""
 | Role | Face | Where |
 |---|---|---|
-| Titles | **Alexandria** 600 | The home screen, dialog titles, empty states, the logo's companion. As in Chartaab. |
+| Titles | **Estedad** 600 | The home screen, dialog titles, empty states, the logo's companion. As in Chartaab. |
 | Interface | **IBM Plex Sans** 400/500/600 | Everything else in the app. |
 | Code | **IBM Plex Mono** 400/500 | File paths, commands, page ranges, model IDs, error codes. |
 
@@ -166,9 +166,9 @@ Plex came out of IBM, the company that made the punched card.
 | `--text-small` | {TEXT['small']} px | Help text, secondary lines. |
 | `--text-ui` | {TEXT['ui']} px | Buttons, tabs, menus, fields. |
 | `--text-body` | {TEXT['body']} px | Dialog text, chat answers. |
-| `--text-title` | {TEXT['title']} px | Dialog titles (Alexandria). |
-| `--text-heading` | {TEXT['heading']} px | Empty states, the drop overlay (Alexandria). |
-| `--text-display` | {TEXT['display']} px | The home screen (Alexandria). |
+| `--text-title` | {TEXT['title']} px | Dialog titles (Estedad). |
+| `--text-heading` | {TEXT['heading']} px | Empty states, the drop overlay (Estedad). |
+| `--text-display` | {TEXT['display']} px | The home screen (Estedad). |
 
 Today most of the app's text is set at 7 to 10 px. Move it onto this scale.
 
@@ -178,7 +178,7 @@ Today most of the app's text is set at 7 to 10 px. Move it onto this scale.
 
 {{asset fonts/ibmplexsans-wdth-wght}}
 
-{{asset fonts/alexandria-wght}}
+{{asset fonts/estedad-wght}}
 """),
 ("Icons", "Foundations", """
 {{asset icon-files/overview}}
@@ -382,8 +382,8 @@ Markdown-to-PDF is the one place PageSplice prints its own design onto paper.
 | | |
 |---|---|
 | Page | A4, margins 48 pt, bottom 64 pt (as now). |
-| Title | Alexandria SemiBold 28 pt, a short orange rule before the subtitle. |
-| Headings | Alexandria SemiBold 17 pt and 13 pt. |
+| Title | Estedad SemiBold 28 pt, a short orange rule before the subtitle. |
+| Headings | Estedad SemiBold 17 pt and 13 pt. |
 | Text | IBM Plex Sans 10.5 pt, leading 1.6, at most 62 characters wide. |
 | Code | IBM Plex Mono 9.5 pt on #F4F4F6, radius 4 pt. |
 | Tables | Header rule in ink, rows in #E4E4E8, tabular figures. |
@@ -396,9 +396,9 @@ Markdown-to-PDF is the one place PageSplice prints its own design onto paper.
 
 ## For the renderer
 
-`crates/pagesplice-markdown/src/render.rs` embeds Alexandria Regular and SemiBold today and reads its colours and sizes from `design/tokens.json`. Those values are **unchanged** in the new tokens, so output doesn't move until this style is built. To build it:
+`crates/pagesplice-markdown/src/render.rs` embeds Estedad Regular and SemiBold today and reads its colours and sizes from `design/tokens.json`. Those values are **unchanged** in the new tokens, so output doesn't move until this style is built. To build it:
 
-- Embed IBM Plex Sans (Regular, SemiBold) for text and IBM Plex Mono (Regular) for code, beside Alexandria for headings.
+- Embed IBM Plex Sans (Regular, SemiBold) for text and IBM Plex Mono (Regular) for code, beside Estedad for headings.
 - Add the footer.
 - Use orange for list markers and the quote rule.
 """),
@@ -473,7 +473,7 @@ What's in the repository's `brand-kit` branch, and what's left for the code.
 
 ## For the code
 
-1. **Fonts.** Bundle IBM Plex Sans and IBM Plex Mono from `brand/fonts-src` in `public/fonts`. Set `font-family: var(--font-ui)` on the app root in place of Alexandria. Keep Alexandria for titles.
+1. **Fonts.** Bundle IBM Plex Sans and IBM Plex Mono from `brand/fonts-src` in `public/fonts`. Set `font-family: var(--font-ui)` on the app root in place of Estedad. Keep Estedad for titles.
 2. **Type scale.** Move text onto `--text-*`, with 11 px as the floor.
 3. **Chrome.** Merge the document header and reader toolbar into the tab bar and toolbar (Interface).
 4. **Selection, paste slot, toasts, busy.** As in `brand/ui/pagesplice.css`.

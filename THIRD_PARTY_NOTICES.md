@@ -1,9 +1,10 @@
 # Third-party notices
 
-- **Alexandria**: supplied in `Alexandria/`, SIL Open Font License 1.1. The
-  original OFL is also bundled at `apps/desktop/public/fonts/OFL.txt` and
-  `licenses/alexandria/OFL.txt`. PDF generation embeds subsets of the supplied
-  unmodified static Regular/SemiBold faces; provenance is recorded with the assets.
+- **Estedad**: Chartaab's build of version 8.5, in `Estedad/`, SIL Open Font
+  License 1.1. Its changes are listed in `Estedad/README.txt`. The OFL is also
+  bundled at `apps/desktop/public/fonts/OFL.txt` and `licenses/estedad/OFL.txt`.
+  PDF generation embeds subsets of the static Regular/SemiBold instances;
+  provenance is recorded with the assets.
 - **PDFium**: BSD-style license and many third-party notices. The exact pinned
   distribution's complete `LICENSE` is staged beside its library and bundled in
   desktop resources. Preserve this file in CLI archives and installers.

@@ -87,7 +87,7 @@ When a design file changes, update its SHA-256 in `design/token-manifest.json` o
 
 ## Fonts
 
-The interface is set in IBM Plex Sans and IBM Plex Mono, and titles in Alexandria. All three are under the SIL Open Font License, in `brand/fonts-src/`. Plex isn't bundled in `public/fonts` yet. Add it with the CSS change that sets `font-family: var(--font-ui)`.
+The interface is set in IBM Plex Sans and IBM Plex Mono, and titles in Estedad. All three are under the SIL Open Font License, in `brand/fonts-src/`. Plex isn't bundled in `public/fonts` yet. Add it with the CSS change that sets `font-family: var(--font-ui)`.
 
 [Chartaab](https://chartaab.ir)
 """

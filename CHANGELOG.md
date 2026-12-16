@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Estedad replaces Alexandria in the interface and in PDFs made from Markdown.
+
 ## 0.2.0 — 25 November 2026
 
 - Ask PDF can propose new pages. Review the draft and insertion position, then

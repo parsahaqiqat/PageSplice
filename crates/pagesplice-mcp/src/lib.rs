@@ -312,7 +312,7 @@ impl PdfTools {
         self.invoke(request).await
     }
     #[tool(
-        description = "Typeset local UTF-8 Markdown into a NEW clean PDF with Chartaab design tokens and embedded Alexandria. Native, offline, no browser or models. Supports headings, lists, code, links and tables; external images/HTML are not loaded. Reports size, timing and layout warnings.",
+        description = "Typeset local UTF-8 Markdown into a NEW clean PDF with Chartaab design tokens and embedded Estedad. Native, offline, no browser or models. Supports headings, lists, code, links and tables; external images/HTML are not loaded. Reports size, timing and layout warnings.",
         annotations(destructive_hint = false)
     )]
     async fn markdown_to_pdf(

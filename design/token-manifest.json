@@ -3,10 +3,10 @@
   "parent": "chartaab",
   "files": {
     "tokens.css": {
-      "sha256": "6ec15a5f7ba2848a04b4410e86a9176ed9b80c0090ef0f588ba91eb1ac4dc6b5"
+      "sha256": "5d96ac16474b777b59dba35c3511251fc53170242eb35844e07b1d9799a97920"
     },
     "tokens.json": {
-      "sha256": "5e25c34accf994584c6ad63d1b95ec0a08b484bb044ee68f40f6c678682396be"
+      "sha256": "d2a5045c364906a679964186031a1d72c268523ad02bc100c3636fb2898229df"
     }
   }
 }

@@ -35,7 +35,7 @@ def main():
         title, desc = NAMES[n]
         m.add("screens", f"screens/{n}.png", n, title, desc, ["screen", "light" if "dark" not in n else "dark"])
     m.add("ui-kit", "ui/pagesplice.css", "pagesplice-css", "pagesplice.css", "The interface components the screens are built from, on tokens.css. Plain CSS: lift rules into app.css.", ["css", "ui"])
-    for f, name, desc in [("Alexandria[wght].ttf", "Alexandria, variable", "Titles. As in Chartaab."),
+    for f, name, desc in [("Estedad[wght].ttf", "Estedad, variable", "Titles. As in Chartaab."),
                           ("IBMPlexSans[wdth,wght].ttf", "IBM Plex Sans, variable", "The interface. Width and weight axes."),
                           ("IBMPlexSans-Italic[wdth,wght].ttf", "IBM Plex Sans Italic, variable", "Italic for the interface and print."),
                           ("IBMPlexMono-Regular.ttf", "IBM Plex Mono Regular", "Paths, commands, page ranges, code."),

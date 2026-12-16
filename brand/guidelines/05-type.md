@@ -4,7 +4,7 @@ section: Foundations
 ---
 | Role | Face | Where |
 |---|---|---|
-| Titles | **Alexandria** 600 | The home screen, dialog titles, empty states, the logo's companion. As in Chartaab. |
+| Titles | **Estedad** 600 | The home screen, dialog titles, empty states, the logo's companion. As in Chartaab. |
 | Interface | **IBM Plex Sans** 400/500/600 | Everything else in the app. |
 | Code | **IBM Plex Mono** 400/500 | File paths, commands, page ranges, model IDs, error codes. |
 
@@ -18,9 +18,9 @@ Plex came out of IBM, the company that made the punched card.
 | `--text-small` | 12 px | Help text, secondary lines. |
 | `--text-ui` | 13 px | Buttons, tabs, menus, fields. |
 | `--text-body` | 14 px | Dialog text, chat answers. |
-| `--text-title` | 17 px | Dialog titles (Alexandria). |
-| `--text-heading` | 22 px | Empty states, the drop overlay (Alexandria). |
-| `--text-display` | 32 px | The home screen (Alexandria). |
+| `--text-title` | 17 px | Dialog titles (Estedad). |
+| `--text-heading` | 22 px | Empty states, the drop overlay (Estedad). |
+| `--text-display` | 32 px | The home screen (Estedad). |
 
 Today most of the app's text is set at 7 to 10 px. Move it onto this scale.
 
@@ -30,4 +30,4 @@ Today most of the app's text is set at 7 to 10 px. Move it onto this scale.
 
 {asset fonts/ibmplexsans-wdth-wght}
 
-{asset fonts/alexandria-wght}
+{asset fonts/estedad-wght}

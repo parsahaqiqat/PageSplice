@@ -67,7 +67,7 @@ Appearance remains available only in Settings.
 
 In-app dropdowns (appearance, default view, conversion format, Markdown engine,
 reading layout, open-document switcher and compact zoom mode) use the shared app-rendered combobox and
-listbox. They use Alexandria and the active theme tokens, with 44px form fields,
+listbox. They use Estedad and the active theme tokens, with 44px form fields,
 32px reader controls and 40px menu rows. Menus support arrows, Home/End,
 type-ahead, Enter/Space, Escape, Tab and outside-click dismissal. Positioning
 keeps menus inside the viewport without clipping inside dialogs or the reader.

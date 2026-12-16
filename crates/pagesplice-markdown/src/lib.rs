@@ -268,7 +268,7 @@ mod tests {
     }
     #[test]
     fn structured_extraction_keeps_repeated_section_identifiers_on_later_pages() {
-        let mut markdown = "# PageSplice feature check\n\nLocal Markdown to PDF and back. **Alexandria**, readable spacing, and short labels.\n\n".to_owned();
+        let mut markdown = "# PageSplice feature check\n\nLocal Markdown to PDF and back. **Estedad**, readable spacing, and short labels.\n\n".to_owned();
         for i in 1..=4 {
             markdown.push_str(&format!("## Section {i}\n\n{}\n\n| Item | Result |\n|---|---|\n{}\n\n- First item with supporting text.\n- Second item with supporting text.\n\n",
                 "This paragraph should stay together when it fits on a new page. ".repeat(12),

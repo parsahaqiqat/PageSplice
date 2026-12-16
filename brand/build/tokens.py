@@ -109,7 +109,7 @@ foundations = {
                   "text": colour(N_TEXT), "muted": colour(N_MUTED)},
     },
     "font": {
-        "display": {"$type": "fontFamily", "$value": ["Alexandria", "IBM Plex Sans", "system-ui", "sans-serif"], "$description": "Titles: the home screen, dialog titles, empty states. As in Chartaab."},
+        "display": {"$type": "fontFamily", "$value": ["Estedad", "IBM Plex Sans", "system-ui", "sans-serif"], "$description": "Titles: the home screen, dialog titles, empty states. As in Chartaab."},
         "ui": {"$type": "fontFamily", "$value": ["IBM Plex Sans", "system-ui", "sans-serif"], "$description": "The interface. Plex came out of IBM, the company that made the punched card."},
         "mono": {"$type": "fontFamily", "$value": ["IBM Plex Mono", "ui-monospace", "monospace"], "$description": "Paths, commands, page ranges, error codes, model IDs."},
         "text": {"$type": "fontFamily", "$value": ["IBM Plex Sans", "system-ui", "sans-serif"], "$description": "Kept for the app's existing --font-text: the interface face."},

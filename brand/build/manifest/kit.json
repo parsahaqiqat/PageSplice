@@ -243,9 +243,9 @@
  },
  {
   "collection": "fonts",
-  "file": "fonts-src/Alexandria[wght].ttf",
-  "slug": "alexandria-wght",
-  "name": "Alexandria, variable",
+  "file": "fonts-src/Estedad[wght].ttf",
+  "slug": "estedad-wght",
+  "name": "Estedad, variable",
   "description": "Titles. As in Chartaab. SIL Open Font License.",
   "tags": [
    "font"

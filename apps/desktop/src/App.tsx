@@ -2202,7 +2202,7 @@ export default function App() {
               <p className="fine-print">
                 {conversionDirection === "to-md"
                   ? "Structured text with page references. No OCR."
-                  : "Alexandria · A4 · Chartaab print theme. Images use alt text."}
+                  : "Estedad · A4 · Chartaab print theme. Images use alt text."}
               </p>
               <button
                 className="button accent conversion-save"

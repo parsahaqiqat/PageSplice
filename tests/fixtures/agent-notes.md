@@ -25,7 +25,7 @@ This paragraph flows naturally across source lines and keeps useful context.
 | Capability | Input | Output |
 | --- | --- | --- |
 | Readable notes | PDF text and tables | Agent-ready Markdown |
-| Print layout | Markdown headings and lists | Clean PDF with Alexandria |
+| Print layout | Markdown headings and lists | Clean PDF with Estedad |
 | Local processing | No account | No uploads |
 
 ## Reproducible command

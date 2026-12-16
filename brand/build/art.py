@@ -10,7 +10,7 @@ import sys
 import pdfdoc
 from icons import ICONS
 from logo_files import symbol
-from ps import ROOT, Manifest, write
+from ps import CHARTAAB, ROOT, Manifest, write
 from screens import fonts_css, frame_svg, ic, th
 
 M = Manifest("art")
@@ -29,7 +29,7 @@ def endorse(px=16, color="var(--color-muted)", dark=False):
 
 
 def chartaab():
-    s = (ROOT.parent.parent / "Chartaab" / "brand" / "logo" / "chartaab-symbol-plain.svg").read_text(encoding="utf-8")
+    s = (CHARTAAB / "logo" / "chartaab-symbol-plain.svg").read_text(encoding="utf-8")
     body = re.sub(r"<title>.*?</title>", "", s.split(">", 1)[1].rsplit("</svg>", 1)[0])
     return f'<g transform="scale(.125)">{body}</g>'
 
@@ -49,10 +49,10 @@ def page(name, inner, w, h, theme="light", extra_css="", scale=2):
 PRINT_CSS = """
 @page{size:A4;margin:0}
 .sheet{width:794px;height:1123px;padding:64px 64px 85px;box-sizing:border-box;position:relative;background:#fff;color:#16171B;font:400 14px/1.6 'IBM Plex Sans',sans-serif;page-break-after:always}
-.sheet h1{font:600 37px/1.15 Alexandria,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+.sheet h1{font:600 37px/1.15 Estedad,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
 .sheet .sub{color:#62646C;font-size:13px;margin:0 0 26px;display:flex;gap:10px;align-items:center}
 .sheet .sub i{display:inline-block;width:22px;height:4px;background:#FF5B23;border-radius:2px}
-.sheet h2{font:600 23px/1.2 Alexandria,sans-serif;margin:28px 0 10px}
+.sheet h2{font:600 23px/1.2 Estedad,sans-serif;margin:28px 0 10px}
 .sheet h3{font:600 17px/1.3 'IBM Plex Sans',sans-serif;margin:22px 0 6px}
 .sheet p{margin:0 0 12px;max-width:62ch}
 .sheet a{color:#B83A0C;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
@@ -85,14 +85,14 @@ def print_sample():
           '<div class="foot"><span><b>Survey review</b></span><span>1 of 2</span></div></div>')
     p2 = ('<div class="sheet"><h2 style="margin-top:0">Decisions</h2><ul><li>Send the report to the council on 3 December.</li><li>Keep the night supply in Districts 4 and 7 through the winter, and read the meters again in February.</li></ul>'
           '<h2>Open questions</h2><p>Should the hospitals be added next time? They use a fifth of the water in District 2, so leaving them out understates the change there.</p>'
-          '<hr><p style="color:#62646C;font-size:12.5px">Made from <code>review.md</code> with PageSplice. Headings in Alexandria, text in IBM Plex Sans, code in IBM Plex Mono.</p>'
+          '<hr><p style="color:#62646C;font-size:12.5px">Made from <code>review.md</code> with PageSplice. Headings in Estedad, text in IBM Plex Sans, code in IBM Plex Mono.</p>'
           '<div class="foot"><span><b>Survey review</b></span><span>2 of 2</span></div></div>')
     html = (f'<!doctype html><html><head><meta charset="utf-8"><title>Print sample</title><style>{fonts_css().replace("../../fonts-src/", "../fonts-src/")}html,body{{margin:0;background:#E6E7EA}}{PRINT_CSS}'
             f'#frame{{display:flex;gap:24px;padding:24px}}@media print{{html,body{{background:#fff}}#frame{{display:block;padding:0}}}}</style></head>'
             f'<body><div id="frame">{p1}{p2}</div><script>document.fonts.ready.then(()=>document.body.dataset.ready=1)</script></body></html>')
     write("print/markdown-print-sample.html", html)
     JOBS.append(dict(html="print/markdown-print-sample.html", png="print/markdown-print-sample.png", sel="#frame", scale=1.5))
-    M.add("print", "print/markdown-print-sample.png", "print-sample", "Markdown to PDF, the print style", "Two A4 pages: Alexandria headings, IBM Plex Sans text, Plex Mono code, orange list marks and quote rule, a footer with the title and page count.", ["print"])
+    M.add("print", "print/markdown-print-sample.png", "print-sample", "Markdown to PDF, the print style", "Two A4 pages: Estedad headings, IBM Plex Sans text, Plex Mono code, orange list marks and quote rule, a footer with the title and page count.", ["print"])
     M.add("print", "print/markdown-print-sample.pdf", "print-sample-pdf", "Markdown to PDF, sample PDF", "The same two pages as a real A4 PDF, printed by Chrome.", ["print", "pdf"])
 
 

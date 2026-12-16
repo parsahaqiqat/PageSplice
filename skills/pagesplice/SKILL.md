@@ -36,7 +36,7 @@ return `NO_TEXT_LAYER`; OCR, figures, equations and complex tables are outside
 the base converter. Never invent missing text. Use `--engine text` only when
 the user chooses plain embedded text or agrees to a fallback.
 
-Markdown → PDF uses Chartaab print tokens, embedded Alexandria and A4 pages.
+Markdown → PDF uses Chartaab print tokens, embedded Estedad and A4 pages.
 Paragraphs, short sections, list items and small tables move to a new page when
 they fit there; oversized blocks split at supported boundaries, and tables
 repeat headers. Images use alt text; raw HTML is omitted. Complex-script shaping

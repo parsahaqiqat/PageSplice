@@ -182,7 +182,7 @@ try {
   );
   await assert.rejects(readFile(clean));
   const printed = await tool("markdown_to_pdf", { input: md, output: clean });
-  assert.equal(printed.font, "Alexandria");
+  assert.equal(printed.font, "Estedad");
   assert.ok((await tool("pdf_info", { input: clean })).page_count > 0);
   assert.equal(
     (await tool("markdown_to_pdf", { input: md, output: clean })).error.code,

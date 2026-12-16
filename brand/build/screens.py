@@ -385,7 +385,7 @@ def fonts_css():
             f"@font-face{{font-family:'IBM Plex Mono';src:url('{f}IBMPlexMono-Regular.ttf');font-weight:400}}"
             f"@font-face{{font-family:'IBM Plex Mono';src:url('{f}IBMPlexMono-Medium.ttf');font-weight:500}}"
             f"@font-face{{font-family:'IBM Plex Mono';src:url('{f}IBMPlexMono-SemiBold.ttf');font-weight:600}}"
-            f"@font-face{{font-family:'Alexandria';src:url('{f}Alexandria[wght].ttf') format('truetype');font-weight:100 900}}")
+            f"@font-face{{font-family:'Estedad';src:url('{f}Estedad[wght].ttf') format('truetype');font-weight:100 900}}")
 
 
 def page_html(s):

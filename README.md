@@ -125,7 +125,7 @@ desktop app. The welcome screen includes a bundled five-page sample document.
   is also available. Both engines run offline. Scanned-only PDFs are reported
   when no text layer is present.
 - Convert Markdown to a clean, selectable-text A4 PDF using Chartaab print tokens
-  and the Alexandria typeface. Pagination keeps paragraphs, code, lists, quotes,
+  and the Estedad typeface. Pagination keeps paragraphs, code, lists, quotes,
   headings and tables together where they fit, and repeats table headers across
   pages.
 - Convert in either direction from the desktop home screen or use the CLI. Pick
@@ -166,7 +166,7 @@ desktop app. The welcome screen includes a bundled five-page sample document.
 - Set light, dark or system appearance in **Settings → Appearance**. Theme controls
   are kept out of the document toolbar and preview pages.
 - The desktop interface uses PageSplice's design tokens and app icon (a Chartaab
-  product; the kit is in `brand/`) and the bundled Alexandria variable typeface.
+  product; the kit is in `brand/`) and the bundled Estedad variable typeface.
   Markdown-to-PDF exports use the same print palette and font family.
 
 Source PDFs are held as immutable in-memory snapshots. Page copying retains source
@@ -243,7 +243,7 @@ Place the architecture-matched PDFium library beside the executable, or set
 
 ## Design system
 
-PageSplice bundles Chartaab design tokens and icons alongside Alexandria, which
+PageSplice bundles Chartaab design tokens and icons alongside Estedad, which
 is licensed under the SIL Open Font License. The desktop themes and PDF print
 styles use these local files.
 See [design integration](docs/design-system.md).
@@ -291,7 +291,7 @@ compilation or the pinned download matrix as verified platform support.
 
 ## Licensing
 
-Original PageSplice code is offered under MIT OR Apache-2.0. Alexandria and
+Original PageSplice code is offered under MIT OR Apache-2.0. Estedad and
 PDFium retain their own licenses. The supplied Chartaab brand assets are used at
 the project owner's request; public redistribution permission must be confirmed
 before a public release. See [third-party notices](THIRD_PARTY_NOTICES.md).
@@ -299,5 +299,5 @@ before a public release. See [third-party notices](THIRD_PARTY_NOTICES.md).
 ## Company
 
 PageSplice is developed by **Chartaab**. The product uses Chartaab design tokens and
-the Alexandria typeface. See [third-party notices](THIRD_PARTY_NOTICES.md) and the
+the Estedad typeface. See [third-party notices](THIRD_PARTY_NOTICES.md) and the
 included license files for dependency and asset notices.

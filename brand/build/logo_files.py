@@ -88,7 +88,7 @@ def chartaab_symbol():
 
 def endorsement(color=INK, size=58):
     """'A Chartaab product' beside Chartaab's own symbol, outlined. Returns (body, width, height) from (0, 0) top-left."""
-    w = Word("Alexandria[wght].ttf", ENDORSE, size, {"wght": 500}, keep_dots=True)
+    w = Word("Estedad[wght].ttf", ENDORSE, size, {"wght": 500}, keep_dots=True)
     sym = size * 1.08
     gap = size * .42
     cap = size * .72

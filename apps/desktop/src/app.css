@@ -1,16 +1,16 @@
 @font-face {
-  font-family: Alexandria;
-  src: url("/fonts/Alexandria.ttf") format("truetype");
+  font-family: Estedad;
+  src: url("/fonts/Estedad.ttf") format("truetype");
   font-weight: 100 900;
   font-display: swap;
 }
 :root {
-  font-family: Alexandria, sans-serif;
+  font-family: Estedad, sans-serif;
   font-size: 13px;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --font-text: Alexandria, sans-serif;
+  --font-text: Estedad, sans-serif;
   --app-sidebar: 236px;
   color: var(--color-text);
   background: var(--color-bg);
@@ -1621,7 +1621,7 @@ kbd {
   border-radius: var(--radius-medium, 8px);
   box-shadow: var(--shadow-dialog);
   font:
-    400 12px/20px Alexandria,
+    400 12px/20px Estedad,
     sans-serif;
 }
 .select-option {

@@ -14,7 +14,8 @@ from pen import n  # noqa: F401  (re-exported)
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent                      # brand/
 REPO = ROOT.parent / "repo"             # the product repository (a clone)
-CHARTAAB = ROOT.parent.parent / "Chartaab" / "brand"
+# Chartaab's own kit, wherever this product's folder sits under Projects
+CHARTAAB = next((p / "Chartaab" / "brand" for p in ROOT.parents if (p / "Chartaab" / "brand").is_dir()), ROOT.parent.parent / "Chartaab" / "brand")
 
 # ---------------------------------------------------------------- colour
 # Chartaab's colours, unchanged: a Chartaab product carries the parent's orange and ink.
@@ -37,7 +38,7 @@ N_GROUND, N_SURFACE, N_RAISED, N_SUNKEN, N_LINE, N_TEXT, N_MUTED, N_FAINT = (
     "#121316", "#1B1C20", "#24262B", "#0D0E10", "#2C2E33", "#F1F1F3", "#A4A6AD", "#55575E")
 
 # ---------------------------------------------------------------- type
-DISPLAY = "Alexandria"     # titles, as in Chartaab
+DISPLAY = "Estedad"        # titles, as in Chartaab
 UI = "IBM Plex Sans"       # the interface
 MONO = "IBM Plex Mono"     # paths, commands, code, page ranges
 NAME = "PageSplice"

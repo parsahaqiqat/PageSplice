@@ -16,7 +16,7 @@ PageSplice is made of two Chartaab cards. **Page** is Chartaab's orange card and
 
 - **The pen.** The word is drawn with the stroke, corner radius and x-height of Chartaab's own letters, so the two names sit together.
 - **The card.** The clipped top-right corner, the orange, the ink, the punched holes.
-- **Alexandria** for titles.
+- **Estedad** for titles.
 
 ## What is its own
 

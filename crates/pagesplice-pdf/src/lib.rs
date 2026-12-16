@@ -692,7 +692,7 @@ impl<'a> Service<'a> {
             durability_warning = commit_file(temp, &output, overwrite)?;
         }
         Ok(
-            json!({"schema_version":"1", "ok":true, "operation":"from-md", "input":input, "output":output, "dry_run":dry_run, "page_count":rendered.page_count, "output_bytes":rendered.bytes.len(), "duration_ms":started.elapsed().as_millis(), "theme":"chartaab-print-v1", "font":"Alexandria", "warnings":rendered.warnings, "durability_warning":durability_warning}),
+            json!({"schema_version":"1", "ok":true, "operation":"from-md", "input":input, "output":output, "dry_run":dry_run, "page_count":rendered.page_count, "output_bytes":rendered.bytes.len(), "duration_ms":started.elapsed().as_millis(), "theme":"chartaab-print-v1", "font":"Estedad", "warnings":rendered.warnings, "durability_warning":durability_warning}),
         )
     }
     fn workspace_mut(&mut self, id: Id) -> Result<&mut Workspace> {

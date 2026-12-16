@@ -637,7 +637,7 @@ Publish a sample JSON Schema for each MCP tool. Recommended common return fields
 
 ## 11. Chartaab design system
 
-PageSplice bundles Chartaab's design tokens, icons, and the Alexandria typeface.
+PageSplice bundles Chartaab's design tokens, icons, and the Estedad typeface.
 The desktop app uses `design/tokens.css` for light and dark themes, and the native
 PDF renderer uses `design/tokens.json` for print styling. The files are versioned
 with the application and available to builds offline.

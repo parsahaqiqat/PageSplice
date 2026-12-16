@@ -10,7 +10,7 @@ use std::{fs, path::PathBuf, process::ExitCode};
 #[derive(Parser)]
 #[command(name="pagesplice", version=VERSION,
     about="Read, arrange and convert local PDF and Markdown files",
-    long_about="PageSplice is a local PDF reader, page organizer and document converter.\nConvert PDF text to agent-readable Markdown, or typeset Markdown as a clean PDF\nwith Chartaab design tokens and Alexandria. No account, uploads or models.\n\nThe desktop app also has thumbnails, cross-file page copy/paste, drag reordering,\nundo, search and four reading layouts. Appearance is controlled in Settings.",
+    long_about="PageSplice is a local PDF reader, page organizer and document converter.\nConvert PDF text to agent-readable Markdown, or typeset Markdown as a clean PDF\nwith Chartaab design tokens and Estedad. No account, uploads or models.\n\nThe desktop app also has thumbnails, cross-file page copy/paste, drag reordering,\nundo, search and four reading layouts. Appearance is controlled in Settings.",
     arg_required_else_help=true,
     after_help="QUICK CONVERSION\n  pagesplice convert notes.md                Write notes.pdf\n  pagesplice convert report.pdf              Write report.md\n  pagesplice convert notes.md -o clean.pdf    Choose an output\n\nORGANIZE PAGES\n  pagesplice info report.pdf\n  pagesplice pages extract report.pdf --pages 1,3-5 -o selected.pdf\n  pagesplice pages move report.pdf --pages 7-9 --before 1 -o reordered.pdf\n  pagesplice pages insert report.pdf --from appendix.pdf --pages 1-2 --after 3 -o combined.pdf\n\nAGENT SETUP\n  pagesplice agent install codex              Install the Codex skill\n  pagesplice agent install chatgpt            Install for local ChatGPT Work\n  pagesplice agent install claude-code        Install the Claude Code skill\n  pagesplice agent config claude --allow-root /path   Print local MCP configuration\n\nMORE\n  pagesplice open report.pdf                 Open the desktop app\n  pagesplice doctor --json                   Check local engines\n  pagesplice mcp serve --allow-root /path     Agent tools over stdio\n\nOutputs are new files by default. Use --dry-run to preview or --overwrite to replace.\nUse --json for machine-readable results. Run <command> --help for all options.\nPDF text recovery is heuristic; OCR and images are not included.")]
 struct Cli {
@@ -84,7 +84,7 @@ enum Command {
         #[arg(long, default_value_t = true, num_args = 0..=1, default_missing_value = "true")]
         page_markers: bool,
     },
-    /// Typeset Markdown as a clean PDF using Chartaab tokens and Alexandria.
+    /// Typeset Markdown as a clean PDF using Chartaab tokens and Estedad.
     FromMd {
         input: PathBuf,
         #[arg(short = 'o', long = "out")]

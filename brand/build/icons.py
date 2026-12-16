@@ -159,12 +159,14 @@ def main():
         cells = "".join(f'<figure><div class="ic">{inline(k)}</div><figcaption><b>{v[0]}</b><code>{k}</code></figcaption></figure>' for k, v in items.items())
         groups.append(f"<section><h2>{g}</h2><div class='grid'>{cells}</div></section>")
     css = (f"body{{margin:0;padding:40px 48px;background:#fff;color:{INK};font:13px 'IBM Plex Sans',system-ui}}"
-           "h1{font:600 26px Alexandria,system-ui;margin:0 0 4px}p{margin:0 0 28px;color:" + MUTED + "}"
-           "h2{font:600 15px Alexandria,system-ui;margin:26px 0 12px}"
+           "h1{font:600 26px Estedad,system-ui;margin:0 0 4px}p{margin:0 0 28px;color:" + MUTED + "}"
+           "h2{font:600 15px Estedad,system-ui;margin:26px 0 12px}"
            ".grid{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}figure{margin:0;border:1px solid #E4E4E8;border-radius:10px;padding:14px 8px 10px;text-align:center}"
            ".ic{height:44px;display:flex;align-items:center;justify-content:center}.ps-icon{width:28px;height:28px}"
            "figcaption{display:flex;flex-direction:column;gap:2px;margin-top:6px;line-height:1.25}figcaption b{font-weight:500}figcaption code{font:11px 'IBM Plex Mono',monospace;color:" + MUTED + "}")
-    fonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono&display=swap">'
+    fonts = ("<style>@font-face{font-family:Estedad;src:url('../fonts-src/Estedad[wght].ttf');font-weight:100 900}"
+             "@font-face{font-family:'IBM Plex Sans';src:url('../fonts-src/IBMPlexSans[wdth,wght].ttf');font-weight:100 700}"
+             "@font-face{font-family:'IBM Plex Mono';src:url('../fonts-src/IBMPlexMono-Regular.ttf')}</style>")
     write("icons/overview.html", f'<!doctype html><meta charset="utf-8">{fonts}<style>{css}</style><main id="frame"><h1>PageSplice icons</h1>'
           f'<p>{len(ICONS)} icons on a 24 px grid, 2 px round strokes, in Chartaab\'s grammar. A page is a card with its corner clipped.</p>{"".join(groups)}</main>')
     m.add("icon-files", "icons/overview.png", "overview", "All icons", f"{len(ICONS)} icons, by group, with their names.", ["icon", "sheet"])

@@ -50,7 +50,7 @@ formatting notes and opening the generated PDF. The agent tool is `markdown_to_p
 accent, links, rules, shaded blocks, font sizes and line heights. Token dimensions
 in CSS pixels become PDF points at 0.75. A4 and 48pt margins are print-specific
 layout choices. PDFs use a light paper theme independent of the app’s UI mode.
-The supplied static Alexandria Regular/SemiBold faces are embedded and subset;
+The supplied static Estedad Regular/SemiBold faces are embedded and subset;
 ASCII code uses PDF’s built-in Courier. Small page numerals use built-in Helvetica.
 
 Supported blocks include headings, paragraphs, bold, lists/nesting, tasks, quotes,

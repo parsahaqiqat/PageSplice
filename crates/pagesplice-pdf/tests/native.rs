@@ -257,7 +257,7 @@ fn native_cross_document_edit_export_and_safety_contract() {
     let report = service
         .markdown_to_pdf(&md_input, &clean_pdf, false, false)
         .unwrap();
-    assert_eq!(report["font"], "Alexandria");
+    assert_eq!(report["font"], "Estedad");
     assert!(report["output_bytes"].as_u64().unwrap() < 100_000);
     let clean = service.open(&clean_pdf, None).unwrap();
     let clean_plan = service.workspace(clean).unwrap().pages.clone();

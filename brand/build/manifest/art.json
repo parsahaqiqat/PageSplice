@@ -4,7 +4,7 @@
   "file": "print/markdown-print-sample.png",
   "slug": "print-sample",
   "name": "Markdown to PDF, the print style",
-  "description": "Two A4 pages: Alexandria headings, IBM Plex Sans text, Plex Mono code, orange list marks and quote rule, a footer with the title and page count.",
+  "description": "Two A4 pages: Estedad headings, IBM Plex Sans text, Plex Mono code, orange list marks and quote rule, a footer with the title and page count.",
   "tags": [
    "print"
   ]

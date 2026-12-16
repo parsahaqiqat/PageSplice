@@ -7,8 +7,8 @@ use pulldown_cmark::{Event, Options, Parser, Tag, TagEnd};
 use serde_json::Value;
 use std::{collections::HashMap, sync::OnceLock};
 
-const REGULAR: &[u8] = include_bytes!("../assets/Alexandria-Regular.ttf");
-const SEMIBOLD: &[u8] = include_bytes!("../assets/Alexandria-SemiBold.ttf");
+const REGULAR: &[u8] = include_bytes!("../assets/Estedad-Regular.ttf");
+const SEMIBOLD: &[u8] = include_bytes!("../assets/Estedad-SemiBold.ttf");
 const PAGE_W: f32 = 595.276;
 const PAGE_H: f32 = 841.89;
 const MARGIN: f32 = 48.;
@@ -298,7 +298,7 @@ fn blocks(markdown: &str) -> (Vec<Block>, Vec<String>) {
             }
             Event::End(TagEnd::FootnoteDefinition) => flush(&mut block, &mut output, &items),
             Event::Start(Tag::Emphasis) => {
-                warnings.push("Italic emphasis uses the regular Alexandria face.".into())
+                warnings.push("Italic emphasis uses the regular Estedad face.".into())
             }
             _ => {}
         }
@@ -331,8 +331,8 @@ struct Fonts {
 impl Fonts {
     fn new() -> Result<Self, String> {
         Ok(Self {
-            regular: EmbeddedFont::from_data(Some("Alexandria-Regular".into()), REGULAR.to_vec())?,
-            bold: EmbeddedFont::from_data(Some("Alexandria-SemiBold".into()), SEMIBOLD.to_vec())?,
+            regular: EmbeddedFont::from_data(Some("Estedad-Regular".into()), REGULAR.to_vec())?,
+            bold: EmbeddedFont::from_data(Some("Estedad-SemiBold".into()), SEMIBOLD.to_vec())?,
         })
     }
     fn run(&self, text: String, span: &Span, size: f32, heading: bool) -> Result<Run, String> {
@@ -349,7 +349,7 @@ impl Fonts {
                 !ch.is_whitespace() && font.glyph_id(*ch as u32).is_none_or(|id| id == 0)
             }) {
                 return Err(format!(
-                    "Alexandria has no glyph for U+{:04X}. This print profile supports the supplied font’s characters; no PDF was written.",
+                    "Estedad has no glyph for U+{:04X}. This print profile supports the supplied font’s characters; no PDF was written.",
                     ch as u32
                 ));
             }

@@ -306,7 +306,7 @@ test("welcome is offline and uses the bundled font, theme and real icon", async 
   await page.getByRole("button", { name: "Close dialog" }).click();
   expect(
     await page.evaluate(() => getComputedStyle(document.body).fontFamily),
-  ).toContain("Alexandria");
+  ).toContain("Estedad");
   expect(
     (
       await new AxeBuilder({ page })

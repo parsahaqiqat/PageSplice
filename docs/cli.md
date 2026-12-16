@@ -37,7 +37,7 @@ The output defaults beside the input. An existing output is never replaced witho
 | Command | Behavior |
 |---|---|
 | `convert INPUT [-o OUTPUT]` | Automatically converts PDF ↔ Markdown; infers output extension |
-| `from-md INPUT -o OUTPUT.pdf` | Clean token-based PDF with embedded Alexandria |
+| `from-md INPUT -o OUTPUT.pdf` | Clean token-based PDF with embedded Estedad |
 | `doctor` | Reports app/PDFium version, library path, platform and limits |
 | `info INPUT` | Reports count, dimensions, permissions, encryption and signatures |
 | `open INPUT [--app APP]` | Opens a PDF in the installed desktop app; dry-run only previews |
@@ -86,7 +86,7 @@ PDFium text-only output. Both support only `--ocr never` and perform no download
 
 ## Markdown to PDF
 
-`pagesplice from-md notes.md -o clean.pdf --json` uses the local Chartaab/Alexandria
+`pagesplice from-md notes.md -o clean.pdf --json` uses the local Chartaab/Estedad
 print profile. `--dry-run` lays out and verifies without saving; `--overwrite` is
 required to replace output. See [conversion limits](conversion.md). PDF-to-Markdown
 now includes page markers by default; use `--page-markers=false` to omit them.
